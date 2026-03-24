@@ -1,0 +1,703 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		026C5DE2650B0DE3BF6EA242 /* PuzzleCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EA772735DCE4EDD651DCF5D /* PuzzleCardView.swift */; };
+		084374E07CC116F6ED2B5464 /* SupabaseClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 386C4050BA75AE1860FAE994 /* SupabaseClient.swift */; };
+		0FC667A42E0F89575FEE0970 /* PuzzleListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E33EC35D71D453546478EC73 /* PuzzleListView.swift */; };
+		1AE1553F2991A9EB0345EA0F /* GameSessionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D5148AEB1950B8908AC7351 /* GameSessionView.swift */; };
+		1E4169F68B1EED7A2A4FAE29 /* ProgressStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9D7A441385CAA152D4BA9143 /* ProgressStore.swift */; };
+		2A697D14E1FA110C3A428105 /* FactTrackerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 17A824EC6AA1739525AE8FDF /* FactTrackerView.swift */; };
+		2BFB1C952283C1719990CC1A /* BillingRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9688C307C9EC965DA9761753 /* BillingRecord.swift */; };
+		34CEA9F8D0CBED514BA6BB1F /* GameManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 96922EA1DBDF27FA18543430 /* GameManager.swift */; };
+		3AECB0F71DD6C2BFBFE087E3 /* AppLaunchRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F265FAA30973CFB14109C748 /* AppLaunchRootView.swift */; };
+		46CDC751C86532259647E936 /* PuzzleCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 060D70CFDCC4902AC21EB750 /* PuzzleCatalog.swift */; };
+		485100EE8C6CFC4844CD756F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E7464CF98B4FD8E1F692933C /* Assets.xcassets */; };
+		4B7D54F87FE52972346FC7A9 /* UserService.swift in Sources */ = {isa = PBXBuildFile; fileRef = D928D47FE82278D62BD2ACD2 /* UserService.swift */; };
+		4D52B8F389592ABB821B0739 /* MysteriousLoaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9406516168AC1CCE6522926 /* MysteriousLoaderView.swift */; };
+		50C69906B8CABAE05E42FF89 /* BiometricGate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 756311CBB2BE0511E10DCC2C /* BiometricGate.swift */; };
+		5E1874C32DC637AC79566BAD /* Supabase in Frameworks */ = {isa = PBXBuildFile; productRef = C93B18B320289F1B05BCA0D3 /* Supabase */; };
+		6734E34FBFE2B5BDED1A32AB /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 565D24D558BB3B0E5944E2E0 /* ProfileView.swift */; };
+		75091BDED941D5A65276EF37 /* CategoryHomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9862C86B486085BFFB9ADFAB /* CategoryHomeView.swift */; };
+		7A60BDD14DBD94B150A035BF /* AuthService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F131800AC50AB8EE357DC923 /* AuthService.swift */; };
+		7A6C6F9F435374813D3EC6AA /* PuzzleDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9DB6BDF3082DE42390BF04C2 /* PuzzleDetailView.swift */; };
+		7B54BD174727BEC31062639A /* SolutionBoxView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7895729ED4F978816798663 /* SolutionBoxView.swift */; };
+		926BD8D5A03CEB6E6C4F0180 /* AppConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5917F04E6485058E609D4CE6 /* AppConfig.swift */; };
+		9538E1A2F48442AA1D2F17F4 /* UserProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13A60619BCAFC0E0CDA63A76 /* UserProfile.swift */; };
+		A1P2P3M4O5T6I7O8N9012346 /* AppMotion.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1P2P3M4O5T6I7O8N9012345 /* AppMotion.swift */; };
+		A3D21DC6E170696442C6B79E /* ClassicStoryArt.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06F23BF3C492FA4B59299ECC /* ClassicStoryArt.swift */; };
+		A7F8E9D0C1B2A3948576E5F41 /* BackgroundMusicService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7F8E9D0C1B2A3948576E5F40 /* BackgroundMusicService.swift */; };
+		AD6A8AC484A9D4CAA9AA313C /* ShimmerRevealButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D7A098A81E7435C2A3CD460 /* ShimmerRevealButton.swift */; };
+		B63D295877947746FF6CD97F /* RiddleNarrator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 008713A3A33ABDD0483ACC75 /* RiddleNarrator.swift */; };
+		B8C7E91A2D3F4051A6B7C8D9 /* HomeSocialProofHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9D8F02B3E4A5162B7C8D9E0 /* HomeSocialProofHeader.swift */; };
+		C4F3E75153084358B9678CEA /* PaymentService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E66A3A64E14BEC146E6521D /* PaymentService.swift */; };
+		C77070869515CCCAAFB3B95F /* AppLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = 694DA8811995E19890D40C26 /* AppLayout.swift */; };
+		D7AE0A2F11978659DE099160 /* DanetkaApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFA8D0EE2296673EE5F976F8 /* DanetkaApp.swift */; };
+		DF163A1AB0D57BEC13E5C361 /* PuzzleCatalogHints.swift in Sources */ = {isa = PBXBuildFile; fileRef = E59F93AE3036627D481D7EFA /* PuzzleCatalogHints.swift */; };
+		E2D2A3I4L5Y60718293A4B5C9 /* DailyStoryQuota.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2D2A3I4L5Y60718293A4B5C8 /* DailyStoryQuota.swift */; };
+		E3FCE3D1DF987A557FC7DC11 /* ClassicStoryCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0568274E58A6921F4F255CF7 /* ClassicStoryCard.swift */; };
+		E742B8EF6A1560BFD3202898 /* Haptics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76E9F7BB9812F5C40AFA924B /* Haptics.swift */; };
+		EFB3E8CC1F62182C925CDA13 /* HintsSectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C7075BB0869BF6EA1AC4D20 /* HintsSectionView.swift */; };
+		F16D9EA58344E50B88F6AC37 /* MockData.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB2C9FDB1DD0EBD7E0F3F799 /* MockData.swift */; };
+		F1E2R3O4H5E6R708192A3B4C9 /* StoryHeroImageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1E2R3O4H5E6R708192A3B4C8 /* StoryHeroImageView.swift */; };
+		F71111223344556677889901 /* bg01_land_of_books.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = E71111223344556677889901 /* bg01_land_of_books.mp3 */; };
+		F72211223344556677889902 /* bg02_businessstar.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = E72211223344556677889902 /* bg02_businessstar.mp3 */; };
+		F73311223344556677889903 /* bg03_secret_enfoui.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = E73311223344556677889903 /* bg03_secret_enfoui.mp3 */; };
+		F74411223344556677889904 /* bg04_supergood_mission.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = E74411223344556677889904 /* bg04_supergood_mission.mp3 */; };
+		F75511223344556677889905 /* bg05_pianocafe_love.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = E75511223344556677889905 /* bg05_pianocafe_love.mp3 */; };
+		F809DEE0D1DEF65A76CDC0C5 /* PaymentPopupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C58027AF83DCAA17E030342 /* PaymentPopupView.swift */; };
+		F821022D4276C98B5516CFB2 /* Puzzle.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1B5CF3E001ACCC616DC488D /* Puzzle.swift */; };
+		F90111223344556677889901 /* onboarding_screen_1.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = E90111223344556677889901 /* onboarding_screen_1.mp3 */; };
+		F90211223344556677889902 /* onboarding_screen_2.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = E90211223344556677889902 /* onboarding_screen_2.mp3 */; };
+		F90311223344556677889903 /* onboarding_screen_3.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = E90311223344556677889903 /* onboarding_screen_3.mp3 */; };
+		F90411223344556677889904 /* onboarding_screen_4.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = E90411223344556677889904 /* onboarding_screen_4.mp3 */; };
+		FA9F1DF34DD387C5EEFB9FF7 /* OnboardingQuizView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7BF5C1481F0015174511CF75 /* OnboardingQuizView.swift */; };
+		NARPLAYER02 /* OnboardingNarrationPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = NARPLAYER01 /* OnboardingNarrationPlayer.swift */; };
+		SNDPRMT02 /* OnboardingSoundPromptView.swift in Sources */ = {isa = PBXBuildFile; fileRef = SNDPRMT01 /* OnboardingSoundPromptView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		008713A3A33ABDD0483ACC75 /* RiddleNarrator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RiddleNarrator.swift; sourceTree = "<group>"; };
+		0568274E58A6921F4F255CF7 /* ClassicStoryCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClassicStoryCard.swift; sourceTree = "<group>"; };
+		060D70CFDCC4902AC21EB750 /* PuzzleCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PuzzleCatalog.swift; sourceTree = "<group>"; };
+		06F23BF3C492FA4B59299ECC /* ClassicStoryArt.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClassicStoryArt.swift; sourceTree = "<group>"; };
+		0E66A3A64E14BEC146E6521D /* PaymentService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaymentService.swift; sourceTree = "<group>"; };
+		13A60619BCAFC0E0CDA63A76 /* UserProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserProfile.swift; sourceTree = "<group>"; };
+		17A824EC6AA1739525AE8FDF /* FactTrackerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FactTrackerView.swift; sourceTree = "<group>"; };
+		1D5148AEB1950B8908AC7351 /* GameSessionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameSessionView.swift; sourceTree = "<group>"; };
+		386C4050BA75AE1860FAE994 /* SupabaseClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupabaseClient.swift; sourceTree = "<group>"; };
+		4D7A098A81E7435C2A3CD460 /* ShimmerRevealButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShimmerRevealButton.swift; sourceTree = "<group>"; };
+		565D24D558BB3B0E5944E2E0 /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
+		5917F04E6485058E609D4CE6 /* AppConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConfig.swift; sourceTree = "<group>"; };
+		5EA772735DCE4EDD651DCF5D /* PuzzleCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PuzzleCardView.swift; sourceTree = "<group>"; };
+		694DA8811995E19890D40C26 /* AppLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLayout.swift; sourceTree = "<group>"; };
+		756311CBB2BE0511E10DCC2C /* BiometricGate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BiometricGate.swift; sourceTree = "<group>"; };
+		76E9F7BB9812F5C40AFA924B /* Haptics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Haptics.swift; sourceTree = "<group>"; };
+		7BF5C1481F0015174511CF75 /* OnboardingQuizView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingQuizView.swift; sourceTree = "<group>"; };
+		8C58027AF83DCAA17E030342 /* PaymentPopupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaymentPopupView.swift; sourceTree = "<group>"; };
+		8C7075BB0869BF6EA1AC4D20 /* HintsSectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HintsSectionView.swift; sourceTree = "<group>"; };
+		9688C307C9EC965DA9761753 /* BillingRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BillingRecord.swift; sourceTree = "<group>"; };
+		96922EA1DBDF27FA18543430 /* GameManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameManager.swift; sourceTree = "<group>"; };
+		9862C86B486085BFFB9ADFAB /* CategoryHomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryHomeView.swift; sourceTree = "<group>"; };
+		9D7A441385CAA152D4BA9143 /* ProgressStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProgressStore.swift; sourceTree = "<group>"; };
+		9DB6BDF3082DE42390BF04C2 /* PuzzleDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PuzzleDetailView.swift; sourceTree = "<group>"; };
+		A1P2P3M4O5T6I7O8N9012345 /* AppMotion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppMotion.swift; sourceTree = "<group>"; };
+		A7895729ED4F978816798663 /* SolutionBoxView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SolutionBoxView.swift; sourceTree = "<group>"; };
+		A7F8E9D0C1B2A3948576E5F40 /* BackgroundMusicService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackgroundMusicService.swift; sourceTree = "<group>"; };
+		AB2C9FDB1DD0EBD7E0F3F799 /* MockData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockData.swift; sourceTree = "<group>"; };
+		AFA8D0EE2296673EE5F976F8 /* DanetkaApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DanetkaApp.swift; sourceTree = "<group>"; };
+		C9D8F02B3E4A5162B7C8D9E0 /* HomeSocialProofHeader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeSocialProofHeader.swift; sourceTree = "<group>"; };
+		D928D47FE82278D62BD2ACD2 /* UserService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UserService.swift; sourceTree = "<group>"; };
+		D9406516168AC1CCE6522926 /* MysteriousLoaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MysteriousLoaderView.swift; sourceTree = "<group>"; };
+		E1B5CF3E001ACCC616DC488D /* Puzzle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Puzzle.swift; sourceTree = "<group>"; };
+		E1BA145FCE5435DC0129D3BC /* Danetka.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Danetka.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		E2D2A3I4L5Y60718293A4B5C8 /* DailyStoryQuota.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DailyStoryQuota.swift; sourceTree = "<group>"; };
+		E33EC35D71D453546478EC73 /* PuzzleListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PuzzleListView.swift; sourceTree = "<group>"; };
+		E59F93AE3036627D481D7EFA /* PuzzleCatalogHints.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PuzzleCatalogHints.swift; sourceTree = "<group>"; };
+		E71111223344556677889901 /* bg01_land_of_books.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = bg01_land_of_books.mp3; sourceTree = "<group>"; };
+		E72211223344556677889902 /* bg02_businessstar.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = bg02_businessstar.mp3; sourceTree = "<group>"; };
+		E73311223344556677889903 /* bg03_secret_enfoui.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = bg03_secret_enfoui.mp3; sourceTree = "<group>"; };
+		E74411223344556677889904 /* bg04_supergood_mission.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = bg04_supergood_mission.mp3; sourceTree = "<group>"; };
+		E7464CF98B4FD8E1F692933C /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		E75511223344556677889905 /* bg05_pianocafe_love.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = bg05_pianocafe_love.mp3; sourceTree = "<group>"; };
+		E90111223344556677889901 /* onboarding_screen_1.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = onboarding_screen_1.mp3; sourceTree = "<group>"; };
+		E90211223344556677889902 /* onboarding_screen_2.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = onboarding_screen_2.mp3; sourceTree = "<group>"; };
+		E90311223344556677889903 /* onboarding_screen_3.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = onboarding_screen_3.mp3; sourceTree = "<group>"; };
+		E90411223344556677889904 /* onboarding_screen_4.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = onboarding_screen_4.mp3; sourceTree = "<group>"; };
+		F131800AC50AB8EE357DC923 /* AuthService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthService.swift; sourceTree = "<group>"; };
+		F1E2R3O4H5E6R708192A3B4C8 /* StoryHeroImageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoryHeroImageView.swift; sourceTree = "<group>"; };
+		F265FAA30973CFB14109C748 /* AppLaunchRootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppLaunchRootView.swift; sourceTree = "<group>"; };
+		NARPLAYER01 /* OnboardingNarrationPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingNarrationPlayer.swift; sourceTree = "<group>"; };
+		SNDPRMT01 /* OnboardingSoundPromptView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingSoundPromptView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		CC584AE204D2F3AB254009BD /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5E1874C32DC637AC79566BAD /* Supabase in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		22E4693EEAB317A46012F2CA /* Danetka */ = {
+			isa = PBXGroup;
+			children = (
+				E7464CF98B4FD8E1F692933C /* Assets.xcassets */,
+				3A0B1C2D3E4F5061728394A5 /* Resources */,
+				AFA8D0EE2296673EE5F976F8 /* DanetkaApp.swift */,
+				393390FCC183841FAFAC6220 /* Config */,
+				3E29E537D1480DB968C7122B /* Data */,
+				92CD525BA9C5DA9A93570DCF /* Models */,
+				85C600A8031C122C473913C9 /* Services */,
+				FD0C5EAE641A13B145376D7D /* ViewModels */,
+				DEC0E85DABFC9365047339BA /* Views */,
+			);
+			path = Danetka;
+			sourceTree = "<group>";
+		};
+		393390FCC183841FAFAC6220 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				5917F04E6485058E609D4CE6 /* AppConfig.swift */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		3A0B1C2D3E4F5061728394A5 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				OBRESGRP01 /* Onboarding */,
+				4B1C2D3E4F5061728394A5B6 /* Music */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		3E29E537D1480DB968C7122B /* Data */ = {
+			isa = PBXGroup;
+			children = (
+				AB2C9FDB1DD0EBD7E0F3F799 /* MockData.swift */,
+				060D70CFDCC4902AC21EB750 /* PuzzleCatalog.swift */,
+				E59F93AE3036627D481D7EFA /* PuzzleCatalogHints.swift */,
+			);
+			path = Data;
+			sourceTree = "<group>";
+		};
+		4B1C2D3E4F5061728394A5B6 /* Music */ = {
+			isa = PBXGroup;
+			children = (
+				E71111223344556677889901 /* bg01_land_of_books.mp3 */,
+				E72211223344556677889902 /* bg02_businessstar.mp3 */,
+				E73311223344556677889903 /* bg03_secret_enfoui.mp3 */,
+				E74411223344556677889904 /* bg04_supergood_mission.mp3 */,
+				E75511223344556677889905 /* bg05_pianocafe_love.mp3 */,
+			);
+			path = Music;
+			sourceTree = "<group>";
+		};
+		4FD2D3ABC783F717ABE4629C = {
+			isa = PBXGroup;
+			children = (
+				22E4693EEAB317A46012F2CA /* Danetka */,
+				ADFF4D4687AD17924B049094 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		5789EF370482291E04503257 /* Layout */ = {
+			isa = PBXGroup;
+			children = (
+				694DA8811995E19890D40C26 /* AppLayout.swift */,
+			);
+			path = Layout;
+			sourceTree = "<group>";
+		};
+		69FEB3DCA16E513957C59D2E /* Home */ = {
+			isa = PBXGroup;
+			children = (
+				C9D8F02B3E4A5162B7C8D9E0 /* HomeSocialProofHeader.swift */,
+				9862C86B486085BFFB9ADFAB /* CategoryHomeView.swift */,
+			);
+			path = Home;
+			sourceTree = "<group>";
+		};
+		83F52153235B047E39A278EB /* Payment */ = {
+			isa = PBXGroup;
+			children = (
+				8C58027AF83DCAA17E030342 /* PaymentPopupView.swift */,
+			);
+			path = Payment;
+			sourceTree = "<group>";
+		};
+		85C600A8031C122C473913C9 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				A7F8E9D0C1B2A3948576E5F40 /* BackgroundMusicService.swift */,
+				E2D2A3I4L5Y60718293A4B5C8 /* DailyStoryQuota.swift */,
+				NARPLAYER01 /* OnboardingNarrationPlayer.swift */,
+				F131800AC50AB8EE357DC923 /* AuthService.swift */,
+				756311CBB2BE0511E10DCC2C /* BiometricGate.swift */,
+				76E9F7BB9812F5C40AFA924B /* Haptics.swift */,
+				0E66A3A64E14BEC146E6521D /* PaymentService.swift */,
+				9D7A441385CAA152D4BA9143 /* ProgressStore.swift */,
+				008713A3A33ABDD0483ACC75 /* RiddleNarrator.swift */,
+				386C4050BA75AE1860FAE994 /* SupabaseClient.swift */,
+				D928D47FE82278D62BD2ACD2 /* UserService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		87AD7CE0EB9350ED55523011 /* Detail */ = {
+			isa = PBXGroup;
+			children = (
+				9DB6BDF3082DE42390BF04C2 /* PuzzleDetailView.swift */,
+			);
+			path = Detail;
+			sourceTree = "<group>";
+		};
+		92CD525BA9C5DA9A93570DCF /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				9688C307C9EC965DA9761753 /* BillingRecord.swift */,
+				E1B5CF3E001ACCC616DC488D /* Puzzle.swift */,
+				13A60619BCAFC0E0CDA63A76 /* UserProfile.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		9A9BBF9B27645A5F1DC41215 /* Onboarding */ = {
+			isa = PBXGroup;
+			children = (
+				F265FAA30973CFB14109C748 /* AppLaunchRootView.swift */,
+				D9406516168AC1CCE6522926 /* MysteriousLoaderView.swift */,
+				7BF5C1481F0015174511CF75 /* OnboardingQuizView.swift */,
+				SNDPRMT01 /* OnboardingSoundPromptView.swift */,
+			);
+			path = Onboarding;
+			sourceTree = "<group>";
+		};
+		ADFF4D4687AD17924B049094 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				E1BA145FCE5435DC0129D3BC /* Danetka.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		C2E10778CDFB088D07AB2069 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				17A824EC6AA1739525AE8FDF /* FactTrackerView.swift */,
+				8C7075BB0869BF6EA1AC4D20 /* HintsSectionView.swift */,
+				5EA772735DCE4EDD651DCF5D /* PuzzleCardView.swift */,
+				4D7A098A81E7435C2A3CD460 /* ShimmerRevealButton.swift */,
+				F1E2R3O4H5E6R708192A3B4C8 /* StoryHeroImageView.swift */,
+				A7895729ED4F978816798663 /* SolutionBoxView.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		DEC0E85DABFC9365047339BA /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				C2E10778CDFB088D07AB2069 /* Components */,
+				87AD7CE0EB9350ED55523011 /* Detail */,
+				69FEB3DCA16E513957C59D2E /* Home */,
+				5789EF370482291E04503257 /* Layout */,
+				E06C2FB13A69B723DBD8021C /* List */,
+				M0D1I2F3I4E5R6S7G8R9O0UP /* Modifiers */,
+				9A9BBF9B27645A5F1DC41215 /* Onboarding */,
+				83F52153235B047E39A278EB /* Payment */,
+				EDE2F1D17E213BF433F14ADB /* Profile */,
+				F69BCB92F82D266BFBB9159E /* Session */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		E06C2FB13A69B723DBD8021C /* List */ = {
+			isa = PBXGroup;
+			children = (
+				06F23BF3C492FA4B59299ECC /* ClassicStoryArt.swift */,
+				0568274E58A6921F4F255CF7 /* ClassicStoryCard.swift */,
+				E33EC35D71D453546478EC73 /* PuzzleListView.swift */,
+			);
+			path = List;
+			sourceTree = "<group>";
+		};
+		EDE2F1D17E213BF433F14ADB /* Profile */ = {
+			isa = PBXGroup;
+			children = (
+				565D24D558BB3B0E5944E2E0 /* ProfileView.swift */,
+			);
+			path = Profile;
+			sourceTree = "<group>";
+		};
+		F69BCB92F82D266BFBB9159E /* Session */ = {
+			isa = PBXGroup;
+			children = (
+				1D5148AEB1950B8908AC7351 /* GameSessionView.swift */,
+			);
+			path = Session;
+			sourceTree = "<group>";
+		};
+		FD0C5EAE641A13B145376D7D /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				96922EA1DBDF27FA18543430 /* GameManager.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		M0D1I2F3I4E5R6S7G8R9O0UP /* Modifiers */ = {
+			isa = PBXGroup;
+			children = (
+				A1P2P3M4O5T6I7O8N9012345 /* AppMotion.swift */,
+			);
+			path = Modifiers;
+			sourceTree = "<group>";
+		};
+		OBRESGRP01 /* Onboarding */ = {
+			isa = PBXGroup;
+			children = (
+				E90111223344556677889901 /* onboarding_screen_1.mp3 */,
+				E90211223344556677889902 /* onboarding_screen_2.mp3 */,
+				E90311223344556677889903 /* onboarding_screen_3.mp3 */,
+				E90411223344556677889904 /* onboarding_screen_4.mp3 */,
+			);
+			path = Onboarding;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		F8AF55ECC6634F1B2C4E2793 /* Danetka */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E90092298950CFC0AAE0859F /* Build configuration list for PBXNativeTarget "Danetka" */;
+			buildPhases = (
+				BF23971BA6C494689F299621 /* Sources */,
+				378281C5EC31C5897F8D9D9D /* Resources */,
+				CC584AE204D2F3AB254009BD /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Danetka;
+			packageProductDependencies = (
+				C93B18B320289F1B05BCA0D3 /* Supabase */,
+			);
+			productName = Danetka;
+			productReference = E1BA145FCE5435DC0129D3BC /* Danetka.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		F5021DE4FD0680C1B12DE61C /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1500;
+			};
+			buildConfigurationList = 0190462A715642425CE64B79 /* Build configuration list for PBXProject "Danetka" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 4FD2D3ABC783F717ABE4629C;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				65BEF3CE98E563A5962DD943 /* XCRemoteSwiftPackageReference "supabase-swift" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = ADFF4D4687AD17924B049094 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				F8AF55ECC6634F1B2C4E2793 /* Danetka */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		378281C5EC31C5897F8D9D9D /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				485100EE8C6CFC4844CD756F /* Assets.xcassets in Resources */,
+				F71111223344556677889901 /* bg01_land_of_books.mp3 in Resources */,
+				F72211223344556677889902 /* bg02_businessstar.mp3 in Resources */,
+				F73311223344556677889903 /* bg03_secret_enfoui.mp3 in Resources */,
+				F74411223344556677889904 /* bg04_supergood_mission.mp3 in Resources */,
+				F75511223344556677889905 /* bg05_pianocafe_love.mp3 in Resources */,
+				F90111223344556677889901 /* onboarding_screen_1.mp3 in Resources */,
+				F90211223344556677889902 /* onboarding_screen_2.mp3 in Resources */,
+				F90311223344556677889903 /* onboarding_screen_3.mp3 in Resources */,
+				F90411223344556677889904 /* onboarding_screen_4.mp3 in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		BF23971BA6C494689F299621 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				926BD8D5A03CEB6E6C4F0180 /* AppConfig.swift in Sources */,
+				3AECB0F71DD6C2BFBFE087E3 /* AppLaunchRootView.swift in Sources */,
+				C77070869515CCCAAFB3B95F /* AppLayout.swift in Sources */,
+				7A60BDD14DBD94B150A035BF /* AuthService.swift in Sources */,
+				2BFB1C952283C1719990CC1A /* BillingRecord.swift in Sources */,
+				A7F8E9D0C1B2A3948576E5F41 /* BackgroundMusicService.swift in Sources */,
+				50C69906B8CABAE05E42FF89 /* BiometricGate.swift in Sources */,
+				75091BDED941D5A65276EF37 /* CategoryHomeView.swift in Sources */,
+				B8C7E91A2D3F4051A6B7C8D9 /* HomeSocialProofHeader.swift in Sources */,
+				A3D21DC6E170696442C6B79E /* ClassicStoryArt.swift in Sources */,
+				E3FCE3D1DF987A557FC7DC11 /* ClassicStoryCard.swift in Sources */,
+				D7AE0A2F11978659DE099160 /* DanetkaApp.swift in Sources */,
+				2A697D14E1FA110C3A428105 /* FactTrackerView.swift in Sources */,
+				34CEA9F8D0CBED514BA6BB1F /* GameManager.swift in Sources */,
+				1AE1553F2991A9EB0345EA0F /* GameSessionView.swift in Sources */,
+				E742B8EF6A1560BFD3202898 /* Haptics.swift in Sources */,
+				EFB3E8CC1F62182C925CDA13 /* HintsSectionView.swift in Sources */,
+				F16D9EA58344E50B88F6AC37 /* MockData.swift in Sources */,
+				4D52B8F389592ABB821B0739 /* MysteriousLoaderView.swift in Sources */,
+				NARPLAYER02 /* OnboardingNarrationPlayer.swift in Sources */,
+				FA9F1DF34DD387C5EEFB9FF7 /* OnboardingQuizView.swift in Sources */,
+				SNDPRMT02 /* OnboardingSoundPromptView.swift in Sources */,
+				F809DEE0D1DEF65A76CDC0C5 /* PaymentPopupView.swift in Sources */,
+				C4F3E75153084358B9678CEA /* PaymentService.swift in Sources */,
+				6734E34FBFE2B5BDED1A32AB /* ProfileView.swift in Sources */,
+				1E4169F68B1EED7A2A4FAE29 /* ProgressStore.swift in Sources */,
+				F821022D4276C98B5516CFB2 /* Puzzle.swift in Sources */,
+				026C5DE2650B0DE3BF6EA242 /* PuzzleCardView.swift in Sources */,
+				46CDC751C86532259647E936 /* PuzzleCatalog.swift in Sources */,
+				DF163A1AB0D57BEC13E5C361 /* PuzzleCatalogHints.swift in Sources */,
+				7A6C6F9F435374813D3EC6AA /* PuzzleDetailView.swift in Sources */,
+				0FC667A42E0F89575FEE0970 /* PuzzleListView.swift in Sources */,
+				A1P2P3M4O5T6I7O8N9012346 /* AppMotion.swift in Sources */,
+				E2D2A3I4L5Y60718293A4B5C9 /* DailyStoryQuota.swift in Sources */,
+				F1E2R3O4H5E6R708192A3B4C9 /* StoryHeroImageView.swift in Sources */,
+				B63D295877947746FF6CD97F /* RiddleNarrator.swift in Sources */,
+				AD6A8AC484A9D4CAA9AA313C /* ShimmerRevealButton.swift in Sources */,
+				7B54BD174727BEC31062639A /* SolutionBoxView.swift in Sources */,
+				084374E07CC116F6ED2B5464 /* SupabaseClient.swift in Sources */,
+				9538E1A2F48442AA1D2F17F4 /* UserProfile.swift in Sources */,
+				4B7D54F87FE52972346FC7A9 /* UserService.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		36CFF801E832B99C2042FB3A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = Q35PSLMDJH;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Dark Stories";
+				INFOPLIST_KEY_CFBundleIconName = AppIcon;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.family-games";
+				INFOPLIST_KEY_NSFaceIDUsageDescription = "Dark Stories uses Face ID or Touch ID so the host can reveal solutions without accidental spoilers.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.vertebro.darkstories;
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		53ABE625F3ABF4797048EE04 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		5E1891B68B441AB28181E81F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = Q35PSLMDJH;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Dark Stories";
+				INFOPLIST_KEY_CFBundleIconName = AppIcon;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.family-games";
+				INFOPLIST_KEY_NSFaceIDUsageDescription = "Dark Stories uses Face ID or Touch ID so the host can reveal solutions without accidental spoilers.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1;
+				PRODUCT_BUNDLE_IDENTIFIER = com.vertebro.darkstories;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		EEBDEFE79CD040A9122AA139 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0190462A715642425CE64B79 /* Build configuration list for PBXProject "Danetka" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				EEBDEFE79CD040A9122AA139 /* Debug */,
+				53ABE625F3ABF4797048EE04 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E90092298950CFC0AAE0859F /* Build configuration list for PBXNativeTarget "Danetka" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5E1891B68B441AB28181E81F /* Debug */,
+				36CFF801E832B99C2042FB3A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		65BEF3CE98E563A5962DD943 /* XCRemoteSwiftPackageReference "supabase-swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/supabase/supabase-swift";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.0.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		C93B18B320289F1B05BCA0D3 /* Supabase */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 65BEF3CE98E563A5962DD943 /* XCRemoteSwiftPackageReference "supabase-swift" */;
+			productName = Supabase;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = F5021DE4FD0680C1B12DE61C /* Project object */;
+}

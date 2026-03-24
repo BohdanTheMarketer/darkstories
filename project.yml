@@ -1,0 +1,35 @@
+name: Danetka
+options:
+  bundleIdPrefix: com.danetka
+  deploymentTarget:
+    iOS: "17.0"
+  xcodeVersion: "15.0"
+packages:
+  Supabase:
+    url: https://github.com/supabase/supabase-swift
+    from: 2.0.0
+targets:
+  Danetka:
+    type: application
+    platform: iOS
+    sources:
+      - path: Danetka
+        excludes:
+          - "**/.DS_Store"
+          - "**/*.xcassets"
+      # Asset catalog must be in Copy Bundle Resources; top-level `resources:` was not
+      # emitting a PBXResourcesBuildPhase with this Xcode/objectVersion combo.
+      - path: Danetka/Assets.xcassets
+        buildPhase: resources
+    dependencies:
+      - package: Supabase
+        product: Supabase
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.danetka.Danetka
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SWIFT_VERSION: "5.0"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_NSFaceIDUsageDescription: Danetka uses Face ID or Touch ID so the host can reveal solutions without accidental spoilers.

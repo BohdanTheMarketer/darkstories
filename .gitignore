@@ -1,0 +1,14 @@
+# Xcode
+DerivedData/
+.derived_launch/
+build/
+*.xcuserstate
+xcuserdata/
+*.xccheckout
+*.moved-aside
+
+# macOS
+.DS_Store
+
+# Credentials – replace placeholder values in AppConfig.swift before committing
+# Danetka/Config/AppConfig.swift

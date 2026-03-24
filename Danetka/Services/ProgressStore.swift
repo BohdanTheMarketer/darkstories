@@ -1,0 +1,120 @@
+import Foundation
+import Supabase
+
+final class ProgressStore {
+    private let defaults: UserDefaults
+    private let solvedKey = "solvedPuzzleIds"
+    private let viewedKey = "viewedPuzzleIds"
+
+    init(defaults: UserDefaults = .standard) {
+        self.defaults = defaults
+    }
+
+    // MARK: - Local read
+
+    func isSolved(id: UUID) -> Bool {
+        solvedIds().contains(id)
+    }
+
+    func isViewed(id: UUID) -> Bool {
+        viewedIds().contains(id)
+    }
+
+    // MARK: - Local write + remote sync
+
+    func markSolved(id: UUID, userId: UUID? = nil) {
+        var set = solvedIds()
+        guard !set.contains(id) else { return }
+        set.insert(id)
+        defaults.set(Array(set.map(\.uuidString)), forKey: solvedKey)
+        if let userId {
+            Task { await upsertProgress(puzzleId: id, userId: userId, solved: true, viewed: true) }
+        }
+    }
+
+    func markViewed(id: UUID, userId: UUID? = nil) {
+        var set = viewedIds()
+        guard !set.contains(id) else { return }
+        set.insert(id)
+        defaults.set(Array(set.map(\.uuidString)), forKey: viewedKey)
+        if let userId {
+            Task { await upsertProgress(puzzleId: id, userId: userId, solved: false, viewed: true) }
+        }
+    }
+
+    // MARK: - Sync from Supabase on login
+
+    /// Downloads the user's progress from Supabase and merges it with local UserDefaults.
+    func syncFromRemote(userId: UUID) async {
+        struct ProgressRow: Decodable {
+            let puzzleId: UUID
+            let solved: Bool
+            let viewed: Bool
+            enum CodingKeys: String, CodingKey {
+                case puzzleId = "puzzle_id"
+                case solved
+                case viewed
+            }
+        }
+        do {
+            let rows: [ProgressRow] = try await SupabaseClient.shared
+                .from("puzzle_progress")
+                .select("puzzle_id, solved, viewed")
+                .eq("user_id", value: userId.uuidString)
+                .execute()
+                .value
+
+            var solvedSet = solvedIds()
+            var viewedSet = viewedIds()
+            for row in rows {
+                if row.solved { solvedSet.insert(row.puzzleId) }
+                if row.viewed { viewedSet.insert(row.puzzleId) }
+            }
+            defaults.set(Array(solvedSet.map(\.uuidString)), forKey: solvedKey)
+            defaults.set(Array(viewedSet.map(\.uuidString)), forKey: viewedKey)
+        } catch {
+            print("[ProgressStore] syncFromRemote error: \(error)")
+        }
+    }
+
+    func clearAll() {
+        defaults.removeObject(forKey: solvedKey)
+        defaults.removeObject(forKey: viewedKey)
+    }
+
+    // MARK: - Private
+
+    private func solvedIds() -> Set<UUID> { idSet(forKey: solvedKey) }
+    private func viewedIds() -> Set<UUID> { idSet(forKey: viewedKey) }
+
+    private func idSet(forKey key: String) -> Set<UUID> {
+        let strings = defaults.stringArray(forKey: key) ?? []
+        return Set(strings.compactMap(UUID.init(uuidString:)))
+    }
+
+    private func upsertProgress(puzzleId: UUID, userId: UUID, solved: Bool, viewed: Bool) async {
+        struct UpsertRow: Encodable {
+            let user_id: String
+            let puzzle_id: String
+            let solved: Bool
+            let viewed: Bool
+            let solved_at: String?
+        }
+        let iso = ISO8601DateFormatter()
+        let row = UpsertRow(
+            user_id: userId.uuidString,
+            puzzle_id: puzzleId.uuidString,
+            solved: solved,
+            viewed: viewed,
+            solved_at: solved ? iso.string(from: Date()) : nil
+        )
+        do {
+            try await SupabaseClient.shared
+                .from("puzzle_progress")
+                .upsert(row, onConflict: "user_id,puzzle_id")
+                .execute()
+        } catch {
+            print("[ProgressStore] upsertProgress error: \(error)")
+        }
+    }
+}

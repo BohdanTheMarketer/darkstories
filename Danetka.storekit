@@ -1,0 +1,29 @@
+{
+  "identifier" : "F8B9D4A2-1C3E-4F5A-8D7B-2E6F9C0A1B4D",
+  "nonConsumableProducts" : [
+    {
+      "displayPrice" : "3.99",
+      "familyShareable" : true,
+      "internalID" : "C1A2B3D4-E5F6-7A8B-9C0D-E1F2A3B4C5D6",
+      "localizations" : [
+        {
+          "description" : "Unlock Premium Stories — lateral thinking puzzles crafted for fans of Harry Potter and The Lord of the Rings. One-time purchase, lifetime access.",
+          "displayName" : "Premium Stories",
+          "locale" : "en_US"
+        }
+      ],
+      "productID" : "com.danetka.premium.lifetime",
+      "referenceName" : "Premium Stories Lifetime",
+      "type" : "NonConsumable"
+    }
+  ],
+  "settings" : {
+    "_storefront" : "USA",
+    "_locale" : "en-US"
+  },
+  "version" : {
+    "major" : 3,
+    "minor" : 0,
+    "patch" : 0
+  }
+}
