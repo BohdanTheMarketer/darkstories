@@ -1,0 +1,218 @@
+[
+  {
+    "category": "premiumStories",
+    "index": 11,
+    "difficulty": "hard",
+    "title": "The One-Way Ticket",
+    "riddle": "A travel agent books a couple’s honeymoon to a remote island. The wife never comes back. The travel agent calls the police the moment he hears the news. Why?",
+    "solution": "The husband had bought a return ticket for himself but only a one-way ticket for his wife. He had planned her death all along.",
+    "facts": [
+      "The travel agent noticed something in the booking.",
+      "The tickets were different.",
+      "The husband knew she wouldn’t return."
+    ],
+    "hints": [
+      "The agent never met the wife again.",
+      "Look closely at the tickets.",
+      "Who books a one-way trip for their partner?"
+    ]
+  },
+  {
+    "category": "premiumStories",
+    "index": 12,
+    "difficulty": "hard",
+    "title": "Cutting the Rope",
+    "riddle": "Two climbers are roped together on a remote peak. One slips and dangles over a cliff. After an hour, his partner cuts the rope. Days later, the fallen climber crawls back to camp, alive, and later defends the man who cut the rope. Why?",
+    "solution": "The partner was slowly being dragged off the mountain and could not pull him up. Cutting the rope was the only way either of them could survive. The fallen climber landed in a crevasse and crawled back to camp over several days.",
+    "facts": [
+      "Both would have died otherwise.",
+      "The fallen climber survived the drop.",
+      "He understood why the rope was cut."
+    ],
+    "hints": [
+      "The partner was not trying to kill him.",
+      "They were both slipping.",
+      "Based on a true story from the Andes in 1985."
+    ]
+  },
+  {
+    "category": "premiumStories",
+    "index": 13,
+    "difficulty": "hard",
+    "title": "Out of Fuel",
+    "riddle": "In 1983 a brand-new airliner runs out of fuel halfway across Canada. The pilots had checked the fuel gauge, the ground crew had calculated the fuel and everything added up. What went wrong?",
+    "solution": "The country had just switched to the metric system. The crew calculated the fuel in pounds instead of kilograms, so the plane carried less than half the fuel it needed. The pilots glided it to a safe landing.",
+    "facts": [
+      "The maths was correct but used the wrong unit.",
+      "It was pounds instead of kilograms.",
+      "The plane glided down safely."
+    ],
+    "hints": [
+      "Nobody stole the fuel.",
+      "Canada was changing how it measured things.",
+      "Think about units of weight."
+    ]
+  },
+  {
+    "category": "premiumStories",
+    "index": 14,
+    "difficulty": "hard",
+    "title": "The Army That Wasn’t",
+    "riddle": "In 1944, enemy pilots photograph hundreds of tanks gathered near the coast. A few days later, a strong wind blows several of the tanks into a field upside down. How?",
+    "solution": "They were inflatable rubber tanks, part of a fake ‘ghost army’ built to trick the enemy about where the real attack would happen.",
+    "facts": [
+      "The tanks were fake.",
+      "They were inflatable.",
+      "They were meant to trick the enemy."
+    ],
+    "hints": [
+      "They were very light.",
+      "It was a deliberate trick.",
+      "What is a tank made of if wind can move it?"
+    ]
+  },
+  {
+    "category": "premiumStories",
+    "index": 15,
+    "difficulty": "hard",
+    "title": "The Gravedigger’s Deal",
+    "riddle": "A prisoner bribes the prison gravedigger to help him escape: when the next prisoner dies, he will hide in the coffin and be buried, and the gravedigger will dig him up that night. That evening he climbs into the coffin beside a body. He lights a match to see the dead man’s face, and he screams. Why?",
+    "solution": "The dead man in the coffin was the gravedigger. Nobody else knew about the plan, so nobody would dig him up.",
+    "facts": [
+      "The plan depended on one person.",
+      "That person had died.",
+      "The body was the gravedigger’s."
+    ],
+    "hints": [
+      "Everything went exactly to plan, except one thing.",
+      "Who was supposed to dig him up?",
+      "Look at the dead man’s face."
+    ]
+  },
+  {
+    "category": "premiumStories",
+    "index": 16,
+    "difficulty": "hard",
+    "title": "Food Goes Missing",
+    "riddle": "For months, a man living alone notices small amounts of food disappearing from his fridge. Nothing else is touched, and the doors are always locked. He sets up a hidden camera. What does it show?",
+    "solution": "A woman had been secretly living in a small cupboard in his house for months, coming out to eat while he was away.",
+    "facts": [
+      "Someone else lived in the house.",
+      "They hid there for months.",
+      "They came out only when he was gone."
+    ],
+    "hints": [
+      "Nobody broke in each time.",
+      "The thief never left the house.",
+      "Based on a true story from Japan in 2008."
+    ]
+  },
+  {
+    "category": "premiumStories",
+    "index": 17,
+    "difficulty": "hard",
+    "title": "The Lonely Surgeon",
+    "riddle": "In 1961, at a research station in Antarctica, a surgeon successfully removes an inflamed appendix. Nobody else at the station had any medical training, yet the patient lives. How?",
+    "solution": "The surgeon operated on himself, using a mirror and help from colleagues who held instruments.",
+    "facts": [
+      "He was the only doctor there.",
+      "He was also the patient.",
+      "He used a mirror."
+    ],
+    "hints": [
+      "No other doctor could reach them.",
+      "The surgeon and the patient have something in common.",
+      "He couldn’t look away."
+    ]
+  },
+  {
+    "category": "premiumStories",
+    "index": 18,
+    "difficulty": "medium",
+    "title": "Twice at Two",
+    "riddle": "A man leaves a bar at 2 a.m. An hour later he gets home and looks at his clock: it is 2 a.m. He wasn’t drunk and his watch was right. How?",
+    "solution": "That night the clocks went back one hour for the end of daylight saving time.",
+    "facts": [
+      "Both times were correct.",
+      "Time itself was adjusted.",
+      "The clocks went back."
+    ],
+    "hints": [
+      "The clock wasn’t broken.",
+      "It happens twice a year.",
+      "Think of daylight saving time."
+    ]
+  },
+  {
+    "category": "premiumStories",
+    "index": 19,
+    "difficulty": "hard",
+    "title": "The Cheap Painting",
+    "riddle": "A man pays a few dollars for an ugly painting at a flea market only because he likes the frame. At home, he becomes rich. How?",
+    "solution": "Behind the ugly painting, hidden inside the frame, was a rare original historical document worth millions.",
+    "facts": [
+      "The ugly painting was worthless.",
+      "Something was hidden behind it.",
+      "It was a valuable original document."
+    ],
+    "hints": [
+      "He removed the painting from the frame.",
+      "The value was out of sight.",
+      "Based on a true story from 1989."
+    ]
+  },
+  {
+    "category": "premiumStories",
+    "index": 20,
+    "difficulty": "hard",
+    "title": "The Silent Witness",
+    "riddle": "A bank robbery is planned in a crowded café. The robbers speak quietly, sure that nobody can hear them over the noise. They are arrested before the robbery. Who reported them?",
+    "solution": "A deaf customer at the next table read their lips and called the police.",
+    "facts": [
+      "The witness heard nothing.",
+      "The witness watched them.",
+      "The witness read their lips."
+    ],
+    "hints": [
+      "The noise didn’t matter.",
+      "You don’t always need ears to understand speech.",
+      "Who is used to following conversations by sight?"
+    ]
+  },
+  {
+    "category": "premiumStories",
+    "index": 21,
+    "difficulty": "medium",
+    "title": "Rain of Fish",
+    "riddle": "In a small town far from the sea, people wake up to find hundreds of live fish lying in the streets after a storm. What happened?",
+    "solution": "A waterspout over a lake sucked up the water and the fish, then dropped them on the town during the storm.",
+    "facts": [
+      "The fish fell from the sky.",
+      "A storm carried them.",
+      "A waterspout picked them up."
+    ],
+    "hints": [
+      "Nobody put them there.",
+      "It started over water somewhere else.",
+      "A tornado over water has a name."
+    ]
+  },
+  {
+    "category": "premiumStories",
+    "index": 22,
+    "difficulty": "hard",
+    "title": "The Shark’s Secret",
+    "riddle": "In 1935, a shark in an aquarium vomits up a human arm with a tattoo. The police use it to solve a murder. How did the arm end up in the shark?",
+    "solution": "A murderer had cut up his victim and thrown the body into the sea. A small shark ate the arm, then a bigger shark ate the small one, and the bigger shark was caught and put in the aquarium. The tattoo identified the victim.",
+    "facts": [
+      "The shark didn’t kill anyone.",
+      "A body was dumped at sea.",
+      "The tattoo identified the victim."
+    ],
+    "hints": [
+      "The arm had been in the sea first.",
+      "One shark ate another.",
+      "The tattoo was the key clue."
+    ]
+  }
+]

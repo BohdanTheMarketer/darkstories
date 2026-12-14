@@ -14,6 +14,7 @@ struct ProfileView: View {
     @State private var editingSurname = ""
     @State private var isEditingIdentity = false
     @State private var signOutError: String?
+    @AppStorage(AppLaunchRootView.onboardingDoneKey) private var hasCompletedOnboarding = true
 
     private var hPad: CGFloat {
         AppLayout.horizontalPadding(sizeClass: horizontalSizeClass)
@@ -217,6 +218,20 @@ struct ProfileView: View {
                     .tint(Color.red)
                     .disabled(!backgroundMusic.isEnabled)
                 }
+
+                Divider().background(Color.white.opacity(0.12))
+
+                Button {
+                    Haptics.lightImpact()
+                    hasCompletedOnboarding = false
+                } label: {
+                    Label("Replay the how-to-play tutorial", systemImage: "graduationcap.fill")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(Color.white)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
+                .buttonStyle(.plain)
+                .accessibilityHint("Shows the tutorial again")
             }
         }
     }
@@ -442,7 +457,7 @@ struct ProfileView: View {
                     .foregroundStyle(Color.white)
                     .multilineTextAlignment(.center)
 
-                Text("Track your daily streak, sync puzzles across devices, and manage your Premium subscription.")
+                Text("Track your daily streak and keep your solved stories and Premium on all your devices.")
                     .font(.subheadline)
                     .foregroundStyle(Color.white.opacity(0.55))
                     .multilineTextAlignment(.center)

@@ -87,10 +87,17 @@ final class PaymentService {
     // MARK: - Private
 
     private func restoreExistingPurchases(userService: UserService? = nil) async {
+        var hasEntitlement = false
         for await result in Transaction.currentEntitlements {
             guard case .verified(let transaction) = result,
-                  transaction.productID == AppConfig.premiumProductID else { continue }
+                  transaction.productID == AppConfig.premiumProductID,
+                  transaction.revocationDate == nil else { continue }
+            hasEntitlement = true
             await finalize(transaction: transaction, userService: userService)
+        }
+        // currentEntitlements leaves out refunded (revoked) purchases, so a refund now locks Premium again.
+        if !hasEntitlement {
+            isPremium = false
         }
     }
 
@@ -99,8 +106,10 @@ final class PaymentService {
             for await result in Transaction.updates {
                 guard case .verified(let transaction) = result,
                       transaction.productID == AppConfig.premiumProductID else { continue }
+                // A refund arrives here as a transaction with a revocation date.
+                let active = transaction.revocationDate == nil
                 await MainActor.run {
-                    self?.isPremium = true
+                    self?.isPremium = active
                 }
                 await transaction.finish()
             }

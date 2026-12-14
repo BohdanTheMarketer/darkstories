@@ -73,11 +73,47 @@ struct PuzzleListView: View {
                 GameSessionView(puzzle: puzzle)
             }
         }
+        .safeAreaInset(edge: .bottom) {
+            if !isPremium {
+                freeOpensPill
+            }
+        }
         .sheet(isPresented: $showPaywall) {
             PaymentPopupView()
         }
         .onChange(of: difficultyFilter) { _, _ in Haptics.lightImpact() }
         .onChange(of: unsolvedOnly) { _, _ in Haptics.lightImpact() }
+    }
+
+    /// Tells free players how many stories they can still open today, instead of surprising them with the paywall.
+    private var freeOpensPill: some View {
+        let left = dailyQuota.opensLeftToday
+        return HStack(spacing: 10) {
+            Image(systemName: left > 0 ? "ticket.fill" : "hourglass")
+                .foregroundStyle(left > 0 ? Color.red : Color.yellow)
+            Text(left > 0
+                 ? "\(left) of \(DailyStoryQuota.dailyLimit) free stories left today"
+                 : "Free stories are used up for today")
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(Color.white.opacity(0.85))
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+            Spacer(minLength: 0)
+            Button("Unlock all") {
+                showPaywall = true
+                Haptics.lightImpact()
+            }
+            .font(.footnote.weight(.bold))
+            .buttonStyle(.borderedProminent)
+            .tint(Color.red)
+            .controlSize(.small)
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 10)
+        .background(.ultraThinMaterial, in: Capsule())
+        .environment(\.colorScheme, .dark)
+        .padding(.horizontal, 16)
+        .padding(.bottom, 6)
     }
 
     private var classicStoriesScroll: some View {
@@ -87,7 +123,7 @@ struct PuzzleListView: View {
                     let unlocked = isPuzzleUnlocked(puzzle)
                     ClassicStoryCard(
                         puzzle: puzzle,
-                        artAssetName: ClassicStoryArt.assetName(for: puzzle),
+                        artAssetName: ClassicStoryArt.assetName(for: puzzle) ?? puzzle.category.categoryArtAssetName,
                         isLocked: !unlocked,
                         onOpenDetail: {
                             if unlocked {
@@ -204,10 +240,8 @@ private struct PuzzleRow: View {
                     .minimumScaleFactor(0.88)
                     .fixedSize(horizontal: false, vertical: true)
                 HStack(alignment: .center, spacing: 8) {
-                    Text(puzzle.difficulty.rawValue)
-                        .font(.caption.weight(.medium))
-                        .foregroundStyle(Color.white.opacity(isLocked ? 0.35 : 0.55))
-                        .lineLimit(1)
+                    DifficultyBadge(difficulty: puzzle.difficulty)
+                        .opacity(isLocked ? 0.5 : 1)
                     if !isLocked, gameManager.isViewed(puzzle) {
                         Label("Opened", systemImage: "eye.fill")
                             .font(.caption.weight(.semibold))
@@ -218,7 +252,7 @@ private struct PuzzleRow: View {
                     if !isLocked, gameManager.isSolved(puzzle) {
                         Label("Done", systemImage: "checkmark.seal.fill")
                             .font(.caption.weight(.semibold))
-                            .foregroundStyle(Color.red.opacity(0.95))
+                            .foregroundStyle(Color.green)
                             .labelStyle(.iconOnly)
                             .accessibilityLabel("Completed")
                     }

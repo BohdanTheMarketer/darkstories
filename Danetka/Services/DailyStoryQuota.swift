@@ -20,7 +20,7 @@ final class DailyStoryQuota {
         refreshCalendarDayIfNeeded()
         if isPremium { return true }
         if openedPuzzleIds.contains(puzzleId) { return true }
-        return openedPuzzleIds.count < 5
+        return openedPuzzleIds.count < Self.dailyLimit
     }
 
     /// Call when navigating into a story (detail or host). No-op for premium or repeat opens.
@@ -30,6 +30,14 @@ final class DailyStoryQuota {
         guard !openedPuzzleIds.contains(puzzleId) else { return }
         openedPuzzleIds.insert(puzzleId)
         persist()
+    }
+
+    static let dailyLimit = 5
+
+    /// Free opens left today. Read-only (no state change), so it is safe to use while drawing a view.
+    var opensLeftToday: Int {
+        if Self.dayKey(for: Date()) != calendarDayKey { return Self.dailyLimit }
+        return max(0, Self.dailyLimit - openedPuzzleIds.count)
     }
 
     var opensUsedToday: Int {

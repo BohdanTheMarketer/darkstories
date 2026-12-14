@@ -1,5 +1,8 @@
 import SwiftUI
 
+/// NOT USED since the home screen switched to real progress (HomeProgressHeader in CategoryHomeView).
+/// The numbers and activity shown here are simulated, which App Review can reject as misleading,
+/// so keep it unused unless it is wired to real data.
 /// Live-style social proof strip for the category home: online count, ticker, and premium toasts.
 struct HomeSocialProofHeader: View {
     let horizontalPadding: CGFloat
@@ -65,18 +68,11 @@ struct HomeSocialProofHeader: View {
 // MARK: - Copy & data
 
 private enum HomeSocialProofCopy {
-    static let premiumStoryTitles: [String] = [
-        "The Boy Who Lived",
-        "The Unexpected Burglar",
-        "The Mirror That Grants Nothing",
-        "Twelve Years on a Wrist",
-        "The Platform That Doesn't Exist",
-        "The Ring the Hero Refused to Destroy",
-        "The Fortress at Dawn",
-        "The Lights in the Dead Marshes",
-        "The Prophecy That Chose Its Own Subject",
-        "The Shire's Greatest Shield",
-    ]
+    /// Real Premium Stories titles from the catalog (the old list named third-party franchises).
+    static let premiumStoryTitles: [String] = {
+        let titles = PuzzleCatalog.all.filter { $0.category == .premiumStories }.map(\.title)
+        return titles.isEmpty ? ["Premium Stories"] : titles
+    }()
 
     static let marqueeLine: String = {
         let chunks = [

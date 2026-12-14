@@ -4,9 +4,12 @@ struct CategoryHomeView: View {
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Environment(PaymentService.self)   private var paymentService
     @Environment(UserService.self)      private var userService
+    @Environment(GameManager.self)      private var gameManager
+    @Environment(DailyStoryQuota.self)  private var dailyQuota
 
     @State private var showPaymentPopup = false
     @State private var premiumNavActive = false
+    @State private var storyOfTheDayToOpen: Puzzle?
 
     private var gridColumns: [GridItem] {
         if horizontalSizeClass == .compact {
@@ -25,7 +28,11 @@ struct CategoryHomeView: View {
     var body: some View {
         ZStack(alignment: .topTrailing) {
             ScrollView {
-                HomeSocialProofHeader(horizontalPadding: hPad)
+                // Real progress instead of the old simulated "online now" counter and activity toasts,
+                // which App Review can treat as misleading (guideline 2.3.1 / 5.6).
+                HomeProgressHeader(horizontalPadding: hPad) { puzzle in
+                    openStoryOfTheDay(puzzle)
+                }
 
                 LazyVGrid(columns: gridColumns, spacing: horizontalSizeClass == .compact ? 14 : 18) {
                     ForEach(Array(PuzzleCategory.allCases.enumerated()), id: \.element.id) { index, category in
@@ -46,8 +53,6 @@ struct CategoryHomeView: View {
                 .padding(.bottom, 28)
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-
-            HomePremiumActivityToastOverlay(trailingPadding: hPad)
         }
         .background(Color.black.ignoresSafeArea())
         .navigationTitle("Categories")
@@ -69,9 +74,24 @@ struct CategoryHomeView: View {
         .navigationDestination(isPresented: $premiumNavActive) {
             PuzzleListView(category: .premiumStories)
         }
+        .navigationDestination(item: $storyOfTheDayToOpen) { puzzle in
+            PuzzleDetailView(puzzle: puzzle)
+        }
         .sheet(isPresented: $showPaymentPopup) {
             PaymentPopupView()
         }
+    }
+
+    private func openStoryOfTheDay(_ puzzle: Puzzle) {
+        let premium = paymentService.isPremium || userService.isPremium
+        guard dailyQuota.allowsOpening(puzzleId: puzzle.id, isPremium: premium) else {
+            showPaymentPopup = true
+            Haptics.lightImpact()
+            return
+        }
+        dailyQuota.recordOpen(puzzleId: puzzle.id, isPremium: premium)
+        Haptics.lightImpact()
+        storyOfTheDayToOpen = puzzle
     }
 
     // MARK: - Premium Tile
@@ -110,7 +130,7 @@ struct CategoryHomeView: View {
                                 .font(.system(size: 15, weight: .bold))
                                 .foregroundStyle(Color.white)
 
-                            Text("All stories + 50 premium mysteries")
+                            Text("Unlock every story, plus \(gameManager.puzzleCount(in: .premiumStories)) premium mysteries")
                                 .font(.system(size: 12))
                                 .foregroundStyle(Color.white.opacity(0.65))
                                 .multilineTextAlignment(.center)
@@ -145,6 +165,7 @@ struct CategoryHomeView: View {
 
 private struct CategoryTile: View {
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @Environment(GameManager.self) private var gameManager
     let category: PuzzleCategory
 
     private let cardRadius: CGFloat = 22
@@ -160,9 +181,9 @@ private struct CategoryTile: View {
     private var footerVPadding: CGFloat {
         horizontalSizeClass == .compact ? 11 : 13
     }
-    private var fakeStats: CategoryFakeStats {
-        CategoryFakeStats(seedSource: category.rawValue)
-    }
+
+    private var total: Int { gameManager.puzzleCount(in: category) }
+    private var solved: Int { gameManager.solvedCount(in: category) }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -203,10 +224,11 @@ private struct CategoryTile: View {
                         .frame(maxWidth: .infinity, alignment: .leading)
 
                     HStack(spacing: 6) {
-                        statsPill(systemImage: "book.closed.fill", value: "\(fakeStats.stories) stories")
-                        statsPill(systemImage: "person.2.fill", value: fakeStats.playersText)
-                        statsPill(systemImage: "star.fill", value: fakeStats.ratingText)
+                        statsPill(systemImage: "book.closed.fill", value: "\(total) stories")
+                        statsPill(systemImage: "checkmark.seal.fill", value: "\(solved) solved")
                     }
+
+                    CategoryProgressBar(solved: solved, total: total, tint: .red)
                 }
             }
             .padding(.horizontal, footerHPadding)
@@ -232,7 +254,7 @@ private struct CategoryTile: View {
         .shadow(color: Color.black.opacity(0.4), radius: horizontalSizeClass == .compact ? 10 : 16, x: 0, y: 8)
         .contentShape(RoundedRectangle(cornerRadius: cardRadius, style: .continuous))
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(category.rawValue) category, puzzles")
+        .accessibilityLabel("\(category.rawValue), \(total) stories, \(solved) solved")
         .accessibilityAddTraits(.isButton)
     }
 
@@ -262,6 +284,7 @@ private struct CategoryTile: View {
 
 private struct PremiumCategoryTile: View {
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @Environment(GameManager.self) private var gameManager
     let category: PuzzleCategory
 
     private let cardRadius: CGFloat = 22
@@ -269,9 +292,8 @@ private struct PremiumCategoryTile: View {
     private var heroHeight: CGFloat {
         AppLayout.categoryHeroHeight(sizeClass: horizontalSizeClass)
     }
-    private var fakeStats: CategoryFakeStats {
-        CategoryFakeStats(seedSource: category.rawValue + "_premium")
-    }
+    private var total: Int { gameManager.puzzleCount(in: category) }
+    private var solved: Int { gameManager.solvedCount(in: category) }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -323,7 +345,7 @@ private struct PremiumCategoryTile: View {
                         .font(.system(.subheadline, design: .default, weight: .semibold))
                         .foregroundStyle(Color.white)
                         .lineLimit(1)
-                    Text("Harry Potter & Lord of the Rings")
+                    Text("Real cases and true stories")
                         .font(.system(size: 10))
                         .foregroundStyle(Color(red: 1.0, green: 0.85, blue: 0.3).opacity(0.75))
                         .lineLimit(1)
@@ -332,9 +354,8 @@ private struct PremiumCategoryTile: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
 
                 HStack(spacing: 6) {
-                    statsPill(systemImage: "book.closed.fill", value: "\(fakeStats.stories) stories")
-                    statsPill(systemImage: "person.2.fill", value: fakeStats.playersText)
-                    statsPill(systemImage: "star.fill", value: fakeStats.ratingText)
+                    statsPill(systemImage: "book.closed.fill", value: "\(total) stories")
+                    statsPill(systemImage: "checkmark.seal.fill", value: "\(solved) solved")
                 }
             }
             .padding(.horizontal, horizontalSizeClass == .compact ? 11 : 14)
@@ -377,39 +398,147 @@ private struct PremiumCategoryTile: View {
     }
 }
 
-private struct CategoryFakeStats {
-    let stories: Int
-    let players: Int
-    let rating: Double
+// MARK: - Progress visuals
 
-    init(seedSource: String) {
-        let seed = CategoryFakeStats.stableSeed(from: seedSource)
-        stories = CategoryFakeStats.value(seed: seed, min: 12, max: 180)
-        players = CategoryFakeStats.value(seed: seed / 3 + 17, min: 10_000, max: 500_000)
-        let raw = Double(CategoryFakeStats.value(seed: seed / 5 + 29, min: 42, max: 50)) / 10.0
-        rating = min(5.0, max(4.2, raw))
-    }
+/// Thin solved/total bar on each category tile.
+private struct CategoryProgressBar: View {
+    let solved: Int
+    let total: Int
+    let tint: Color
 
-    var playersText: String {
-        if players >= 100_000 {
-            return String(format: "%.1fK players", Double(players) / 1_000.0)
+    var body: some View {
+        GeometryReader { geo in
+            ZStack(alignment: .leading) {
+                Capsule().fill(Color.white.opacity(0.1))
+                Capsule()
+                    .fill(solved == total && total > 0 ? Color.green : tint)
+                    .frame(width: total > 0 ? geo.size.width * CGFloat(solved) / CGFloat(total) : 0)
+            }
         }
-        return "\(players) players"
+        .frame(height: 4)
+        .animation(AppMotion.spring, value: solved)
+        .accessibilityHidden(true)
     }
+}
 
-    var ratingText: String {
-        String(format: "%.1f", rating)
-    }
+/// Top of the home screen: story of the day, overall progress ring and the player's streak.
+private struct HomeProgressHeader: View {
+    @Environment(GameManager.self) private var gameManager
+    @Environment(UserService.self) private var userService
+    let horizontalPadding: CGFloat
+    let onOpenStory: (Puzzle) -> Void
 
-    private static func value(seed: Int, min: Int, max: Int) -> Int {
-        let span = max - min + 1
-        return min + (abs(seed) % span)
-    }
+    private var solved: Int { gameManager.totalSolvedCount }
+    private var total: Int { gameManager.totalPuzzleCount }
 
-    private static func stableSeed(from source: String) -> Int {
-        source.unicodeScalars.reduce(0) { partial, scalar in
-            ((partial * 33) + Int(scalar.value)) & 0x7fffffff
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            HStack(spacing: 14) {
+                progressRing
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(solved == 0 ? "Your case file is empty" : "\(solved) of \(total) stories solved")
+                        .font(.headline)
+                        .foregroundStyle(Color.white)
+                    Text(solved == 0
+                         ? "Gather your friends and crack your first story."
+                         : "Keep going. \(max(total - solved, 0)) mysteries are still open.")
+                        .font(.subheadline)
+                        .foregroundStyle(Color.white.opacity(0.6))
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                Spacer(minLength: 0)
+                if userService.dailyStreak > 0 {
+                    VStack(spacing: 2) {
+                        Image(systemName: "flame.fill")
+                            .foregroundStyle(Color.orange)
+                        Text("\(userService.dailyStreak)")
+                            .font(.headline.monospacedDigit())
+                            .foregroundStyle(Color.white)
+                    }
+                    .accessibilityElement(children: .combine)
+                    .accessibilityLabel("\(userService.dailyStreak) day streak")
+                }
+            }
+
+            if let story = gameManager.storyOfTheDay {
+                Button {
+                    onOpenStory(story)
+                } label: {
+                    storyOfTheDayCard(story)
+                }
+                .buttonStyle(.plain)
+            }
         }
+        .padding(.horizontal, horizontalPadding)
+        .padding(.top, 12)
+        .padding(.bottom, 18)
+    }
+
+    private var progressRing: some View {
+        let fraction = total > 0 ? Double(solved) / Double(total) : 0
+        return ZStack {
+            Circle()
+                .stroke(Color.white.opacity(0.1), lineWidth: 6)
+            Circle()
+                .trim(from: 0, to: fraction)
+                .stroke(Color.red, style: StrokeStyle(lineWidth: 6, lineCap: .round))
+                .rotationEffect(.degrees(-90))
+                .animation(AppMotion.spring, value: fraction)
+            Text("\(Int((fraction * 100).rounded()))%")
+                .font(.caption.weight(.bold).monospacedDigit())
+                .foregroundStyle(Color.white)
+        }
+        .frame(width: 56, height: 56)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("\(solved) of \(total) stories solved")
+    }
+
+    private func storyOfTheDayCard(_ story: Puzzle) -> some View {
+        ZStack(alignment: .bottomLeading) {
+            Image(ClassicStoryArt.assetName(for: story) ?? story.category.categoryArtAssetName)
+                .resizable()
+                .scaledToFill()
+                .frame(height: 120)
+                .frame(maxWidth: .infinity)
+                .clipped()
+                .accessibilityHidden(true)
+            LinearGradient(
+                colors: [Color.black.opacity(0.0), Color.black.opacity(0.85)],
+                startPoint: .top,
+                endPoint: .bottom
+            )
+            VStack(alignment: .leading, spacing: 4) {
+                Label("Story of the day", systemImage: "sparkles")
+                    .font(.caption.weight(.bold))
+                    .textCase(.uppercase)
+                    .foregroundStyle(Color.red)
+                Text(story.title)
+                    .font(.title3.weight(.bold))
+                    .foregroundStyle(Color.white)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+                HStack(spacing: 8) {
+                    DifficultyBadge(difficulty: story.difficulty)
+                    Text(story.category.rawValue)
+                        .font(.caption.weight(.medium))
+                        .foregroundStyle(Color.white.opacity(0.7))
+                    if gameManager.isSolved(story) {
+                        Image(systemName: "checkmark.seal.fill")
+                            .foregroundStyle(Color.green)
+                            .accessibilityLabel("Solved")
+                    }
+                }
+            }
+            .padding(14)
+        }
+        .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 18, style: .continuous)
+                .strokeBorder(Color.red.opacity(0.35), lineWidth: 1)
+        )
+        .contentShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .accessibilityElement(children: .combine)
+        .accessibilityHint("Opens today’s story")
     }
 }
 

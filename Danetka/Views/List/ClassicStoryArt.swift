@@ -1,23 +1,15 @@
 import Foundation
 
-/// Maps Classic catalog puzzles to cropped story art in the asset catalog (order matches `PuzzleCatalog.classic`).
+/// Maps Classic puzzles to their story art in the asset catalog.
+/// Uses the stable catalog index (part of the puzzle ID), so renaming or reordering stories
+/// never mixes up the pictures. Classic stories 1–10 have art; newer ones fall back to category art.
 enum ClassicStoryArt {
-    private static let titlesInOrder: [String] = [
-        "The Man in the Elevator",
-        "The Car in the Desert",
-        "The Cabin in the Woods",
-        "The Restaurant Order",
-        "The Broken Match",
-        "The Light Goes Off",
-        "The Picture and the Gun",
-        "The Arm in the Grave",
-        "Sunday Stroll",
-        "The Sound of Silence",
-    ]
+    private static let illustratedIndices = 1...10
 
     static func assetName(for puzzle: Puzzle) -> String? {
         guard puzzle.category == .classic else { return nil }
-        guard let idx = titlesInOrder.firstIndex(of: puzzle.title) else { return nil }
-        return String(format: "ClassicStory%02d", idx + 1)
+        let index = PuzzleCatalog.catalogIndex(of: puzzle)
+        guard illustratedIndices.contains(index) else { return nil }
+        return String(format: "ClassicStory%02d", index)
     }
 }

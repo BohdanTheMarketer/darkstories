@@ -1,7 +1,10 @@
 import SwiftUI
 
-/// Every app launch: logo → sound prompt → voiced tutorial + quiz → main UI.
+/// First launch: logo → sound prompt → voiced tutorial + quiz → main UI.
+/// Later launches: a short logo splash → main UI. The tutorial can be replayed from Profile.
 struct AppLaunchRootView: View {
+    /// Set once the tutorial has been finished. Profile can reset it to replay the tutorial.
+    static let onboardingDoneKey = "hasCompletedOnboarding"
     private enum Phase {
         case logoSplash
         case soundPrompt
@@ -10,6 +13,7 @@ struct AppLaunchRootView: View {
     }
 
     @State private var phase: Phase = .logoSplash
+    @AppStorage(AppLaunchRootView.onboardingDoneKey) private var hasCompletedOnboarding = false
 
     var body: some View {
         ZStack {
@@ -29,6 +33,7 @@ struct AppLaunchRootView: View {
                 .transition(.opacity)
             case .onboarding:
                 OnboardingQuizView {
+                    hasCompletedOnboarding = true
                     withAnimation(.easeInOut(duration: 0.35)) {
                         phase = .main
                     }
@@ -37,6 +42,12 @@ struct AppLaunchRootView: View {
             }
         }
         .animation(.easeInOut(duration: 0.35), value: phase)
+        .onChange(of: hasCompletedOnboarding) { _, done in
+            // Profile → "Replay the how-to-play tutorial" resets the flag.
+            if !done, phase == .main {
+                phase = .onboarding
+            }
+        }
     }
 
     private var logoSplash: some View {
@@ -50,10 +61,11 @@ struct AppLaunchRootView: View {
                 .accessibilityLabel("Dark Stories")
         }
         .task {
-            try? await Task.sleep(for: .seconds(3))
+            // Returning players skip the tutorial and see the logo only briefly.
+            try? await Task.sleep(for: .seconds(hasCompletedOnboarding ? 1 : 3))
             await MainActor.run {
                 withAnimation(.easeInOut(duration: 0.35)) {
-                    phase = .soundPrompt
+                    phase = hasCompletedOnboarding ? .main : .soundPrompt
                 }
             }
         }

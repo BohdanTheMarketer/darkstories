@@ -7,6 +7,7 @@ struct PuzzleDetailView: View {
 
     @State private var phase: DetailPhase = .ready
     @State private var countdownTask: Task<Void, Never>?
+    @State private var revealedSolution = false
 
     /// Slightly wider than default so titles and buttons stay inside safe layout on narrow devices.
     private var hPad: CGFloat {
@@ -66,17 +67,18 @@ struct PuzzleDetailView: View {
                 }
                 .accessibilityLabel("Open host session")
 
-                Button {
-                    gameManager.markSolved(puzzle)
-                    Haptics.success()
-                } label: {
-                    Image(systemName: "checkmark.circle")
-                }
-                .accessibilityLabel("Mark puzzle as completed")
+                SolvedToggleButton(puzzle: puzzle)
             }
         }
         .toolbarBackground(Color.black.opacity(0.92), for: .navigationBar)
         .toolbarColorScheme(.dark, for: .navigationBar)
+        .onAppear {
+            // Coming back from the host screen, or reopening a story mid-game: keep the same timer.
+            if gameManager.hasRunningSession(for: puzzle) {
+                phase = .playing
+                gameManager.beginSession(with: puzzle)
+            }
+        }
         .onDisappear {
             countdownTask?.cancel()
             countdownTask = nil
@@ -95,7 +97,22 @@ struct PuzzleDetailView: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .fixedSize(horizontal: false, vertical: true)
 
-            Text("When your group is ready, start the timer and read the riddle aloud.")
+            HStack(spacing: 8) {
+                DifficultyBadge(difficulty: puzzle.difficulty)
+                if gameManager.isSolved(puzzle) {
+                    Label("Solved", systemImage: "checkmark.seal.fill")
+                        .font(.caption.weight(.semibold))
+                        .foregroundStyle(Color.green)
+                }
+                if let best = gameManager.bestSolveTime(puzzle) {
+                    Label(SolveTimeFormat.string(best), systemImage: "stopwatch")
+                        .font(.caption.weight(.medium))
+                        .foregroundStyle(Color.white.opacity(0.6))
+                        .accessibilityLabel("Best time \(SolveTimeFormat.string(best))")
+                }
+            }
+
+            Text("When your group is ready, start the timer and read the riddle aloud. Players ask yes-or-no questions; you answer only yes, no, or irrelevant.")
                 .font(.subheadline)
                 .foregroundStyle(Color.white.opacity(0.55))
                 .multilineTextAlignment(.leading)
@@ -167,7 +184,13 @@ struct PuzzleDetailView: View {
 
             HintsSectionView(puzzle: puzzle)
 
-            SolutionBoxView(solution: puzzle.solution)
+            SolutionBoxView(solution: puzzle.solution) {
+                revealedSolution = true
+            }
+
+            if revealedSolution || gameManager.isSolved(puzzle) {
+                SolvedCheckInView(puzzle: puzzle)
+            }
         }
         .frame(minWidth: 0, maxWidth: .infinity, alignment: .leading)
     }
@@ -217,14 +240,63 @@ private struct SessionTimerBar: View {
     }
 
     private func format(_ interval: TimeInterval) -> String {
-        let total = max(0, Int(interval))
-        let s = total % 60
-        let m = (total / 60) % 60
-        let h = total / 3600
-        if h > 0 {
-            return String(format: "%d:%02d:%02d", h, m, s)
+        SolveTimeFormat.string(interval)
+    }
+}
+
+/// Toolbar button that shows whether the story is solved and lets the host undo a mistaken tap.
+struct SolvedToggleButton: View {
+    @Environment(GameManager.self) private var gameManager
+    let puzzle: Puzzle
+
+    var body: some View {
+        let solved = gameManager.isSolved(puzzle)
+        Button {
+            gameManager.toggleSolved(puzzle)
+            if gameManager.isSolved(puzzle) {
+                Haptics.success()
+            } else {
+                Haptics.lightImpact()
+            }
+        } label: {
+            Image(systemName: solved ? "checkmark.circle.fill" : "checkmark.circle")
+                .foregroundStyle(solved ? Color.green : Color.white)
+                .contentTransition(.symbolEffect(.replace))
         }
-        return String(format: "%02d:%02d", m, s)
+        .accessibilityLabel(solved ? "Solved. Tap to mark as not solved" : "Mark puzzle as solved")
+    }
+}
+
+/// Coloured difficulty pill, the same colours as the tutorial legend (green, yellow, red).
+struct DifficultyBadge: View {
+    let difficulty: Difficulty
+
+    var body: some View {
+        Text(label)
+            .font(.caption2.weight(.bold))
+            .textCase(.uppercase)
+            .foregroundStyle(color)
+            .padding(.horizontal, 8)
+            .padding(.vertical, 3)
+            .background(Capsule().fill(color.opacity(0.16)))
+            .overlay(Capsule().strokeBorder(color.opacity(0.4), lineWidth: 1))
+            .accessibilityLabel("Difficulty \(label)")
+    }
+
+    private var label: String {
+        switch difficulty {
+        case .easy: return "Easy"
+        case .medium: return "Medium"
+        case .hard: return "Hard"
+        }
+    }
+
+    private var color: Color {
+        switch difficulty {
+        case .easy: return .green
+        case .medium: return .yellow
+        case .hard: return .red
+        }
     }
 }
 
