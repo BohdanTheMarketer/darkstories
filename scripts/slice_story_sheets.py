@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Cut generated story sheets into per-story image sets.
 
-Each sheet is a grid of story pictures: 3:2, 4 columns x 5 rows = 20, each cell centre-cropped to 1.75:1. Stories are taken in the order of
+Each sheet is a grid of story pictures: 4 columns x 5 rows = 20, each cell centre-cropped to 1.75:1.
+The sheet's aspect ratio is read from the file: a 3:2 sheet trims about 7% of each cell's width, a 16:9
+sheet about 21%; the script prints the trim and warns above 10%. Stories are taken in the order of
 content/stories/*.json (file order, then order inside each file), 20 per sheet, so sheet 1 covers stories
 1-20, sheet 2 covers 21-40 and so on. Each cell becomes Danetka/Assets.xcassets/Story-<category>-<NN>.imageset,
 which StoryArt picks up automatically.
@@ -74,6 +76,19 @@ def main():
     for sheet_path in args.sheets:
         sheet = Image.open(sheet_path)
         cw, ch = sheet.width / args.cols, sheet.height / args.rows
+        cell_aspect = cw / ch
+        print(f"{pathlib.Path(sheet_path).name}: {sheet.width}x{sheet.height} "
+              f"(sheet {sheet.width / sheet.height:.3f}:1, cell {cell_aspect:.3f}:1)")
+        if args.aspect:
+            if cell_aspect > args.aspect:
+                cut = 1 - args.aspect / cell_aspect
+                side = "width"
+            else:
+                cut = 1 - cell_aspect / args.aspect
+                side = "height"
+            print(f"  centre crop to {args.aspect}:1 trims {cut:.0%} of each cell's {side} ({cut / 2:.0%} per edge)")
+            if cut > 0.10:
+                print("  WARNING: that is more than 10%; subjects near the cell edges may be cut off")
         for r in range(args.rows):
             for c in range(args.cols):
                 if pos >= len(order):
