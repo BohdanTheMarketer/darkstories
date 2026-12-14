@@ -15,7 +15,6 @@ struct PuzzleDetailView: View {
     @State private var outcome: GameOutcome?
     @State private var nextStoryToOpen: Puzzle?
     @State private var showPaywall = false
-    @State private var narrator = RiddleNarrator()
 
     private var hPad: CGFloat {
         let base = AppLayout.horizontalPadding(sizeClass: horizontalSizeClass)
@@ -65,7 +64,7 @@ struct PuzzleDetailView: View {
             }
             .scrollIndicators(.hidden)
         }
-        .background(ScreenBackground(assetName: phase == .playing ? "BgGame" : "BgStory", scrim: 0.55))
+        .background(ScreenBackground(assetName: phase == .playing ? "BgGame" : "BgStory", scrim: 0.72))
         .navigationTitle(puzzle.category.rawValue)
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(Color.black.opacity(0.92), for: .navigationBar)
@@ -86,7 +85,6 @@ struct PuzzleDetailView: View {
         .onDisappear {
             countdownTask?.cancel()
             countdownTask = nil
-            narrator.stop()
             if phase == .playing {
                 gameManager.endSession()
             }
@@ -214,10 +212,6 @@ struct PuzzleDetailView: View {
 
             HostAnswerPad(puzzle: puzzle)
 
-            if !puzzle.keyFacts.isEmpty {
-                FactTrackerView(puzzle: puzzle)
-            }
-
             HintsSectionView(puzzle: puzzle)
 
             SolutionBoxView(solution: puzzle.solution) {
@@ -266,23 +260,6 @@ struct PuzzleDetailView: View {
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(Color.white.opacity(0.7))
                 Spacer(minLength: 0)
-                Button {
-                    if narrator.isSpeaking {
-                        narrator.stop()
-                    } else {
-                        narrator.speakRiddle(title: puzzle.title, body: puzzle.riddle)
-                    }
-                    Haptics.lightImpact()
-                } label: {
-                    Label(narrator.isSpeaking ? "Stop" : "Read aloud",
-                          systemImage: narrator.isSpeaking ? "stop.fill" : "speaker.wave.2.fill")
-                        .font(.caption.weight(.bold))
-                        .padding(.horizontal, 10)
-                        .padding(.vertical, 6)
-                        .background(Capsule().fill(Color.white.opacity(0.12)))
-                        .foregroundStyle(Color.white)
-                }
-                .buttonStyle(.plain)
             }
             Text(puzzle.riddle)
                 .font(.system(.title3, design: .serif))
@@ -341,7 +318,6 @@ struct PuzzleDetailView: View {
     }
 
     private func playAgain() {
-        narrator.stop()
         gameManager.resetSession(for: puzzle)
         withAnimation(AppMotion.spring) {
             outcome = nil

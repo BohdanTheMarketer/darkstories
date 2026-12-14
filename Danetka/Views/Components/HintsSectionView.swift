@@ -32,7 +32,7 @@ struct HintsSectionView: View {
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(GameColors.gold.opacity(0.95))
             Spacer(minLength: 0)
-            Text("Each hint costs 1 star")
+            Text("\(revealedCount) of \(puzzle.hints.count) used")
                 .font(.caption2.weight(.semibold))
                 .foregroundStyle(Color.white.opacity(0.5))
         }
@@ -102,31 +102,49 @@ private struct HintRowView: View {
         }
     }
 
+    /// A clear two-part button: what it does on the left, what it costs on the right.
     private var revealButton: some View {
         Button(action: onReveal) {
-            HStack(spacing: 8) {
+            HStack(spacing: 12) {
                 Image(systemName: "lightbulb.fill")
-                Text("Open hint \(index + 1)  ·  −1 ★")
-                    .font(.subheadline.weight(.semibold))
-                    .multilineTextAlignment(.center)
-                    .minimumScaleFactor(0.85)
-                    .lineLimit(2)
+                    .font(.title3)
+                    .foregroundStyle(GameColors.gold)
+                    .frame(width: 36, height: 36)
+                    .background(Circle().fill(GameColors.gold.opacity(0.18)))
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Get a hint")
+                        .font(.headline)
+                        .foregroundStyle(.white)
+                    Text("Hint \(index + 1) of \(totalHints)")
+                        .font(.caption)
+                        .foregroundStyle(Color.white.opacity(0.6))
+                }
+                Spacer(minLength: 8)
+                HStack(spacing: 4) {
+                    Text("−1")
+                        .font(.subheadline.weight(.heavy).monospacedDigit())
+                    Image(systemName: "star.fill")
+                        .font(.caption.weight(.bold))
+                }
+                .foregroundStyle(.black)
+                .padding(.horizontal, 10)
+                .padding(.vertical, 6)
+                .background(Capsule().fill(GameColors.gold))
             }
-            .foregroundStyle(Color.white)
-            .frame(maxWidth: .infinity)
-            .padding(.horizontal, 8)
-            .padding(.vertical, 12)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 10)
             .background(
-                RoundedRectangle(cornerRadius: 12, style: .continuous)
-                    .fill(GameColors.gold.opacity(0.16))
+                RoundedRectangle(cornerRadius: 14, style: .continuous)
+                    .fill(Color.white.opacity(0.08))
                     .overlay(
-                        RoundedRectangle(cornerRadius: 12, style: .continuous)
-                            .strokeBorder(GameColors.gold.opacity(0.45), lineWidth: 1)
+                        RoundedRectangle(cornerRadius: 14, style: .continuous)
+                            .strokeBorder(GameColors.gold.opacity(0.5), lineWidth: 1)
                     )
             )
+            .contentShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
         }
-        .buttonStyle(.plain)
-        .accessibilityLabel("Open hint \(index + 1), costs one star")
+        .danetkaPressScale()
+        .accessibilityLabel("Get hint \(index + 1) of \(totalHints). Costs one star.")
     }
 
     private var lockedRow: some View {

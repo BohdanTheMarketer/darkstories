@@ -83,24 +83,16 @@ struct CategoryHomeView: View {
             .padding(.bottom, 28)
         }
         .scrollIndicators(.hidden)
-        .background(ScreenBackground(assetName: "BgHome", scrim: 0.35))
+        .background(ScreenBackground(assetName: "BgHome", scrim: 0.62))
         .navigationTitle("")
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(Color.black.opacity(0.85), for: .navigationBar)
         .toolbarColorScheme(.dark, for: .navigationBar)
         .toolbar {
             ToolbarItem(placement: .topBarLeading) {
-                HStack(spacing: 8) {
-                    Image("DarkStoriesLogo")
-                        .resizable()
-                        .scaledToFill()
-                        .frame(width: 30, height: 30)
-                        .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
-                        .accessibilityHidden(true)
-                    Text("Dark Stories")
-                        .font(.system(.headline, design: .rounded).weight(.heavy))
-                        .foregroundStyle(.white)
-                }
+                Text("Dark Stories")
+                    .font(.system(.headline, design: .rounded).weight(.heavy))
+                    .foregroundStyle(.white)
             }
             ToolbarItemGroup(placement: .topBarTrailing) {
                 if userService.dailyStreak > 0 {

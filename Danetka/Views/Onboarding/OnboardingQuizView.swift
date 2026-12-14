@@ -30,7 +30,7 @@ struct OnboardingQuizView: View {
 
     var body: some View {
         ZStack {
-            ScreenBackground(assetName: "BgOnboarding", scrim: 0.45)
+            ScreenBackground(assetName: "BgOnboarding", scrim: 0.62)
 
             VStack(spacing: 0) {
                 HStack {

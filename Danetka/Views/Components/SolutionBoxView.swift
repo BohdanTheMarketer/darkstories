@@ -6,10 +6,7 @@ struct SolutionBoxView: View {
     var onRevealed: (() -> Void)?
 
     @State private var isRevealed = false
-    /// Fills while the host holds the card; the answer opens when it is full.
-    @State private var holdProgress: CGFloat = 0
-
-    private let holdDuration: Double = 1.0
+    @State private var showConfirm = false
 
     private var inset: CGFloat {
         AppLayout.cardPadding(sizeClass: horizontalSizeClass)
@@ -57,56 +54,39 @@ struct SolutionBoxView: View {
         .animation(.easeInOut(duration: 0.25), value: isRevealed)
     }
 
-    /// Blurred answer under frosted glass. Holding for a second opens it, so a stray tap never spoils the story.
+    /// Blurred answer with one clear button. Tapping it asks once, so a stray tap never spoils the story.
     private var lockedCard: some View {
-        ZStack {
-            Text(solution)
-                .font(.body)
-                .blur(radius: 14)
-                .foregroundStyle(Color.white.opacity(0.2))
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .accessibilityHidden(true)
+        VStack(spacing: 12) {
+            Text("Open it only when the group gives up or has cracked it.")
+                .font(.footnote)
+                .foregroundStyle(Color.white.opacity(0.65))
+                .multilineTextAlignment(.center)
+                .frame(maxWidth: .infinity)
+                .fixedSize(horizontal: false, vertical: true)
 
-            RoundedRectangle(cornerRadius: 12, style: .continuous)
-                .fill(.thickMaterial)
-                .environment(\.colorScheme, .dark)
-
-            VStack(spacing: 12) {
-                Text("Hold to reveal the answer")
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(Color.white)
-                GeometryReader { geo in
-                    ZStack(alignment: .leading) {
-                        Capsule().fill(Color.white.opacity(0.12))
-                        Capsule()
-                            .fill(LinearGradient(colors: [GameColors.gold, GameColors.no],
-                                                 startPoint: .leading, endPoint: .trailing))
-                            .frame(width: geo.size.width * holdProgress)
-                    }
+            Button {
+                Haptics.lightImpact()
+                showConfirm = true
+            } label: {
+                HStack(spacing: 8) {
+                    Image(systemName: "eye.fill")
+                    Text("Show the answer")
                 }
-                .frame(height: 8)
-                Text("Only when the group gives up or has cracked it.")
-                    .font(.footnote)
-                    .foregroundStyle(Color.white.opacity(0.55))
-                    .multilineTextAlignment(.center)
-                    .fixedSize(horizontal: false, vertical: true)
+                .font(.headline.weight(.bold))
+                .foregroundStyle(.black)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 14)
+                .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(GameColors.gold))
             }
-            .padding(16)
+            .danetkaPressScale()
+            .accessibilityHint("Only the host should look.")
         }
-        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-        .contentShape(Rectangle())
-        .onLongPressGesture(minimumDuration: holdDuration, pressing: { pressing in
-            if pressing { Haptics.lightImpact() }
-            withAnimation(pressing ? .linear(duration: holdDuration) : .easeOut(duration: 0.2)) {
-                holdProgress = pressing ? 1 : 0
-            }
-        }) {
-            reveal()
+        .confirmationDialog("Show the answer?", isPresented: $showConfirm, titleVisibility: .visible) {
+            Button("Show the answer") { reveal() }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("Only the host should look at the screen.")
         }
-        .accessibilityElement(children: .combine)
-        .accessibilityLabel("Solution hidden")
-        .accessibilityHint("Double tap and hold to reveal the solution.")
-        .accessibilityAction(named: "Reveal solution") { reveal() }
     }
 
     private func reveal() {

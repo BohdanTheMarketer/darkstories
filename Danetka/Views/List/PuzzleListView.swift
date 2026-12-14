@@ -38,7 +38,7 @@ struct PuzzleListView: View {
                 defaultList
             }
         }
-        .background(ScreenBackground(assetName: "BgStoryList", scrim: 0.5))
+        .background(ScreenBackground(assetName: "BgStoryList", scrim: 0.68))
         .navigationTitle(category.rawValue)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {

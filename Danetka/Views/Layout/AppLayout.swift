@@ -32,7 +32,9 @@ enum GameColors {
 /// Full-screen illustrated background (BgHome, BgStory, BgGame…) with a dark scrim so text stays readable.
 struct ScreenBackground: View {
     let assetName: String
-    var scrim: Double = 0.45
+    var scrim: Double = 0.6
+    /// Softens the art so text and cards stand out from it.
+    var blur: CGFloat = 6
 
     var body: some View {
         // The image sits in an overlay so it never makes the parent wider than the screen.
@@ -41,6 +43,7 @@ struct ScreenBackground: View {
                 Image(assetName)
                     .resizable()
                     .scaledToFill()
+                    .blur(radius: blur, opaque: true)
                     .accessibilityHidden(true)
             }
             .overlay { Color.black.opacity(scrim) }

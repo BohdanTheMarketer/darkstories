@@ -17,7 +17,7 @@ struct PaymentPopupView: View {
 
     var body: some View {
         ZStack {
-            ScreenBackground(assetName: "BgPaywall", scrim: 0.55)
+            ScreenBackground(assetName: "BgPaywall", scrim: 0.66)
 
             // Ambient gold glow
             RadialGradient(
