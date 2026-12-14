@@ -12,6 +12,9 @@ which StoryArt picks up automatically.
     python3 scripts/slice_story_sheets.py --cols 4 --rows 5 --start 41 sheet3.png   # only sheet 3
 
 --inset trims a few pixels from each cell edge to drop gutters between pictures. --dry-run lists the mapping.
+
+UI sheets: pass --names with one asset name per cell (row by row) and --aspect 0 to keep cells as they are:
+    python3 scripts/slice_story_sheets.py --cols 5 --rows 5 --aspect 0 --png --names icons.txt icons.png
 """
 import argparse
 import json
@@ -49,11 +52,17 @@ def crop_to_aspect(image, aspect):
     return image.crop((0, top, w, top + new_h))
 
 
-def write_imageset(name, image):
+def write_imageset(name, image, png=False):
     folder = ASSETS / f"{name}.imageset"
     folder.mkdir(exist_ok=True)
-    filename = f"{name}.jpg"
-    image.convert("RGB").save(folder / filename, quality=88, optimize=True)
+    for old in folder.glob(f"{name}.*"):
+        old.unlink()
+    if png:
+        filename = f"{name}.png"
+        image.save(folder / filename, optimize=True)
+    else:
+        filename = f"{name}.jpg"
+        image.convert("RGB").save(folder / filename, quality=88, optimize=True)
     contents = {"images": [{"filename": filename, "idiom": "universal"}], "info": {"author": "xcode", "version": 1}}
     (folder / "Contents.json").write_text(json.dumps(contents, indent=2) + "\n")
 
@@ -68,10 +77,17 @@ def main():
     ap.add_argument("--aspect", type=float, default=1.75,
                     help="width:height each cell is centre-cropped to (1.75 fits the 206 pt story card); 0 keeps the cell as is")
     ap.add_argument("--max-width", type=int, default=1200, help="cells wider than this are scaled down")
+    ap.add_argument("--names", help="text file with one asset name per line, used instead of the story order "
+                                    "(for UI sheets: category covers, icons, illustrations, backgrounds)")
+    ap.add_argument("--png", action="store_true", help="save cells as PNG (keeps transparency, e.g. for icons)")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
-    order = story_order()
+    if args.names:
+        names = [ln.strip() for ln in pathlib.Path(args.names).read_text().splitlines() if ln.strip()]
+        order = [(None, n, n) for n in names]
+    else:
+        order = story_order()
     pos = args.start - 1
     for sheet_path in args.sheets:
         sheet = Image.open(sheet_path)
@@ -94,7 +110,7 @@ def main():
                 if pos >= len(order):
                     return
                 slug, index, title = order[pos]
-                name = f"Story-{slug}-{index:02d}"
+                name = index if slug is None else f"Story-{slug}-{index:02d}"
                 print(f"{pos + 1:3d}  {pathlib.Path(sheet_path).name} r{r + 1}c{c + 1} -> {name}  ({title})")
                 if not args.dry_run:
                     box = (round(c * cw) + args.inset, round(r * ch) + args.inset,
@@ -104,7 +120,7 @@ def main():
                         cell = crop_to_aspect(cell, args.aspect)
                     if cell.width > args.max_width:
                         cell = cell.resize((args.max_width, round(cell.height * args.max_width / cell.width)), Image.LANCZOS)
-                    write_imageset(name, cell)
+                    write_imageset(name, cell, png=args.png)
                 pos += 1
 
 
