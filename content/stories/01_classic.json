@@ -1,0 +1,218 @@
+[
+  {
+    "category": "classic",
+    "index": 1,
+    "difficulty": "easy",
+    "title": "The Man in the Elevator",
+    "riddle": "A man lives on the 10th floor. Every morning he takes the elevator down to the lobby. Every evening he rides it only to the 7th floor and walks the last three flights, unless it has rained that day or someone else is in the elevator. Why?",
+    "solution": "He is very short and can only reach the button for the 7th floor. On rainy days he carries an umbrella and uses it to press 10. When someone else is in the elevator, he simply asks them to press it for him.",
+    "facts": [
+      "He cannot reach the higher buttons.",
+      "The umbrella extends his reach.",
+      "Another passenger can press the button for him."
+    ],
+    "hints": [
+      "The elevator works perfectly. The problem is the man.",
+      "Think about what an umbrella can do besides keeping you dry.",
+      "It is all about how high he can reach."
+    ]
+  },
+  {
+    "category": "classic",
+    "index": 12,
+    "difficulty": "medium",
+    "title": "The Unopened Package",
+    "riddle": "A man lies dead in the middle of an empty field. Next to him is an unopened package. There are no footprints leading to the body. How did he die?",
+    "solution": "He jumped from a plane, and the package is his parachute, which failed to open. He fell to his death in the field, which is why there are no footprints.",
+    "facts": [
+      "He arrived from above.",
+      "The package is a parachute.",
+      "The parachute did not open."
+    ],
+    "hints": [
+      "He did not walk into the field.",
+      "The package was supposed to save his life.",
+      "He came from the sky."
+    ]
+  },
+  {
+    "category": "classic",
+    "index": 11,
+    "difficulty": "easy",
+    "title": "Romeo and Juliet",
+    "riddle": "Romeo and Juliet are found dead on the floor of a room. Around them are shards of glass and a puddle of water. The window is open, and the cat is sitting calmly on the sofa. What happened?",
+    "solution": "Romeo and Juliet are goldfish. A gust of wind through the open window knocked their bowl off the table. The bowl shattered and the fish died on the floor.",
+    "facts": [
+      "Romeo and Juliet are not people.",
+      "They are goldfish.",
+      "Their bowl fell and broke."
+    ],
+    "hints": [
+      "Romeo and Juliet were never human.",
+      "The glass and water came from their home.",
+      "They needed the water to live."
+    ]
+  },
+  {
+    "category": "classic",
+    "index": 4,
+    "difficulty": "hard",
+    "title": "The Restaurant Order",
+    "riddle": "A man walks into a seaside restaurant and orders albatross soup. He takes one spoonful, puts the spoon down, walks out, and kills himself. Why?",
+    "solution": "Years earlier he was shipwrecked with his wife and other survivors. His wife died. To keep him alive, the others fed him what they said was albatross. Tasting real albatross now, he realises the meat he ate back then was something else: his own wife.",
+    "facts": [
+      "He once survived a shipwreck.",
+      "He was told he had eaten albatross.",
+      "The real taste reveals he ate human flesh."
+    ],
+    "hints": [
+      "He has tasted ‘albatross’ before.",
+      "The first time was on a lifeboat or desert island, not in a restaurant.",
+      "Someone did not survive the shipwreck, and nobody told him what he was eating."
+    ]
+  },
+  {
+    "category": "classic",
+    "index": 5,
+    "difficulty": "medium",
+    "title": "The Broken Match",
+    "riddle": "A man is found dead in the middle of a desert, far from any road. He holds a broken match in his hand. What happened?",
+    "solution": "He was one of several people in a hot-air balloon that was losing height over the desert. They threw everything overboard, but it was not enough. They drew matches to decide who would jump, and he drew the short, broken one.",
+    "facts": [
+      "He was travelling in a hot-air balloon.",
+      "The balloon had to lose weight.",
+      "The match was a lottery and he lost."
+    ],
+    "hints": [
+      "He did not walk into the desert.",
+      "The match was not used to light anything.",
+      "Someone had to leave so the others could survive."
+    ]
+  },
+  {
+    "category": "classic",
+    "index": 6,
+    "difficulty": "medium",
+    "title": "The Light Goes Off",
+    "riddle": "A man turns off the light before going to bed. In the morning he reads the news and kills himself. Why?",
+    "solution": "He was a lighthouse keeper. By switching off the lighthouse lamp he left the coast in darkness, and a ship crashed into the rocks during the night. When he read that everyone aboard had died, he could not live with it.",
+    "facts": [
+      "He works in a lighthouse.",
+      "The light he switched off guided ships.",
+      "A ship was wrecked because of it."
+    ],
+    "hints": [
+      "It was not an ordinary bedroom light.",
+      "Other people depended on that light, far away.",
+      "Think about the sea and the rocks."
+    ]
+  },
+  {
+    "category": "classic",
+    "index": 2,
+    "difficulty": "medium",
+    "title": "The Car in the Desert",
+    "riddle": "Two travellers are found dead inside their car in the desert. The doors are locked from the inside, the ignition is still on, and the fuel tank is empty. There are no wounds and no poison, and nobody else was there. What happened?",
+    "solution": "Their car got stuck in the sand at night. Desert nights are freezing, so they kept the engine running to stay warm. Drifting sand blocked the exhaust pipe, the cabin filled with carbon monoxide, and they died in their sleep.",
+    "facts": [
+      "The desert night was very cold.",
+      "They kept the engine running for heat.",
+      "Sand blocked the exhaust and the fumes killed them."
+    ],
+    "hints": [
+      "The desert is not always hot.",
+      "The empty tank tells you the engine ran for hours.",
+      "Something they could not see or smell killed them."
+    ]
+  },
+  {
+    "category": "classic",
+    "index": 3,
+    "difficulty": "easy",
+    "title": "The Cabin in the Woods",
+    "riddle": "Deep in a forest stands a cabin. Inside, dozens of people are dead. Nobody walked there, and nobody lived there. What happened?",
+    "solution": "It is the cabin of a passenger plane that crashed in the forest. The passengers died in the crash, so nobody walked there and nobody lived there.",
+    "facts": [
+      "The cabin is not a house.",
+      "It is part of an aeroplane.",
+      "The plane crashed into the forest."
+    ],
+    "hints": [
+      "Forget logs and fireplaces.",
+      "Lots of people sat in that cabin in rows.",
+      "The cabin came down from the sky."
+    ]
+  },
+  {
+    "category": "classic",
+    "index": 7,
+    "difficulty": "hard",
+    "title": "The Picture and the Gun",
+    "riddle": "A man looks at a photograph on the front page of the morning paper. He nods slowly, takes his revolver out of a drawer, and shoots himself. Why?",
+    "solution": "The photograph shows a man who was executed that morning for a murder. The reader is the real murderer. Seeing the face of the innocent man who died in his place, he can no longer live with his guilt.",
+    "facts": [
+      "The man in the photo was executed.",
+      "He was innocent.",
+      "The reader committed the crime himself."
+    ],
+    "hints": [
+      "The reader recognises the case, not the face.",
+      "The man in the picture paid for someone else’s crime.",
+      "The reader knows exactly who is guilty."
+    ]
+  },
+  {
+    "category": "classic",
+    "index": 8,
+    "difficulty": "hard",
+    "title": "The Arm in the Grave",
+    "riddle": "A man receives a parcel. Inside is a human arm. He looks at it calmly, nods, and buries it in a small grave in his garden. Why?",
+    "solution": "Years ago he and two friends were stranded without food. They agreed that each of them would give up an arm to keep the others alive. The sender was rescued before his turn came, but he kept his promise and sent his arm.",
+    "facts": [
+      "Three men were stranded without food.",
+      "They made a pact to sacrifice an arm each.",
+      "The sender kept the promise after the rescue."
+    ],
+    "hints": [
+      "The man was expecting this parcel.",
+      "It is about a promise made in a desperate situation.",
+      "Count the arms of the people in that story."
+    ]
+  },
+  {
+    "category": "classic",
+    "index": 9,
+    "difficulty": "easy",
+    "title": "Sunday Stroll",
+    "riddle": "A man leaves home, turns left three times, and comes back home. Waiting for him there are two men wearing masks. Who are they?",
+    "solution": "It is a baseball game. The man runs the bases, turning left at each one, and comes back to home plate. The two masked men are the catcher and the umpire.",
+    "facts": [
+      "‘Home’ is not a house.",
+      "It is a baseball game.",
+      "The masked men are the catcher and the umpire."
+    ],
+    "hints": [
+      "Nobody is in danger.",
+      "Think of a game played on a diamond.",
+      "The masks are for protection, not disguise."
+    ]
+  },
+  {
+    "category": "classic",
+    "index": 10,
+    "difficulty": "medium",
+    "title": "The Sound of Silence",
+    "riddle": "In the middle of a performance the music suddenly stopped. A moment later the woman was dead. What happened?",
+    "solution": "She was a blindfolded tightrope walker. The orchestra stopped playing to tell her she had reached the end of the rope. The music stopped too early, she stepped off, and she fell.",
+    "facts": [
+      "She was performing blindfolded.",
+      "She walked a tightrope high above the ground.",
+      "The silence was her signal to step off."
+    ],
+    "hints": [
+      "She could not see during the act.",
+      "She was high above the audience.",
+      "The music told her where she was."
+    ]
+  }
+]

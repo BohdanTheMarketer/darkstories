@@ -4,11 +4,20 @@ import StoreKit
 struct PaymentPopupView: View {
     @Environment(PaymentService.self) private var paymentService
     @Environment(UserService.self) private var userService
+    @Environment(GameManager.self) private var gameManager
     @Environment(\.dismiss) private var dismiss
+
+    /// Stories that only Premium unlocks: everything past the free ones in each category, plus Premium Stories.
+    private var lockedStoryCount: Int {
+        PuzzleCategory.allCases.reduce(0) { sum, category in
+            let count = gameManager.puzzleCount(in: category)
+            return sum + (category.isPremium ? count : max(0, count - AppConfig.freeStoriesPerCategory))
+        }
+    }
 
     var body: some View {
         ZStack {
-            Color.black.ignoresSafeArea()
+            ScreenBackground(assetName: "BgPaywall", scrim: 0.66)
 
             // Ambient gold glow
             RadialGradient(
@@ -35,36 +44,18 @@ struct PaymentPopupView: View {
                         .padding(.trailing, 24)
                     }
 
-                    // Hero icon
-                    ZStack {
-                        Circle()
-                            .fill(
-                                RadialGradient(
-                                    colors: [
-                                        Color(red: 0.85, green: 0.65, blue: 0.15).opacity(0.35),
-                                        Color.clear,
-                                    ],
-                                    center: .center,
-                                    startRadius: 20,
-                                    endRadius: 80
-                                )
-                            )
-                            .frame(width: 130, height: 130)
-
-                        Image(systemName: "wand.and.stars")
-                            .font(.system(size: 58, weight: .medium))
-                            .foregroundStyle(
-                                LinearGradient(
-                                    colors: [
-                                        Color(red: 1.0, green: 0.85, blue: 0.35),
-                                        Color(red: 0.85, green: 0.55, blue: 0.1),
-                                    ],
-                                    startPoint: .topLeading,
-                                    endPoint: .bottomTrailing
-                                )
-                            )
-                            .symbolRenderingMode(.hierarchical)
-                    }
+                    // Hero illustration
+                    Image("IllusPaywall")
+                        .resizable()
+                        .scaledToFit()
+                        .frame(maxWidth: 220)
+                        .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 26, style: .continuous)
+                                .strokeBorder(GameColors.gold.opacity(0.5), lineWidth: 1)
+                        )
+                        .shadow(color: GameColors.gold.opacity(0.3), radius: 18, y: 8)
+                        .accessibilityHidden(true)
                     .padding(.top, 8)
                     .padding(.bottom, 24)
 
@@ -86,9 +77,9 @@ struct PaymentPopupView: View {
 
                     // Feature list
                     VStack(alignment: .leading, spacing: 12) {
-                        FeatureRow(icon: "infinity", text: "Unlimited access to all stories in every category")
-                        FeatureRow(icon: "sparkles", text: "50 hand-picked premium mysteries — our deepest, most intriguing cases")
-                        FeatureRow(icon: "wand.and.stars", text: "Exclusive Premium Stories collection (Harry Potter & LOTR–inspired)")
+                        FeatureRow(icon: "infinity", text: "All \(gameManager.totalPuzzleCount) stories, play as much as you like")
+                        FeatureRow(icon: "lock.open.fill", text: "\(lockedStoryCount) stories that free play can’t open")
+                        FeatureRow(icon: "sparkles", text: "\(gameManager.puzzleCount(in: .premiumStories)) Premium Stories based on real cases and events")
                         FeatureRow(icon: "person.2.fill", text: "Family Sharing included")
                         FeatureRow(icon: "arrow.clockwise", text: "One-time purchase — restores on all your devices")
                     }
@@ -112,10 +103,15 @@ struct PaymentPopupView: View {
                             )
                             .padding(.bottom, 16)
                     } else {
-                        Text("$3.99 — Lifetime Access")
-                            .font(.system(size: 16, weight: .semibold))
-                            .foregroundStyle(Color(red: 1.0, green: 0.85, blue: 0.35))
-                            .padding(.bottom, 16)
+                        // Never show a hard-coded price: it is wrong in every other currency and price tier.
+                        HStack(spacing: 8) {
+                            ProgressView()
+                                .tint(Color(red: 1.0, green: 0.85, blue: 0.35))
+                            Text("Lifetime Access")
+                                .font(.system(size: 16, weight: .semibold))
+                                .foregroundStyle(Color(red: 1.0, green: 0.85, blue: 0.35))
+                        }
+                        .padding(.bottom, 16)
                     }
 
                     // Error
@@ -182,7 +178,7 @@ struct PaymentPopupView: View {
                     .disabled(paymentService.isPurchasing || paymentService.isRestoring)
                     .padding(.top, 4)
 
-                    Text("Payment is charged to your Apple ID at confirmation of purchase. The purchase is non-refundable except as required by law.")
+                    Text("One-time purchase, not a subscription. Payment is charged to your Apple ID at confirmation of purchase.")
                         .font(.system(size: 11))
                         .foregroundStyle(Color.white.opacity(0.28))
                         .multilineTextAlignment(.center)
@@ -222,5 +218,6 @@ private struct FeatureRow: View {
     PaymentPopupView()
         .environment(PaymentService())
         .environment(UserService())
+        .environment(GameManager())
         .preferredColorScheme(.dark)
 }

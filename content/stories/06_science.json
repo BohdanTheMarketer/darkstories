@@ -1,0 +1,200 @@
+[
+  {
+    "category": "science",
+    "index": 21,
+    "difficulty": "medium",
+    "title": "The Miner’s Bird",
+    "riddle": "Coal miners used to take a small yellow songbird down the mine with them. When the bird stopped singing, they ran out immediately. Why?",
+    "solution": "Canaries are much more sensitive to poisonous gases like carbon monoxide. If the bird fell ill, deadly gas was building up and the miners had to leave.",
+    "facts": [
+      "The bird was an early warning.",
+      "It reacted to gas before people did.",
+      "The gas was invisible and odourless."
+    ],
+    "hints": [
+      "The bird was not a pet.",
+      "Mines can fill with invisible danger.",
+      "Small bodies react faster."
+    ]
+  },
+  {
+    "category": "science",
+    "index": 12,
+    "difficulty": "medium",
+    "title": "The Vase on the Windowsill",
+    "riddle": "A family comes home to find their curtains on fire. Nobody was home, there was no electricity on, and the only thing near the curtains was a round glass vase full of water. What happened?",
+    "solution": "The round vase full of water acted like a magnifying glass. It focused the sunlight onto the curtains until they caught fire.",
+    "facts": [
+      "The sun started the fire.",
+      "The vase focused the light.",
+      "It worked like a lens."
+    ],
+    "hints": [
+      "The fire started on a sunny afternoon.",
+      "The vase was round and full.",
+      "What do you use to start a fire with sunlight?"
+    ]
+  },
+  {
+    "category": "science",
+    "index": 16,
+    "difficulty": "medium",
+    "title": "Breaking Step",
+    "riddle": "Soldiers are ordered to stop marching in step whenever they cross a bridge. Why?",
+    "solution": "Marching in step can make the bridge vibrate at its natural frequency. The vibrations build up until the bridge can collapse, which has happened in history.",
+    "facts": [
+      "The rhythm is the danger.",
+      "Bridges sway at a natural rate.",
+      "It is called resonance."
+    ],
+    "hints": [
+      "It is not about the soldiers’ weight.",
+      "Many feet hit the bridge at exactly the same time.",
+      "Think of pushing a swing at the right moment."
+    ]
+  },
+  {
+    "category": "science",
+    "index": 11,
+    "difficulty": "medium",
+    "title": "Flying Home",
+    "riddle": "A woman has a perfect week of deep-sea diving. On the last morning she does one final dive, then catches her flight home. Halfway through the flight she collapses in terrible pain. Why?",
+    "solution": "She flew too soon after diving. Nitrogen absorbed during the dive formed bubbles in her blood as the cabin pressure dropped, giving her decompression sickness, also called the bends.",
+    "facts": [
+      "Diving loads the body with nitrogen.",
+      "Air pressure in a plane is lower.",
+      "She got the bends."
+    ],
+    "hints": [
+      "She was perfectly healthy before the flight.",
+      "Divers are told to wait a day before flying.",
+      "Think about pressure changes."
+    ]
+  },
+  {
+    "category": "science",
+    "index": 13,
+    "difficulty": "hard",
+    "title": "Undressed in the Snow",
+    "riddle": "A missing hiker is found dead in deep snow, almost naked, with his warm clothes folded beside him. There was no attack. Why did he take off his clothes?",
+    "solution": "In the final stage of severe hypothermia, the body’s temperature control fails and the person suddenly feels burning hot. Freezing people often undress just before they die.",
+    "facts": [
+      "He undressed himself.",
+      "He was freezing to death.",
+      "Hypothermia made him feel hot."
+    ],
+    "hints": [
+      "He was not confused by alcohol.",
+      "The cold played a trick on his brain.",
+      "What does extreme cold do to how warm you feel?"
+    ]
+  },
+  {
+    "category": "science",
+    "index": 14,
+    "difficulty": "hard",
+    "title": "The Silent Valley",
+    "riddle": "One night in 1986, nearly two thousand people and all their animals die in their sleep in villages around a calm lake in Cameroon. There is no fire, no flood and no attack. What killed them?",
+    "solution": "The deep lake suddenly released a huge cloud of carbon dioxide that had built up from volcanic activity below it. The heavy gas rolled down into the valleys and suffocated everyone.",
+    "facts": [
+      "The lake released a gas.",
+      "The gas was heavier than air.",
+      "It was carbon dioxide."
+    ],
+    "hints": [
+      "The lake sits on volcanic ground.",
+      "Something invisible flowed down the hills.",
+      "What gas do we breathe out?"
+    ]
+  },
+  {
+    "category": "science",
+    "index": 15,
+    "difficulty": "hard",
+    "title": "The Green Room",
+    "riddle": "In the 1800s, children in wealthy homes kept falling ill whenever they slept in rooms decorated with a fashionable bright green wallpaper. Why?",
+    "solution": "The popular green dye contained arsenic. In damp rooms, mould released poisonous arsenic gas from the wallpaper.",
+    "facts": [
+      "The colour itself was the problem.",
+      "The dye contained poison.",
+      "It was arsenic."
+    ],
+    "hints": [
+      "The illness only happened in green rooms.",
+      "Old pigments were made from strange ingredients.",
+      "Think about a famous poison."
+    ]
+  },
+  {
+    "category": "science",
+    "index": 17,
+    "difficulty": "hard",
+    "title": "The Two Wards",
+    "riddle": "In a hospital in the 1840s, mothers in one maternity ward die far more often than in the ward next door. The only difference is that one ward is run by doctors and the other by midwives. Why?",
+    "solution": "The doctors came straight from dissecting corpses without washing their hands and carried infection to the mothers. The midwives never did dissections.",
+    "facts": [
+      "The doctors spread the deaths.",
+      "They came from the morgue.",
+      "They did not wash their hands."
+    ],
+    "hints": [
+      "The doctors were skilled and careful.",
+      "Think about what doctors did before seeing patients.",
+      "This discovery led to hand-washing."
+    ]
+  },
+  {
+    "category": "science",
+    "index": 18,
+    "difficulty": "medium",
+    "title": "Drowned in the Desert",
+    "riddle": "A man is found drowned in a desert where it has not rained for months. How?",
+    "solution": "A storm far away in the mountains sent a sudden flash flood down the dry riverbed where he was walking.",
+    "facts": [
+      "There was a lot of water for a short time.",
+      "The rain fell far away.",
+      "It was a flash flood."
+    ],
+    "hints": [
+      "The sky above him was clear.",
+      "He was in a dry riverbed.",
+      "Water can travel a long way very fast."
+    ]
+  },
+  {
+    "category": "science",
+    "index": 19,
+    "difficulty": "hard",
+    "title": "The Lost Expedition",
+    "riddle": "In 1845 a famous British expedition sets off to the Arctic with three years of tinned food. Over time the men become confused, weak and unable to think clearly, and the whole expedition dies. What was slowly poisoning them?",
+    "solution": "The cans were sealed with lead solder. Lead leaked into their food and gave them lead poisoning.",
+    "facts": [
+      "The poison was in their food supply.",
+      "It came from the containers.",
+      "It was lead."
+    ],
+    "hints": [
+      "The food itself was not spoiled.",
+      "Tins were new technology then.",
+      "What metal was used to seal them?"
+    ]
+  },
+  {
+    "category": "science",
+    "index": 20,
+    "difficulty": "hard",
+    "title": "The Glowing Girls",
+    "riddle": "In the 1920s, young women who painted watch faces were told to shape their brushes with their lips to get a fine point. Years later, their jaws began to crumble. Why?",
+    "solution": "The glow-in-the-dark paint contained radium. Every time they licked their brushes, they swallowed a little radioactive material.",
+    "facts": [
+      "The paint glowed in the dark.",
+      "They swallowed some each time.",
+      "It was radioactive."
+    ],
+    "hints": [
+      "The paint was special.",
+      "They put the brushes in their mouths.",
+      "What made the numbers glow?"
+    ]
+  }
+]

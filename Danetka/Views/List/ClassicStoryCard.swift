@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Wide noir story tile: art strip, serif title, gold difficulty pill, host action (matches reference layout).
+/// Wide noir story tile: art strip, serif title, gold difficulty pill, stars earned and a play button.
 struct ClassicStoryCard: View {
     @Environment(GameManager.self) private var gameManager
     let puzzle: Puzzle
@@ -11,14 +11,8 @@ struct ClassicStoryCard: View {
     let onHost: () -> Void
 
     private let corner: CGFloat = 20
-    private let cardHeight: CGFloat = 172
-    private var fakePlayersCount: Int {
-        fakeStoriesRangeValue(min: 10_000, max: 500_000)
-    }
-    private var fakeRating: Double {
-        let raw = Double(fakeStoriesRangeValue(min: 42, max: 50)) / 10.0
-        return min(5.0, max(4.2, raw))
-    }
+    /// About 20% taller than the original 172 pt strip, so story art has room to breathe.
+    private let cardHeight: CGFloat = 206
 
     var body: some View {
         ZStack(alignment: .bottomTrailing) {
@@ -56,12 +50,20 @@ struct ClassicStoryCard: View {
 
                             Spacer(minLength: 14)
 
-                            HStack(spacing: 8) {
-                                statsPill(systemImage: "person.2.fill", value: "\(formattedPlayers(fakePlayersCount)) played")
-                                statsPill(systemImage: "star.fill", value: String(format: "%.1f", fakeRating))
-                                Spacer(minLength: 0)
+                            if !isLocked {
+                                HStack(spacing: 8) {
+                                    if let stars = gameManager.bestStars(puzzle) {
+                                        StarRow(filled: stars, size: 12)
+                                    }
+                                    if let best = gameManager.bestSolveTime(puzzle) {
+                                        statsPill(systemImage: "stopwatch.fill", value: "Best \(SolveTimeFormat.string(best))")
+                                    }
+                                    if let plays = gameManager.playStats.plays(of: puzzle) {
+                                        statsPill(systemImage: "person.3.fill", value: StoryPlayStats.short(plays))
+                                    }
+                                    Spacer(minLength: 0)
+                                }
                             }
-                            .opacity(isLocked ? 0.45 : 1)
 
                             Spacer(minLength: 10)
 
@@ -77,7 +79,7 @@ struct ClassicStoryCard: View {
                                 if !isLocked, gameManager.isSolved(puzzle) {
                                     Image(systemName: "checkmark.seal.fill")
                                         .font(.caption.weight(.semibold))
-                                        .foregroundStyle(Color.red.opacity(0.95))
+                                        .foregroundStyle(GameColors.yes)
                                         .accessibilityLabel("Completed")
                                 }
                                 Spacer(minLength: 0)
@@ -117,7 +119,7 @@ struct ClassicStoryCard: View {
             .accessibilityLabel(isLocked ? "Locked story, tap to unlock Premium" : puzzle.title)
 
             Button(action: onHost) {
-                Image(systemName: isLocked ? "lock.fill" : "person.wave.2.fill")
+                Image(systemName: isLocked ? "lock.fill" : "play.fill")
                     .font(.system(size: 19, weight: .semibold))
                     .foregroundStyle(
                         isLocked
@@ -144,7 +146,7 @@ struct ClassicStoryCard: View {
             .padding(.leading, 14)
             .padding(.trailing, 18)
             .padding(.bottom, 14)
-            .accessibilityLabel(isLocked ? "Locked — unlock with Premium" : "Host session")
+            .accessibilityLabel(isLocked ? "Locked — unlock with Premium" : "Play")
         }
     }
 
@@ -274,24 +276,6 @@ struct ClassicStoryCard: View {
         )
     }
 
-    private func formattedPlayers(_ value: Int) -> String {
-        if value >= 100_000 {
-            return String(format: "%.0fK", Double(value) / 1_000.0)
-        }
-        return "\(value)"
-    }
-
-    private func fakeStoriesRangeValue(min: Int, max: Int) -> Int {
-        let seed = stableSeed(from: puzzle.title)
-        let span = max - min + 1
-        return min + (seed % span)
-    }
-
-    private func stableSeed(from source: String) -> Int {
-        source.unicodeScalars.reduce(0) { partial, scalar in
-            ((partial * 31) + Int(scalar.value)) & 0x7fffffff
-        }
-    }
 }
 
 #Preview {

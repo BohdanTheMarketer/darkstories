@@ -1,0 +1,200 @@
+[
+  {
+    "category": "logic",
+    "index": 11,
+    "difficulty": "easy",
+    "title": "The Surgeon",
+    "riddle": "A father and his son are in a car crash. The father dies, and the boy is rushed to hospital. The surgeon looks at him and says, “I can’t operate on this boy. He’s my son.” How is that possible?",
+    "solution": "The surgeon is the boy’s mother.",
+    "facts": [
+      "The father really died.",
+      "The surgeon is the boy’s parent.",
+      "The surgeon is a woman."
+    ],
+    "hints": [
+      "There is no step-father or second father.",
+      "Question your first picture of the surgeon.",
+      "Who else is the boy’s parent?"
+    ]
+  },
+  {
+    "category": "logic",
+    "index": 12,
+    "difficulty": "easy",
+    "title": "Arrived on Friday",
+    "riddle": "A cowboy rides into town on Friday. He stays for exactly three days and leaves on Friday. How?",
+    "solution": "His horse is called Friday.",
+    "facts": [
+      "The calendar is normal.",
+      "Friday is not a day here.",
+      "It is a name."
+    ],
+    "hints": [
+      "He did not stay a whole week.",
+      "Read the sentence again: what is he riding on?",
+      "Horses have names too."
+    ]
+  },
+  {
+    "category": "logic",
+    "index": 14,
+    "difficulty": "easy",
+    "title": "The Wrong Way",
+    "riddle": "A truck driver goes the wrong way down a one-way street, right past a police officer, who does nothing. Why?",
+    "solution": "The truck driver was walking, not driving.",
+    "facts": [
+      "No law was broken.",
+      "He was not in his truck.",
+      "He was on foot."
+    ],
+    "hints": [
+      "The officer was doing his job properly.",
+      "A truck driver is not always driving.",
+      "How else can you go down a street?"
+    ]
+  },
+  {
+    "category": "logic",
+    "index": 13,
+    "difficulty": "medium",
+    "title": "Four South Walls",
+    "riddle": "A man builds a square house. Every one of its four walls faces south. A bear walks past the window. What colour is the bear?",
+    "solution": "White. The only place where every wall faces south is the North Pole, so the bear is a polar bear.",
+    "facts": [
+      "The house stands at a special place on Earth.",
+      "Every direction from it is south.",
+      "It is the North Pole."
+    ],
+    "hints": [
+      "Geography matters more than the bear.",
+      "Where on Earth is every direction the same?",
+      "Which bears live there?"
+    ]
+  },
+  {
+    "category": "logic",
+    "index": 1,
+    "difficulty": "hard",
+    "title": "Three Switches",
+    "riddle": "Outside a closed room are three switches. Inside the room is one ordinary light bulb, and only one switch controls it. You may flip the switches as much as you like, but you may open the door only once. How do you find the right switch?",
+    "solution": "Turn on the first switch and wait ten minutes. Turn it off, turn on the second switch, and open the door. If the bulb is lit, it is the second switch. If it is off but warm, it is the first. If it is off and cold, it is the third.",
+    "facts": [
+      "You can use more than your eyes.",
+      "A bulb that has been on gets hot.",
+      "Lit, warm and cold give three different answers."
+    ],
+    "hints": [
+      "Time is on your side.",
+      "Light is not the only thing a bulb gives off.",
+      "Try touching the bulb."
+    ]
+  },
+  {
+    "category": "logic",
+    "index": 15,
+    "difficulty": "medium",
+    "title": "The Window Cleaner",
+    "riddle": "A window cleaner falls off a ladder outside a forty-storey building and doesn’t get hurt at all. How?",
+    "solution": "He fell off the bottom rung, so he only dropped a few centimetres.",
+    "facts": [
+      "He really fell off the ladder.",
+      "He was not high up.",
+      "He was on the lowest step."
+    ],
+    "hints": [
+      "Nothing broke his fall.",
+      "The building’s height doesn’t matter.",
+      "Which step was he on?"
+    ]
+  },
+  {
+    "category": "logic",
+    "index": 16,
+    "difficulty": "medium",
+    "title": "The Border Crash",
+    "riddle": "A plane crashes exactly on the border between two countries. Where do they bury the survivors?",
+    "solution": "Nowhere. You don’t bury survivors.",
+    "facts": [
+      "The border is irrelevant.",
+      "Survivors are alive.",
+      "Nobody buries living people."
+    ],
+    "hints": [
+      "It is not a question of law.",
+      "Read one word very carefully.",
+      "What does ‘survivor’ mean?"
+    ]
+  },
+  {
+    "category": "logic",
+    "index": 17,
+    "difficulty": "medium",
+    "title": "No Parachute",
+    "riddle": "A man jumps out of a plane without a parachute and walks away without a scratch. How?",
+    "solution": "The plane was parked on the runway.",
+    "facts": [
+      "He did jump out of a real plane.",
+      "The plane was not flying.",
+      "It was on the ground."
+    ],
+    "hints": [
+      "He was not lucky, and nothing caught him.",
+      "Nobody said the plane was in the air.",
+      "Where do planes spend a lot of their time?"
+    ]
+  },
+  {
+    "category": "logic",
+    "index": 18,
+    "difficulty": "hard",
+    "title": "Shot, Drowned and Hung",
+    "riddle": "A man shoots his wife, holds her under water for five minutes, then hangs her up. Half an hour later they go out to dinner together. How?",
+    "solution": "He is a photographer. He shot a photo of her, developed it in a water bath, and hung it up to dry.",
+    "facts": [
+      "Nobody was hurt.",
+      "He works with old-fashioned film.",
+      "He was developing a photograph."
+    ],
+    "hints": [
+      "The wife is perfectly fine.",
+      "All three verbs have a second meaning.",
+      "Think of a darkroom."
+    ]
+  },
+  {
+    "category": "logic",
+    "index": 19,
+    "difficulty": "easy",
+    "title": "Not Twins",
+    "riddle": "Two boys are born to the same mother on the same day, at the same hour, in the same year. Yet they are not twins. How?",
+    "solution": "They are two of a set of triplets.",
+    "facts": [
+      "They are brothers.",
+      "There is a third child.",
+      "They are triplets."
+    ],
+    "hints": [
+      "Nothing unusual about the birth.",
+      "Count the babies again.",
+      "Who else was born that day?"
+    ]
+  },
+  {
+    "category": "logic",
+    "index": 20,
+    "difficulty": "easy",
+    "title": "The Bearded Barber",
+    "riddle": "A man shaves twenty times a day, yet he still has a long, thick beard. How?",
+    "solution": "He is a barber. He shaves twenty customers a day, not himself.",
+    "facts": [
+      "He shaves very often.",
+      "He never shaves himself.",
+      "It is his job."
+    ],
+    "hints": [
+      "His razor is fine.",
+      "Who is he shaving?",
+      "Think about his profession."
+    ]
+  }
+]

@@ -5,6 +5,8 @@ final class ProgressStore {
     private let defaults: UserDefaults
     private let solvedKey = "solvedPuzzleIds"
     private let viewedKey = "viewedPuzzleIds"
+    private let bestTimeKey = "bestSolveSecondsByPuzzle"
+    private let starsKey = "bestStarsByPuzzle"
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
@@ -22,13 +24,28 @@ final class ProgressStore {
 
     // MARK: - Local write + remote sync
 
+    /// Marks a puzzle solved. A solved puzzle always counts as viewed too, locally and remotely.
     func markSolved(id: UUID, userId: UUID? = nil) {
         var set = solvedIds()
         guard !set.contains(id) else { return }
         set.insert(id)
         defaults.set(Array(set.map(\.uuidString)), forKey: solvedKey)
+        var viewed = viewedIds()
+        if viewed.insert(id).inserted {
+            defaults.set(Array(viewed.map(\.uuidString)), forKey: viewedKey)
+        }
         if let userId {
             Task { await upsertProgress(puzzleId: id, userId: userId, solved: true, viewed: true) }
+        }
+    }
+
+    /// Lets a player undo an accidental “solved” tap.
+    func unmarkSolved(id: UUID, userId: UUID? = nil) {
+        var set = solvedIds()
+        guard set.remove(id) != nil else { return }
+        defaults.set(Array(set.map(\.uuidString)), forKey: solvedKey)
+        if let userId {
+            Task { await upsertProgress(puzzleId: id, userId: userId, solved: false, viewed: true) }
         }
     }
 
@@ -38,8 +55,44 @@ final class ProgressStore {
         set.insert(id)
         defaults.set(Array(set.map(\.uuidString)), forKey: viewedKey)
         if let userId {
-            Task { await upsertProgress(puzzleId: id, userId: userId, solved: false, viewed: true) }
+            // Never send solved:false for a puzzle that is already solved on this device:
+            // the upsert would overwrite the remote solved flag.
+            let solved = isSolved(id: id)
+            Task { await upsertProgress(puzzleId: id, userId: userId, solved: solved, viewed: true) }
         }
+    }
+
+    // MARK: - Solve times (local only)
+
+    func bestSolveTime(id: UUID) -> TimeInterval? {
+        bestTimes()[id.uuidString]
+    }
+
+    /// Keeps the fastest time. Times under 5 seconds are ignored (a tap, not a real game).
+    func recordSolveTime(_ seconds: TimeInterval, id: UUID) {
+        guard seconds >= 5 else { return }
+        var times = bestTimes()
+        if let current = times[id.uuidString], current <= seconds { return }
+        times[id.uuidString] = seconds
+        defaults.set(times, forKey: bestTimeKey)
+    }
+
+    // MARK: - Stars (local only)
+
+    /// Best star rating (1-3) the group earned on this story.
+    func bestStars(id: UUID) -> Int? {
+        (defaults.dictionary(forKey: starsKey) as? [String: Int])?[id.uuidString]
+    }
+
+    func recordStars(_ stars: Int, id: UUID) {
+        var all = defaults.dictionary(forKey: starsKey) as? [String: Int] ?? [:]
+        if let current = all[id.uuidString], current >= stars { return }
+        all[id.uuidString] = min(3, max(1, stars))
+        defaults.set(all, forKey: starsKey)
+    }
+
+    private func bestTimes() -> [String: Double] {
+        defaults.dictionary(forKey: bestTimeKey) as? [String: Double] ?? [:]
     }
 
     // MARK: - Sync from Supabase on login
@@ -80,6 +133,8 @@ final class ProgressStore {
     func clearAll() {
         defaults.removeObject(forKey: solvedKey)
         defaults.removeObject(forKey: viewedKey)
+        defaults.removeObject(forKey: bestTimeKey)
+        defaults.removeObject(forKey: starsKey)
     }
 
     // MARK: - Private

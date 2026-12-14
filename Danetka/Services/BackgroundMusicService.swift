@@ -12,7 +12,8 @@ final class BackgroundMusicService: NSObject, AVAudioPlayerDelegate {
     private var trackURLs: [URL] = []
     private var trackIndex = 0
 
-    private let enabledKey = "danetka.bgMusic.enabled"
+    /// New key so every player, old installs included, starts with music off. It can be turned on in Profile.
+    private let enabledKey = "danetka.bgMusic.enabled.v2"
     private let volumeKey = "danetka.bgMusic.volume"
 
     /// Max effective gain (keeps playback subtle).
@@ -23,7 +24,7 @@ final class BackgroundMusicService: NSObject, AVAudioPlayerDelegate {
         if defaults.object(forKey: enabledKey) != nil {
             isEnabled = defaults.bool(forKey: enabledKey)
         } else {
-            isEnabled = true
+            isEnabled = false
         }
         let stored = defaults.object(forKey: volumeKey) as? Float ?? 0.45
         volume = min(1, max(0, stored))

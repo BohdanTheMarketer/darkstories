@@ -1,0 +1,218 @@
+[
+  {
+    "category": "darkStories",
+    "index": 11,
+    "difficulty": "medium",
+    "title": "The Puddle Under the Rope",
+    "riddle": "A man is found hanged from the ceiling of a locked, completely empty room. His feet hang a metre above the floor. There is no chair, no ladder, no furniture, only a puddle of water beneath him. How did he do it?",
+    "solution": "He stood on a large block of ice, put the noose around his neck, and waited. The ice melted, leaving only a puddle of water.",
+    "facts": [
+      "He did it himself.",
+      "He stood on something that disappeared.",
+      "It was a block of ice."
+    ],
+    "hints": [
+      "Nobody else was in the room.",
+      "The water is the key to the whole story.",
+      "What turns into a puddle if you wait long enough?"
+    ]
+  },
+  {
+    "category": "darkStories",
+    "index": 12,
+    "difficulty": "easy",
+    "title": "The Dead Man’s Tape",
+    "riddle": "A man is found shot dead at his desk, the gun in his hand and a cassette recorder in front of him. The detective presses play: “I can’t go on anymore,” says the man’s voice, followed by a gunshot. The detective immediately says it was murder. Why?",
+    "solution": "The tape was rewound to the start. A man who shot himself at the end of the recording could not have rewound it, so someone else was in the room afterwards: the killer.",
+    "facts": [
+      "The tape played from the beginning.",
+      "A dead man cannot rewind a tape.",
+      "Someone else touched the recorder after the shot."
+    ],
+    "hints": [
+      "The recording itself sounds genuine.",
+      "Think about what the detective did before pressing play.",
+      "Who wound the tape back?"
+    ]
+  },
+  {
+    "category": "darkStories",
+    "index": 13,
+    "difficulty": "medium",
+    "title": "The Funeral",
+    "riddle": "At her mother’s funeral, a woman meets a charming stranger and falls in love at first sight. She never gets his name or number. A week later she kills her own sister. Why?",
+    "solution": "She hoped the man would come to her sister’s funeral too, so she could see him again.",
+    "facts": [
+      "She wanted to meet the stranger again.",
+      "She had met him at a funeral.",
+      "She created another funeral."
+    ],
+    "hints": [
+      "Her sister did nothing wrong.",
+      "She was thinking only about the stranger.",
+      "Where is she most likely to see him again?"
+    ]
+  },
+  {
+    "category": "darkStories",
+    "index": 14,
+    "difficulty": "medium",
+    "title": "The Diver in the Forest",
+    "riddle": "After a forest fire, firefighters find a man in full scuba gear lying dead among the burnt trees, kilometres from the sea. How did he get there?",
+    "solution": "He was diving in the sea when a firefighting plane scooped up water to drop on the burning forest. He was scooped up with the water and dropped on the fire.",
+    "facts": [
+      "He was diving in the sea.",
+      "A firefighting plane collected water nearby.",
+      "He was dropped along with the water."
+    ],
+    "hints": [
+      "He really was diving that day.",
+      "Something huge visited the sea that afternoon.",
+      "How do firefighters get so much water to a forest fire?"
+    ]
+  },
+  {
+    "category": "darkStories",
+    "index": 15,
+    "difficulty": "hard",
+    "title": "The Shortened Cane",
+    "riddle": "The smallest man in the circus is found dead in his trailer. Beside him lies his walking cane, which is a little shorter than it was yesterday. Why did he kill himself?",
+    "solution": "His fame and his job depended on being the smallest man in the world. A rival secretly sawed a few centimetres off his cane. When he picked it up, he thought he had grown, believed his career was over, and took his own life.",
+    "facts": [
+      "Being tiny was his livelihood.",
+      "Someone shortened his cane.",
+      "He believed he had grown taller."
+    ],
+    "hints": [
+      "He was not attacked.",
+      "He used the cane to judge his own height.",
+      "He thought his body had changed."
+    ]
+  },
+  {
+    "category": "darkStories",
+    "index": 16,
+    "difficulty": "medium",
+    "title": "New Shoes",
+    "riddle": "A woman buys a beautiful new pair of high-heeled shoes. That evening she wears them to work, and she dies. What happened?",
+    "solution": "She was the assistant in a knife-throwing act. Her new heels made her a few centimetres taller, and the knife thrower, who had practised for years with her usual height, hit her.",
+    "facts": [
+      "She worked in a circus act.",
+      "The heels made her taller.",
+      "A knife aimed for her old height hit her."
+    ],
+    "hints": [
+      "The shoes were not dangerous by themselves.",
+      "Her job required her to stand perfectly still.",
+      "A few centimetres made all the difference."
+    ]
+  },
+  {
+    "category": "darkStories",
+    "index": 17,
+    "difficulty": "hard",
+    "title": "The Fish That Got Away",
+    "riddle": "A man is found dead in a phone booth. The glass is shattered, the receiver is dangling, and he has deep cuts on his wrists. He was not attacked. What happened?",
+    "solution": "He was a keen fisherman telling a friend on the phone about the enormous fish that got away. As he spread his arms wide to show its size, he smashed both hands through the glass, cut his wrists, and bled to death.",
+    "facts": [
+      "He was boasting about a fish.",
+      "He spread his arms to show the size.",
+      "His arms broke the glass walls of the booth."
+    ],
+    "hints": [
+      "He was having a cheerful conversation.",
+      "He was describing something big.",
+      "The booth was too small for his gesture."
+    ]
+  },
+  {
+    "category": "darkStories",
+    "index": 18,
+    "difficulty": "hard",
+    "title": "The Dark Tunnel",
+    "riddle": "A man is happily riding a train for the first time in years. The train enters a long tunnel. Before it comes out the other side, he has jumped from the window. Why?",
+    "solution": "He had been blind for years, and an operation had just restored his sight. When the train plunged into darkness, he thought the operation had failed and he had gone blind again. In despair he jumped.",
+    "facts": [
+      "He had recently regained his sight.",
+      "He did not realise it was a tunnel.",
+      "He thought he was blind again."
+    ],
+    "hints": [
+      "It was a very special day for him.",
+      "Darkness meant something terrible to him.",
+      "Think about what he had just got back."
+    ]
+  },
+  {
+    "category": "darkStories",
+    "index": 19,
+    "difficulty": "hard",
+    "title": "The Judge’s Dilemma",
+    "riddle": "A man is found guilty of murder. The evidence is overwhelming and the law is clear, yet the judge has no choice but to let him walk free. Why?",
+    "solution": "The murderer is one of a pair of conjoined twins. Sending him to prison would also punish his innocent brother, so the court cannot lock him up.",
+    "facts": [
+      "He cannot be separated from someone else.",
+      "That person is innocent.",
+      "They are conjoined twins."
+    ],
+    "hints": [
+      "The judge has no doubt about his guilt.",
+      "Punishing him would punish someone else too.",
+      "He is never alone."
+    ]
+  },
+  {
+    "category": "darkStories",
+    "index": 20,
+    "difficulty": "hard",
+    "title": "Four Corners",
+    "riddle": "Four climbers shelter from a blizzard in a pitch-black square hut. To stay awake, each stands in a corner. One walks along the wall to the next corner and taps the person there, who walks to the next corner, and so on. They keep it up all night. In the morning they run out of the hut in terror. Why?",
+    "solution": "With only four people the game breaks after one round: the fourth climber walks to the corner where the first one started, and that corner is empty. For the tapping to go on all night, a fifth person had to be standing in that corner.",
+    "facts": [
+      "With four people, one corner is always empty.",
+      "The game should have stopped after one round.",
+      "Someone else was in the hut."
+    ],
+    "hints": [
+      "Try the game with four coins on a table.",
+      "After one round, somebody should have found an empty corner.",
+      "Count the people again."
+    ]
+  },
+  {
+    "category": "darkStories",
+    "index": 21,
+    "difficulty": "medium",
+    "title": "The Babysitter’s Calls",
+    "riddle": "A babysitter keeps getting calls from a stranger who asks, “Have you checked the children?” The police trace the calls and tell her to get out of the house immediately. Why?",
+    "solution": "The calls were coming from the second phone line upstairs. The caller was inside the house the whole time.",
+    "facts": [
+      "The calls came from the same address.",
+      "The house had a second phone upstairs.",
+      "The caller was inside the house."
+    ],
+    "hints": [
+      "The police were not worried about the outside.",
+      "Where was the caller physically?",
+      "Old houses often had more than one phone."
+    ]
+  },
+  {
+    "category": "darkStories",
+    "index": 22,
+    "difficulty": "medium",
+    "title": "Scratches on the Lid",
+    "riddle": "When an old cemetery is moved, workers open one of the coffins. The inside of the lid is covered in deep scratches, and the skeleton’s fingertips are broken. What happened?",
+    "solution": "The woman inside was buried alive. She had fallen into a deep coma that looked like death, woke up in the coffin, and tried to claw her way out.",
+    "facts": [
+      "She was not dead when she was buried.",
+      "Doctors mistook a coma for death.",
+      "She scratched the lid trying to escape."
+    ],
+    "hints": [
+      "Nobody opened the coffin before.",
+      "The scratches were made from the inside.",
+      "Doctors made a terrible mistake."
+    ]
+  }
+]

@@ -1,16 +1,10 @@
 import SwiftUI
 
-private enum PuzzleListDestination: Hashable {
-    case detail(Puzzle)
-    case hostSession(Puzzle)
-}
-
 struct PuzzleListView: View {
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Environment(GameManager.self) private var gameManager
     @Environment(PaymentService.self) private var paymentService
     @Environment(UserService.self) private var userService
-    @Environment(DailyStoryQuota.self) private var dailyQuota
 
     let category: PuzzleCategory
 
@@ -21,7 +15,7 @@ struct PuzzleListView: View {
 
     @State private var difficultyFilter: Difficulty? = nil
     @State private var unsolvedOnly = false
-    @State private var destination: PuzzleListDestination?
+    @State private var destination: Puzzle?
     @State private var showPaywall = false
 
     private var puzzles: [Puzzle] {
@@ -38,13 +32,13 @@ struct PuzzleListView: View {
 
     var body: some View {
         Group {
-            if category == .classic {
+            if StoryArt.usesCardLayout(category: category, puzzles: puzzles) {
                 classicStoriesScroll
             } else {
                 defaultList
             }
         }
-        .background(Color.black)
+        .background(ScreenBackground(assetName: "BgStoryList", scrim: 0.68))
         .navigationTitle(category.rawValue)
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -65,12 +59,13 @@ struct PuzzleListView: View {
         }
         .toolbarBackground(Color.black.opacity(0.92), for: .navigationBar)
         .toolbarColorScheme(.dark, for: .navigationBar)
-        .navigationDestination(item: $destination) { dest in
-            switch dest {
-            case .detail(let puzzle):
-                PuzzleDetailView(puzzle: puzzle)
-            case .hostSession(let puzzle):
-                GameSessionView(puzzle: puzzle)
+        .task { await gameManager.playStats.refresh() }
+        .navigationDestination(item: $destination) { puzzle in
+            PuzzleDetailView(puzzle: puzzle)
+        }
+        .safeAreaInset(edge: .bottom) {
+            if !isPremium {
+                freeOpensPill
             }
         }
         .sheet(isPresented: $showPaywall) {
@@ -80,14 +75,82 @@ struct PuzzleListView: View {
         .onChange(of: unsolvedOnly) { _, _ in Haptics.lightImpact() }
     }
 
+    /// Tells free players the rule up front (2 free stories in every category) instead of surprising them with the paywall.
+    private var freeOpensPill: some View {
+        let free = category.isPremium ? 0 : AppConfig.freeStoriesPerCategory
+        let total = gameManager.puzzleCount(in: category)
+        return HStack(spacing: 10) {
+            GameIcon(name: "IconUnlocked", size: 24)
+            Text(free > 0
+                 ? "\(free) of \(total) stories here are free"
+                 : "Premium Stories are part of Premium")
+                .font(.footnote.weight(.semibold))
+                .foregroundStyle(Color.white.opacity(0.85))
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+            Spacer(minLength: 0)
+            Button("Unlock all") {
+                showPaywall = true
+                Haptics.lightImpact()
+            }
+            .font(.footnote.weight(.bold))
+            .buttonStyle(.borderedProminent)
+            .tint(Color.red)
+            .controlSize(.small)
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 10)
+        .background(.ultraThinMaterial, in: Capsule())
+        .environment(\.colorScheme, .dark)
+        .padding(.horizontal, 16)
+        .padding(.bottom, 6)
+    }
+
+    /// Category cover with progress and, once there is enough real data, how many games were played here.
+    private var categoryHeader: some View {
+        let solved = gameManager.solvedCount(in: category)
+        let total = gameManager.puzzleCount(in: category)
+        return ZStack(alignment: .bottomLeading) {
+            Image(category.categoryArtAssetName)
+                .resizable()
+                .scaledToFill()
+                .frame(height: 150)
+                .frame(maxWidth: .infinity)
+                .clipped()
+                .accessibilityHidden(true)
+            LinearGradient(colors: [.clear, .black.opacity(0.85)], startPoint: .top, endPoint: .bottom)
+            HStack(alignment: .bottom, spacing: 12) {
+                GameIcon(name: category.iconAssetName, size: 48)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(category.rawValue)
+                        .font(.system(.title2, design: .serif).weight(.bold))
+                        .foregroundStyle(.white)
+                    HStack(spacing: 10) {
+                        Text("\(solved) of \(total) solved")
+                        if let plays = gameManager.playStats.plays(in: category) {
+                            Label("\(StoryPlayStats.short(plays)) games played", systemImage: "person.3.fill")
+                        }
+                    }
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(Color.white.opacity(0.75))
+                }
+                Spacer(minLength: 0)
+            }
+            .padding(14)
+        }
+        .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).strokeBorder(Color.white.opacity(0.15), lineWidth: 0.5))
+    }
+
     private var classicStoriesScroll: some View {
         ScrollView {
             LazyVStack(spacing: 16) {
+                categoryHeader
                 ForEach(Array(puzzles.enumerated()), id: \.element.id) { index, puzzle in
                     let unlocked = isPuzzleUnlocked(puzzle)
                     ClassicStoryCard(
                         puzzle: puzzle,
-                        artAssetName: ClassicStoryArt.assetName(for: puzzle),
+                        artAssetName: StoryArt.assetName(for: puzzle),
                         isLocked: !unlocked,
                         onOpenDetail: {
                             if unlocked {
@@ -99,7 +162,7 @@ struct PuzzleListView: View {
                         },
                         onHost: {
                             if unlocked {
-                                openHost(puzzle)
+                                openDetail(puzzle)
                             } else {
                                 showPaywall = true
                                 Haptics.lightImpact()
@@ -137,13 +200,13 @@ struct PuzzleListView: View {
 
                     Button {
                         if unlocked {
-                            openHost(puzzle)
+                            openDetail(puzzle)
                         } else {
                             showPaywall = true
                             Haptics.lightImpact()
                         }
                     } label: {
-                        Image(systemName: unlocked ? "person.wave.2.fill" : "lock.fill")
+                        Image(systemName: unlocked ? "play.fill" : "lock.fill")
                             .font(.body)
                             .foregroundStyle(unlocked ? Color.red : Color(red: 1.0, green: 0.85, blue: 0.35))
                             .frame(width: 44, height: 44)
@@ -151,7 +214,7 @@ struct PuzzleListView: View {
                                 Circle()
                                     .fill(Color.white.opacity(unlocked ? 0.08 : 0.12))
                             )
-                            .accessibilityLabel(unlocked ? "Host session" : "Locked — unlock with Premium")
+                            .accessibilityLabel(unlocked ? "Play" : "Locked — unlock with Premium")
                     }
                     .buttonStyle(.borderless)
                 }
@@ -164,26 +227,9 @@ struct PuzzleListView: View {
     }
 
     private func openDetail(_ puzzle: Puzzle) {
-        guard dailyQuota.allowsOpening(puzzleId: puzzle.id, isPremium: isPremium) else {
-            showPaywall = true
-            Haptics.lightImpact()
-            return
-        }
-        dailyQuota.recordOpen(puzzleId: puzzle.id, isPremium: isPremium)
+        Haptics.lightImpact()
         withAnimation(AppMotion.spring) {
-            destination = .detail(puzzle)
-        }
-    }
-
-    private func openHost(_ puzzle: Puzzle) {
-        guard dailyQuota.allowsOpening(puzzleId: puzzle.id, isPremium: isPremium) else {
-            showPaywall = true
-            Haptics.lightImpact()
-            return
-        }
-        dailyQuota.recordOpen(puzzleId: puzzle.id, isPremium: isPremium)
-        withAnimation(AppMotion.spring) {
-            destination = .hostSession(puzzle)
+            destination = puzzle
         }
     }
 }
@@ -204,10 +250,8 @@ private struct PuzzleRow: View {
                     .minimumScaleFactor(0.88)
                     .fixedSize(horizontal: false, vertical: true)
                 HStack(alignment: .center, spacing: 8) {
-                    Text(puzzle.difficulty.rawValue)
-                        .font(.caption.weight(.medium))
-                        .foregroundStyle(Color.white.opacity(isLocked ? 0.35 : 0.55))
-                        .lineLimit(1)
+                    DifficultyBadge(difficulty: puzzle.difficulty)
+                        .opacity(isLocked ? 0.5 : 1)
                     if !isLocked, gameManager.isViewed(puzzle) {
                         Label("Opened", systemImage: "eye.fill")
                             .font(.caption.weight(.semibold))
@@ -218,7 +262,7 @@ private struct PuzzleRow: View {
                     if !isLocked, gameManager.isSolved(puzzle) {
                         Label("Done", systemImage: "checkmark.seal.fill")
                             .font(.caption.weight(.semibold))
-                            .foregroundStyle(Color.red.opacity(0.95))
+                            .foregroundStyle(Color.green)
                             .labelStyle(.iconOnly)
                             .accessibilityLabel("Completed")
                     }
@@ -244,6 +288,5 @@ private struct PuzzleRow: View {
             .environment(GameManager())
             .environment(PaymentService())
             .environment(UserService())
-            .environment(DailyStoryQuota())
     }
 }

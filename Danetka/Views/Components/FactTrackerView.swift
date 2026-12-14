@@ -18,7 +18,20 @@ struct FactTrackerView: View {
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(Color.red.opacity(0.9))
                 Spacer(minLength: 0)
+                Text("\(discovered) of \(puzzle.keyFacts.count) found")
+                    .font(.caption.weight(.medium))
+                    .foregroundStyle(Color.white.opacity(0.55))
+                    .contentTransition(.numericText())
             }
+
+            ProgressView(value: Double(discovered), total: Double(max(puzzle.keyFacts.count, 1)))
+                .tint(discovered == puzzle.keyFacts.count ? Color.green : Color.red)
+                .animation(AppMotion.spring, value: discovered)
+                .accessibilityHidden(true)
+
+            Text("Tick a fact when the players guess it.")
+                .font(.footnote)
+                .foregroundStyle(Color.white.opacity(0.45))
 
             VStack(alignment: .leading, spacing: 0) {
                 ForEach(puzzle.keyFacts) { fact in
@@ -49,6 +62,10 @@ struct FactTrackerView: View {
                         .strokeBorder(Color.white.opacity(0.08), lineWidth: 1)
                 )
         )
+    }
+
+    private var discovered: Int {
+        gameManager.discoveredFactCount(for: puzzle)
     }
 
     private func binding(for factId: UUID) -> Binding<Bool> {

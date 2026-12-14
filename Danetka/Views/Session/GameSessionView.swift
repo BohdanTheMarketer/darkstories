@@ -5,6 +5,8 @@ struct GameSessionView: View {
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     let puzzle: Puzzle
 
+    @State private var revealedSolution = false
+
     private var hPad: CGFloat {
         let base = AppLayout.horizontalPadding(sizeClass: horizontalSizeClass)
         return horizontalSizeClass == .compact ? max(base, 20) : max(base, 24)
@@ -35,7 +37,13 @@ struct GameSessionView: View {
 
                 FactTrackerView(puzzle: puzzle)
 
-                SolutionBoxView(solution: puzzle.solution)
+                SolutionBoxView(solution: puzzle.solution) {
+                    revealedSolution = true
+                }
+
+                if revealedSolution || gameManager.isSolved(puzzle) {
+                    SolvedCheckInView(puzzle: puzzle)
+                }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, hPad)
@@ -48,13 +56,7 @@ struct GameSessionView: View {
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
-                Button {
-                    gameManager.markSolved(puzzle)
-                    Haptics.success()
-                } label: {
-                    Image(systemName: "checkmark.circle")
-                }
-                .accessibilityLabel("Mark puzzle as completed")
+                SolvedToggleButton(puzzle: puzzle)
             }
         }
         .toolbarBackground(Color.black.opacity(0.92), for: .navigationBar)
@@ -64,6 +66,7 @@ struct GameSessionView: View {
             gameManager.beginSession(with: puzzle)
         }
         .onDisappear {
+            // Pauses only the visible timer; the game keeps its start time, so the puzzle screen resumes it.
             gameManager.endSession()
         }
     }
@@ -91,14 +94,7 @@ private struct SessionTimerBar: View {
     }
 
     private func format(_ interval: TimeInterval) -> String {
-        let total = max(0, Int(interval))
-        let s = total % 60
-        let m = (total / 60) % 60
-        let h = total / 3600
-        if h > 0 {
-            return String(format: "%d:%02d:%02d", h, m, s)
-        }
-        return String(format: "%02d:%02d", m, s)
+        SolveTimeFormat.string(interval)
     }
 }
 

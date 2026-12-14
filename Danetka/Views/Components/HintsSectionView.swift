@@ -1,10 +1,15 @@
 import SwiftUI
 
-/// Progressive reveal: host taps to disclose hints one at a time (session-local UI state).
+/// Progressive reveal: the host opens hints one at a time. Each hint costs the group a star,
+/// so the count lives in GameManager with the rest of the running game.
 struct HintsSectionView: View {
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+    @Environment(GameManager.self) private var gameManager
     let puzzle: Puzzle
-    @State private var revealedCount = 0
+
+    private var revealedCount: Int {
+        min(gameManager.hintsUsed(for: puzzle), puzzle.hints.count)
+    }
 
     private var inset: CGFloat {
         AppLayout.cardPadding(sizeClass: horizontalSizeClass)
@@ -18,19 +23,18 @@ struct HintsSectionView: View {
         .padding(inset)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(cardBackground)
-        .onChange(of: puzzle.id) { _, _ in
-            revealedCount = 0
-        }
     }
 
     private var header: some View {
         HStack(spacing: 8) {
-            Image(systemName: "sparkles")
-                .foregroundStyle(Color.red)
-            Text("Host hints")
+            GameIcon(name: "IconHint", size: 22)
+            Text("Hints")
                 .font(.caption.weight(.semibold))
-                .foregroundStyle(Color.red.opacity(0.9))
+                .foregroundStyle(GameColors.gold.opacity(0.95))
             Spacer(minLength: 0)
+            Text("\(revealedCount) of \(puzzle.hints.count) used")
+                .font(.caption2.weight(.semibold))
+                .foregroundStyle(Color.white.opacity(0.5))
         }
     }
 
@@ -43,7 +47,9 @@ struct HintsSectionView: View {
                     revealedCount: revealedCount,
                     totalHints: puzzle.hints.count,
                     onReveal: {
-                        revealedCount += 1
+                        withAnimation(AppMotion.spring) {
+                            gameManager.useHint(for: puzzle)
+                        }
                         Haptics.lightImpact()
                     }
                 )
@@ -57,10 +63,10 @@ struct HintsSectionView: View {
 
     private var cardBackground: some View {
         RoundedRectangle(cornerRadius: 16, style: .continuous)
-            .fill(Color.white.opacity(0.06))
+            .fill(Color.black.opacity(0.45))
             .overlay(
                 RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .strokeBorder(Color.white.opacity(0.08), lineWidth: 1)
+                    .strokeBorder(Color.white.opacity(0.1), lineWidth: 1)
             )
     }
 }
@@ -96,31 +102,49 @@ private struct HintRowView: View {
         }
     }
 
+    /// A clear two-part button: what it does on the left, what it costs on the right.
     private var revealButton: some View {
         Button(action: onReveal) {
-            HStack(spacing: 8) {
-                Image(systemName: "hand.tap.fill")
-                Text("Reveal hint \(index + 1)")
-                    .font(.subheadline.weight(.semibold))
-                    .multilineTextAlignment(.center)
-                    .minimumScaleFactor(0.85)
-                    .lineLimit(2)
+            HStack(spacing: 12) {
+                Image(systemName: "lightbulb.fill")
+                    .font(.title3)
+                    .foregroundStyle(GameColors.gold)
+                    .frame(width: 36, height: 36)
+                    .background(Circle().fill(GameColors.gold.opacity(0.18)))
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Get a hint")
+                        .font(.headline)
+                        .foregroundStyle(.white)
+                    Text("Hint \(index + 1) of \(totalHints)")
+                        .font(.caption)
+                        .foregroundStyle(Color.white.opacity(0.6))
+                }
+                Spacer(minLength: 8)
+                HStack(spacing: 4) {
+                    Text("−1")
+                        .font(.subheadline.weight(.heavy).monospacedDigit())
+                    Image(systemName: "star.fill")
+                        .font(.caption.weight(.bold))
+                }
+                .foregroundStyle(.black)
+                .padding(.horizontal, 10)
+                .padding(.vertical, 6)
+                .background(Capsule().fill(GameColors.gold))
             }
-            .foregroundStyle(Color.white)
-            .frame(maxWidth: .infinity)
-            .padding(.horizontal, 8)
-            .padding(.vertical, 12)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 10)
             .background(
-                RoundedRectangle(cornerRadius: 12, style: .continuous)
-                    .fill(Color.red.opacity(0.28))
+                RoundedRectangle(cornerRadius: 14, style: .continuous)
+                    .fill(Color.white.opacity(0.08))
                     .overlay(
-                        RoundedRectangle(cornerRadius: 12, style: .continuous)
-                            .strokeBorder(Color.red.opacity(0.45), lineWidth: 1)
+                        RoundedRectangle(cornerRadius: 14, style: .continuous)
+                            .strokeBorder(GameColors.gold.opacity(0.5), lineWidth: 1)
                     )
             )
+            .contentShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
         }
-        .buttonStyle(.plain)
-        .accessibilityLabel("Reveal hint \(index + 1)")
+        .danetkaPressScale()
+        .accessibilityLabel("Get hint \(index + 1) of \(totalHints). Costs one star.")
     }
 
     private var lockedRow: some View {
@@ -138,4 +162,5 @@ private struct HintRowView: View {
     HintsSectionView(puzzle: MockData.puzzles[0])
         .padding()
         .background(Color.black)
+        .environment(GameManager())
 }

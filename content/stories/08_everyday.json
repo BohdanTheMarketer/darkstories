@@ -1,0 +1,182 @@
+[
+  {
+    "category": "everyday",
+    "index": 11,
+    "difficulty": "easy",
+    "title": "Dry in the Coffee",
+    "riddle": "A woman drops her wedding ring into a cup of coffee. She pulls it straight out, and the ring is completely dry. How?",
+    "solution": "The cup was full of coffee beans, not liquid coffee.",
+    "facts": [
+      "The ring did fall in.",
+      "There was no liquid.",
+      "It was coffee beans."
+    ],
+    "hints": [
+      "Nobody said the coffee was a drink.",
+      "Coffee comes in many forms.",
+      "Think about a jar in the kitchen."
+    ]
+  },
+  {
+    "category": "everyday",
+    "index": 17,
+    "difficulty": "easy",
+    "title": "The Same Dress",
+    "riddle": "Two women walk into a party in exactly the same dress. Neither of them is upset at all. Why?",
+    "solution": "They are both waitresses at the party, wearing the same uniform.",
+    "facts": [
+      "They planned to wear it.",
+      "It is a uniform.",
+      "They are working there."
+    ],
+    "hints": [
+      "They are not friends who matched on purpose.",
+      "The dress is part of a job.",
+      "Who else is at a party besides guests?"
+    ]
+  },
+  {
+    "category": "everyday",
+    "index": 20,
+    "difficulty": "easy",
+    "title": "The Snoring Neighbour",
+    "riddle": "A man in a hotel can’t sleep because the man next door is snoring loudly. He picks up the phone, calls the room, says nothing, and hangs up. Then he sleeps peacefully. Why?",
+    "solution": "The ringing phone woke the snorer, so he stopped snoring long enough for the man to fall asleep.",
+    "facts": [
+      "The call had a purpose.",
+      "The phone woke the neighbour.",
+      "The snoring stopped."
+    ],
+    "hints": [
+      "He didn’t need to say anything.",
+      "What does a ringing phone do to a sleeper?",
+      "He just needed a short silence."
+    ]
+  },
+  {
+    "category": "everyday",
+    "index": 16,
+    "difficulty": "medium",
+    "title": "The Fly in the Coffee",
+    "riddle": "A man finds a fly in his coffee and asks the waiter for a new cup. When the new cup arrives, he takes one sip and shouts, “This is the same coffee!” How does he know?",
+    "solution": "He had already put sugar in the first cup. The ‘new’ coffee was sweet, so the waiter had only removed the fly.",
+    "facts": [
+      "He tasted the difference.",
+      "He had added something earlier.",
+      "It was sugar."
+    ],
+    "hints": [
+      "He didn’t mark the cup.",
+      "His sense of taste told him.",
+      "What had he already done to the first cup?"
+    ]
+  },
+  {
+    "category": "everyday",
+    "index": 19,
+    "difficulty": "medium",
+    "title": "The Hardware Shop",
+    "riddle": "In a hardware shop, one costs $1, ten costs $2, and one hundred costs $3. What is the man buying?",
+    "solution": "Door numbers for his house. Each digit costs $1, so ‘1’ costs $1, ‘10’ costs $2 and ‘100’ costs $3.",
+    "facts": [
+      "He pays for each digit.",
+      "He is buying numbers.",
+      "They are house numbers."
+    ],
+    "hints": [
+      "The price depends on length, not size.",
+      "Count the digits.",
+      "What goes on a front door?"
+    ]
+  },
+  {
+    "category": "everyday",
+    "index": 13,
+    "difficulty": "medium",
+    "title": "A Summer Christmas",
+    "riddle": "A woman spends every Christmas sunbathing on the beach, and she has never left her home country. How?",
+    "solution": "She lives in the Southern Hemisphere, in Australia, where Christmas falls in summer.",
+    "facts": [
+      "It really is summer at Christmas for her.",
+      "Seasons are reversed in her country.",
+      "She lives in the Southern Hemisphere."
+    ],
+    "hints": [
+      "She doesn’t travel.",
+      "Not every country has winter in December.",
+      "Think of the other half of the globe."
+    ]
+  },
+  {
+    "category": "everyday",
+    "index": 15,
+    "difficulty": "medium",
+    "title": "Wrong Room",
+    "riddle": "A woman in a hotel hears a knock. A man opens the door, sees her, says “Sorry, I thought this was my room,” and leaves. She calls security immediately. Why?",
+    "solution": "Nobody knocks on the door of their own room. He knocked because he knew it wasn’t his, so he was checking whether anyone was inside.",
+    "facts": [
+      "His excuse made no sense.",
+      "He knocked first.",
+      "He was checking if the room was empty."
+    ],
+    "hints": [
+      "His words gave him away.",
+      "Think about what he did before he spoke.",
+      "Do you knock on your own door?"
+    ]
+  },
+  {
+    "category": "everyday",
+    "index": 12,
+    "difficulty": "medium",
+    "title": "The Bins",
+    "riddle": "A man notices his elderly neighbour’s bins haven’t gone out on collection day, the curtains are closed at noon, and the milk is still on the step. He calls an ambulance, and it saves her life. What made him worry?",
+    "solution": "His neighbour always followed the same routine. The missed bins, closed curtains and uncollected milk meant she hadn’t been able to get up, and she had fallen inside.",
+    "facts": [
+      "She was very regular in her habits.",
+      "Several small things broke her routine.",
+      "She had fallen and could not get up."
+    ],
+    "hints": [
+      "Nothing dramatic happened outside.",
+      "Every detail is a missed daily habit.",
+      "What stops an organised person doing all of these?"
+    ]
+  },
+  {
+    "category": "everyday",
+    "index": 14,
+    "difficulty": "hard",
+    "title": "Watered Plants",
+    "riddle": "A family returns from a month abroad. Nobody had a key, and no neighbour was asked to help. Yet their houseplants are thriving, the bin is full and there are fresh crumbs on the table. They call the police. Why?",
+    "solution": "Someone had been secretly living in their house while they were away.",
+    "facts": [
+      "Someone was in the house.",
+      "They stayed a long time.",
+      "They looked after it as if it were their own home."
+    ],
+    "hints": [
+      "Plants don’t water themselves for a month.",
+      "The crumbs are recent.",
+      "Somebody made themselves at home."
+    ]
+  },
+  {
+    "category": "everyday",
+    "index": 18,
+    "difficulty": "easy",
+    "title": "Three Fish",
+    "riddle": "Two fathers and two sons go fishing. Each of them catches exactly one fish, yet they bring home only three fish, and none were lost or eaten. How?",
+    "solution": "There were only three people: a grandfather, his son and his grandson. The middle man is both a father and a son.",
+    "facts": [
+      "Nobody lost a fish.",
+      "There were three people.",
+      "One person is both a father and a son."
+    ],
+    "hints": [
+      "Count the people, not the titles.",
+      "One person fits two descriptions.",
+      "Think of three generations."
+    ]
+  }
+]

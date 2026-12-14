@@ -1,0 +1,200 @@
+[
+  {
+    "category": "mystery",
+    "index": 19,
+    "difficulty": "medium",
+    "title": "Emails From the Dead",
+    "riddle": "A week after her father’s funeral, a woman receives an email from his address saying “Happy birthday, sweetheart.” Nobody has his password. How?",
+    "solution": "Before he died, he wrote the email and scheduled it to be sent automatically on her birthday.",
+    "facts": [
+      "He wrote it himself.",
+      "He wrote it before he died.",
+      "It was scheduled in advance."
+    ],
+    "hints": [
+      "Nobody hacked his account.",
+      "The message was sent on a specific date.",
+      "Email can be sent later than it is written."
+    ]
+  },
+  {
+    "category": "mystery",
+    "index": 18,
+    "difficulty": "medium",
+    "title": "The Face in the Window",
+    "riddle": "A man photographs an abandoned house that has been empty for years. In the photo, a pale face stares out of an upstairs window. Who is it?",
+    "solution": "It is the photographer himself, reflected in the window glass.",
+    "facts": [
+      "Nobody was inside the house.",
+      "The glass works like a mirror.",
+      "The face belongs to the photographer."
+    ],
+    "hints": [
+      "The house really was empty.",
+      "Windows can show more than what is behind them.",
+      "Who was standing opposite the window?"
+    ]
+  },
+  {
+    "category": "mystery",
+    "index": 13,
+    "difficulty": "medium",
+    "title": "His Voice on the Phone",
+    "riddle": "Months after her husband’s funeral, a widow calls his old phone number every night and hears his voice. She is not imagining it. How?",
+    "solution": "She kept paying for his phone line so she could hear his recorded voicemail greeting.",
+    "facts": [
+      "It is a recording.",
+      "Nobody answers the call.",
+      "She hears his voicemail message."
+    ],
+    "hints": [
+      "The voice always says exactly the same thing.",
+      "The husband is truly dead.",
+      "What do you hear when nobody picks up?"
+    ]
+  },
+  {
+    "category": "mystery",
+    "index": 11,
+    "difficulty": "hard",
+    "title": "Fifty-Three Bicycles",
+    "riddle": "A man is found dead in a saloon. Around him lie fifty-three bicycles. Why did he die?",
+    "solution": "The bicycles are playing cards from the Bicycle brand. A normal deck has fifty-two cards. The man was caught cheating at cards with an extra card and was shot.",
+    "facts": [
+      "They are not real bicycles.",
+      "A deck should have fifty-two.",
+      "He was cheating at cards."
+    ],
+    "hints": [
+      "The bicycles are small and flat.",
+      "Count what a complete set should be.",
+      "A popular brand of playing cards is called Bicycle."
+    ]
+  },
+  {
+    "category": "mystery",
+    "index": 1,
+    "difficulty": "hard",
+    "title": "The Vanishing Guest",
+    "riddle": "Paris, 1889. A mother and daughter check into a hotel. The mother falls ill and the daughter is sent across the city for medicine. When she returns, the hotel staff swear they have never seen her mother. Even the room looks different, with new wallpaper and new furniture. What happened?",
+    "solution": "The mother had died of the plague. To stop panic during the World’s Fair, the hotel and the authorities removed her body, redecorated the room overnight, and told everyone to deny she had ever existed.",
+    "facts": [
+      "The mother was real and she died.",
+      "Her illness was highly contagious.",
+      "The city wanted to hide it during a big event."
+    ],
+    "hints": [
+      "Everyone is lying on purpose.",
+      "The city had a huge reason to avoid panic that year.",
+      "What disease would scare away millions of visitors?"
+    ]
+  },
+  {
+    "category": "mystery",
+    "index": 12,
+    "difficulty": "medium",
+    "title": "The Watching Portrait",
+    "riddle": "A woman rents an old house. Every night she says goodnight to a portrait of a stern man hanging opposite her bed. One morning she takes the portrait down to dust it and finds there is no painting there at all. She runs from the house. Why?",
+    "solution": "It was not a portrait but a small window into the next room. The ‘stern man’ she said goodnight to every night was a real man watching her through it.",
+    "facts": [
+      "There was no painting.",
+      "The frame surrounded a hole in the wall.",
+      "A real man was on the other side."
+    ],
+    "hints": [
+      "The face looked slightly different from day to day.",
+      "Behind the frame there was no canvas.",
+      "What could a frame without a picture be?"
+    ]
+  },
+  {
+    "category": "mystery",
+    "index": 14,
+    "difficulty": "medium",
+    "title": "Notes in My Handwriting",
+    "riddle": "A woman who lives alone keeps finding notes around her flat that say “Get out.” The doors are always locked, and the notes are in her own handwriting. What is going on?",
+    "solution": "She is writing them herself while sleepwalking. A carbon monoxide leak in the flat was making her sleep badly, and part of her mind was trying to warn her.",
+    "facts": [
+      "No one else enters the flat.",
+      "She writes them at night without knowing.",
+      "There is a real danger in the flat."
+    ],
+    "hints": [
+      "The handwriting is genuinely hers.",
+      "She does things at night she doesn’t remember.",
+      "The message might be good advice."
+    ]
+  },
+  {
+    "category": "mystery",
+    "index": 15,
+    "difficulty": "hard",
+    "title": "The Ship in the Ice",
+    "riddle": "A whaling ship finds an old sailing ship frozen in the Arctic ice. Inside, the captain sits at his desk with his pen in hand, mid-sentence in his log. The last entry is thirteen years old. What happened?",
+    "solution": "The ship was trapped in the ice and the crew froze to death where they sat. The cold preserved everything, and the ship drifted in the ice for thirteen years until it was found.",
+    "facts": [
+      "The crew died of cold.",
+      "The ship had been trapped for years.",
+      "The ice preserved the bodies."
+    ],
+    "hints": [
+      "There was no attack or disease.",
+      "The captain died while writing.",
+      "What happens to a ship that cannot leave the ice?"
+    ]
+  },
+  {
+    "category": "mystery",
+    "index": 16,
+    "difficulty": "medium",
+    "title": "The Bell Under the Lake",
+    "riddle": "Fishermen on a calm mountain lake sometimes hear a church bell ringing beneath the water. There is no church anywhere nearby. What is going on?",
+    "solution": "The lake is a reservoir. A village was flooded to build it, and its old church tower still stands under the water. In strong currents the old bell still swings and rings.",
+    "facts": [
+      "There really is a church.",
+      "It is under the water.",
+      "The lake was made by people."
+    ],
+    "hints": [
+      "The lake is not very old.",
+      "Something was there before the water.",
+      "Why might a village disappear under a lake?"
+    ]
+  },
+  {
+    "category": "mystery",
+    "index": 17,
+    "difficulty": "medium",
+    "title": "Footprints on the Lake",
+    "riddle": "In winter, a trail of footprints leads from the shore to the middle of a frozen lake and simply stops. There are no footprints coming back and no hole in the ice. What happened?",
+    "solution": "The person fell through the ice in the middle of the lake. Overnight the hole froze over again and fresh snow covered it.",
+    "facts": [
+      "The person did not come back.",
+      "There was a hole that disappeared.",
+      "The ice froze over again."
+    ],
+    "hints": [
+      "The person did not fly away.",
+      "Ice can heal itself on a cold night.",
+      "Think about what happened beneath the last footprint."
+    ]
+  },
+  {
+    "category": "mystery",
+    "index": 20,
+    "difficulty": "medium",
+    "title": "The Glowing Forest",
+    "riddle": "Hikers camping in a damp forest wake at night to see the fallen logs around them glowing a ghostly green. There are no lights or people nearby. What is it?",
+    "solution": "It is a glowing fungus growing on the rotting wood, known as foxfire.",
+    "facts": [
+      "The glow is natural.",
+      "It comes from something alive.",
+      "A fungus is growing in the wood."
+    ],
+    "hints": [
+      "Nothing supernatural is happening.",
+      "It only appears on wet, rotting wood.",
+      "Some living things make their own light."
+    ]
+  }
+]

@@ -1,0 +1,82 @@
+[
+  {
+    "category": "funny", "index": 1, "difficulty": "easy",
+    "title": "The Two Barbers",
+    "riddle": "A traveller arrives in a small town with only two barbershops. One barber is neat, with a perfect haircut. The other is a mess, with a terrible haircut. The traveller goes to the messy one. Why?",
+    "solution": "They are the only two barbers in town, so they cut each other’s hair. The messy barber gave the neat one his perfect haircut, so he is the better barber.",
+    "facts": ["Barbers cannot cut their own hair well.", "The two barbers cut each other’s hair.", "Each barber’s haircut shows the other’s skill."],
+    "hints": ["The traveller wants the best haircut possible.", "Who cuts a barber’s hair?", "Look at whose work you are actually seeing."]
+  },
+  {
+    "category": "funny", "index": 9, "difficulty": "easy",
+    "title": "The Parrot That Never Spoke",
+    "riddle": "A pet shop owner promises that a parrot will repeat every word it hears. A week later the buyer is furious: the parrot has not said a single word. The owner did not lie. How is that possible?",
+    "solution": "The parrot is deaf. It would repeat every word it heard, but it cannot hear anything.",
+    "facts": ["The parrot is healthy and can talk.", "The promise was about words it hears.", "The parrot cannot hear."],
+    "hints": ["Read the promise again, word by word.", "Repeating needs two abilities.", "Something is wrong with the parrot’s ears."]
+  },
+  {
+    "category": "funny", "index": 11, "difficulty": "easy",
+    "title": "Water, Please",
+    "riddle": "A man walks into a bar and asks the barman for a glass of water. The barman pulls out a gun and points it at him. The man says “Thank you” and leaves happy. Why?",
+    "solution": "The man had hiccups. He wanted the water to cure them, but the barman scared them away with the gun, which worked even better.",
+    "facts": ["The man had a small problem.", "A fright fixed it.", "He had hiccups."],
+    "hints": ["The barman was trying to help.", "The man did not really want to drink.", "What can be cured by a sudden fright?"]
+  },
+  {
+    "category": "funny", "index": 12, "difficulty": "medium",
+    "title": "Bankrupt at the Hotel",
+    "riddle": "A man pushes his car up to a hotel and immediately knows he is bankrupt. What happened?",
+    "solution": "He is playing Monopoly. His token is the car, and he landed on a square with a hotel he cannot afford.",
+    "facts": ["It is a game.", "His piece is a little car.", "The hotel belongs to another player."],
+    "hints": ["Nobody really lost any money.", "The car is very small.", "Think about a classic board game."]
+  },
+  {
+    "category": "funny", "index": 13, "difficulty": "easy",
+    "title": "Not a Hair Wet",
+    "riddle": "A man walks for an hour in the pouring rain with no umbrella, no hat and no hood. His clothes are soaked, but not a single hair on his head gets wet. How?",
+    "solution": "He is bald.",
+    "facts": ["Nothing covered his head.", "His head did get wet.", "He has no hair."],
+    "hints": ["The rain did fall on his head.", "Read the question very literally.", "How many hairs does he have?"]
+  },
+  {
+    "category": "funny", "index": 14, "difficulty": "easy",
+    "title": "The Black Car",
+    "riddle": "A man dressed all in black walks down a road with no streetlights. A black car with its headlights off comes towards him and stops just in time. How did the driver see him?",
+    "solution": "It was the middle of the day.",
+    "facts": ["The driver had perfectly normal vision.", "There was plenty of light.", "It was daytime."],
+    "hints": ["Nothing was wrong with the driver.", "Nobody said it was night.", "When do you not need headlights?"]
+  },
+  {
+    "category": "funny", "index": 15, "difficulty": "medium",
+    "title": "One Newspaper",
+    "riddle": "Two people stand on the same sheet of newspaper, yet they cannot touch each other however hard they try. How?",
+    "solution": "The newspaper was slid under a closed door, so each person stands on one half, on opposite sides of the door.",
+    "facts": ["Both feet are really on the newspaper.", "Something is between them.", "The newspaper is under a door."],
+    "hints": ["They are not tied up.", "Something solid separates them.", "Where could a newspaper lie half in one room and half in another?"]
+  },
+  {
+    "category": "funny", "index": 16, "difficulty": "easy",
+    "title": "Paid to Sleep",
+    "riddle": "A woman’s boss finds her fast asleep at work and gives her a bonus for it. Why?",
+    "solution": "She tests mattresses for a living. Falling asleep quickly proved the new mattress was excellent.",
+    "facts": ["Sleeping is part of her job.", "She works for a bedding company.", "She tests mattresses."],
+    "hints": ["Her boss was genuinely pleased.", "Her job involves furniture.", "What product would you judge by how fast you fall asleep?"]
+  },
+  {
+    "category": "funny", "index": 17, "difficulty": "easy",
+    "title": "Pete’s Mother",
+    "riddle": "Pete’s mother has three children. The first is called April, the second is called May. What is the third child called?",
+    "solution": "Pete.",
+    "facts": ["The answer is in the first sentence.", "The months are a trap.", "Pete is one of the children."],
+    "hints": ["Don’t try to guess a month.", "Read the first two words again.", "Whose mother is she?"]
+  },
+  {
+    "category": "funny", "index": 18, "difficulty": "medium",
+    "title": "Reading in the Dark",
+    "riddle": "During a total blackout, a man sits in a pitch-black room reading a thick book, with no torch, no candle and no phone. How?",
+    "solution": "He is blind and reading a book in Braille with his fingers.",
+    "facts": ["He does not need light.", "He reads with his hands.", "The book is in Braille."],
+    "hints": ["There really is no light.", "He reads every evening the same way.", "Not everyone reads with their eyes."]
+  }
+]

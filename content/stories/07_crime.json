@@ -1,0 +1,200 @@
+[
+  {
+    "category": "crime",
+    "index": 1,
+    "difficulty": "medium",
+    "title": "The Alibi Video",
+    "riddle": "A streamer is suspected of a murder committed at 2 a.m. His alibi: he was live on camera from midnight to 4 a.m., and thousands of viewers watched. The detective watches the recording once and arrests him. Why?",
+    "solution": "In the video, bright daylight was shining through the window behind him. The ‘live’ stream had been recorded earlier during the day and played back at night.",
+    "facts": [
+      "The stream was not really live.",
+      "Something in the background gave it away.",
+      "It was light outside."
+    ],
+    "hints": [
+      "The detective didn’t look at the streamer’s face.",
+      "Look behind him.",
+      "What should the sky look like at 2 a.m.?"
+    ]
+  },
+  {
+    "category": "crime",
+    "index": 20,
+    "difficulty": "easy",
+    "title": "The Robber’s Note",
+    "riddle": "A bank robber hands the cashier a note: “This is a robbery. Put the money in the bag.” He escapes with the cash, but the police arrest him at home the same afternoon. How did they find him so fast?",
+    "solution": "He wrote the note on the back of one of his own deposit slips, which had his name and address printed on it.",
+    "facts": [
+      "The note gave him away.",
+      "It was written on his own paper.",
+      "It had his name and address."
+    ],
+    "hints": [
+      "Nobody recognised him.",
+      "Look at the other side of the note.",
+      "Banks print personal details on some forms."
+    ]
+  },
+  {
+    "category": "crime",
+    "index": 14,
+    "difficulty": "easy",
+    "title": "Sunday Post",
+    "riddle": "A man is found dead on Monday morning. The housekeeper says she was at the market. The gardener says he was mowing the lawn. The postman says he delivered the letters on Sunday. Who is lying?",
+    "solution": "The postman. There is no post delivery on Sunday, so his alibi is false.",
+    "facts": [
+      "One alibi is impossible.",
+      "It is about the day of the week.",
+      "Post isn’t delivered on Sundays."
+    ],
+    "hints": [
+      "Two alibis are ordinary.",
+      "Look at the days.",
+      "Which job doesn’t happen on a Sunday?"
+    ]
+  },
+  {
+    "category": "crime",
+    "index": 11,
+    "difficulty": "medium",
+    "title": "The Wheelbarrow",
+    "riddle": "Every Friday for a year, a factory worker leaves through the gate pushing a wheelbarrow full of sawdust. The guard searches the sawdust every time and finds nothing. Later the factory discovers it has been robbed every week. What was he stealing?",
+    "solution": "Wheelbarrows. He took a new one home every Friday.",
+    "facts": [
+      "The sawdust was a distraction.",
+      "The thing he stole was in plain sight.",
+      "He stole the wheelbarrows."
+    ],
+    "hints": [
+      "The guard searched the right way but looked at the wrong thing.",
+      "Nothing was hidden.",
+      "What did he push out every time?"
+    ]
+  },
+  {
+    "category": "crime",
+    "index": 12,
+    "difficulty": "medium",
+    "title": "The Silent Dog",
+    "riddle": "A valuable racehorse is stolen from a stable at night. A dog sleeps in the stable and barks loudly at any stranger. The stable boy heard nothing all night. The detective knows at once who the thief is. How?",
+    "solution": "The dog didn’t bark, so the thief was someone the dog knew well: the horse’s own trainer.",
+    "facts": [
+      "The silence is the clue.",
+      "The dog barks only at strangers.",
+      "The thief was familiar to the dog."
+    ],
+    "hints": [
+      "Nothing happening can be evidence.",
+      "Why would a guard dog stay quiet?",
+      "Who does the dog know?"
+    ]
+  },
+  {
+    "category": "crime",
+    "index": 13,
+    "difficulty": "medium",
+    "title": "The Phone Call",
+    "riddle": "A woman calls the police: “My husband went fishing this morning and never came back!” Officers go to the lake and find his empty boat. When they return, she cries, “He drowned, didn’t he?” They arrest her. Why?",
+    "solution": "The officers had told her nothing about drowning, and they had not found a body. She only knew he drowned because she killed him.",
+    "facts": [
+      "The police said nothing about his death.",
+      "She knew too much.",
+      "Only the killer would know."
+    ],
+    "hints": [
+      "Her words gave her away.",
+      "What had the police actually told her?",
+      "How could she know?"
+    ]
+  },
+  {
+    "category": "crime",
+    "index": 15,
+    "difficulty": "hard",
+    "title": "The Punch Bowl",
+    "riddle": "Two women at a party drink from the same punch bowl. One leaves early and is fine. The other stays late and dies of poisoning. How?",
+    "solution": "The poison was frozen inside the ice cubes. When the first woman drank, the ice had not melted yet. As it melted later, the punch became deadly.",
+    "facts": [
+      "The poison was not in the punch at first.",
+      "It was released slowly.",
+      "It was in the ice."
+    ],
+    "hints": [
+      "Time is the key difference.",
+      "Something in the bowl changed over the evening.",
+      "What melts at a party?"
+    ]
+  },
+  {
+    "category": "crime",
+    "index": 16,
+    "difficulty": "medium",
+    "title": "The Cinema",
+    "riddle": "A man is shot dead in a crowded cinema, but nobody hears the gunshot. How?",
+    "solution": "The killer fired at the exact moment the film showed a loud gunfight, so the real shot sounded like part of the movie.",
+    "facts": [
+      "The gun was not silenced.",
+      "The shot was hidden by noise.",
+      "The film had a gunfight."
+    ],
+    "hints": [
+      "People did hear a bang.",
+      "They didn’t realise it was real.",
+      "What was happening on screen?"
+    ]
+  },
+  {
+    "category": "crime",
+    "index": 17,
+    "difficulty": "medium",
+    "title": "No Snow on the Roof",
+    "riddle": "After a heavy snowfall, a police helicopter flies over a quiet street. Every roof is white except one. The police raid that house. What did they find?",
+    "solution": "A large illegal cannabis farm. The powerful grow lamps heated the house so much that the snow melted on its roof.",
+    "facts": [
+      "The house was very warm inside.",
+      "Something gave off lots of heat.",
+      "Plants were growing under lamps."
+    ],
+    "hints": [
+      "The owners were not just heating the house.",
+      "Strong lamps produce heat.",
+      "What grows indoors under lamps?"
+    ]
+  },
+  {
+    "category": "crime",
+    "index": 18,
+    "difficulty": "medium",
+    "title": "The Wrong Hand",
+    "riddle": "A man is found shot in the right temple with the gun in his right hand and a suicide note on the desk. His wife looks once and says he was murdered. Why?",
+    "solution": "Her husband was left-handed. He would have held the gun in his left hand.",
+    "facts": [
+      "The scene was staged.",
+      "The gun was in the wrong hand.",
+      "He was left-handed."
+    ],
+    "hints": [
+      "The note looks genuine.",
+      "His wife knew a habit of his.",
+      "Which hand did he use for everything?"
+    ]
+  },
+  {
+    "category": "crime",
+    "index": 19,
+    "difficulty": "hard",
+    "title": "Murder in the Sauna",
+    "riddle": "A man is stabbed to death in a sauna. The only other person there walks out with no weapon, and no weapon is ever found. How?",
+    "solution": "The dagger was made of ice. It melted in the heat of the sauna.",
+    "facts": [
+      "There was a weapon.",
+      "It disappeared by itself.",
+      "It was made of ice."
+    ],
+    "hints": [
+      "Nobody hid anything.",
+      "The sauna destroyed the evidence.",
+      "What melts in heat?"
+    ]
+  }
+]
