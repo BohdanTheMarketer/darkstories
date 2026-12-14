@@ -1,0 +1,81 @@
+#!/usr/bin/env python3
+"""Cut generated story sheets into per-story image sets.
+
+Each sheet is a grid of story pictures (e.g. 4 columns x 5 rows = 20). Stories are taken in the order of
+content/stories/*.json (file order, then order inside each file), 20 per sheet, so sheet 1 covers stories
+1-20, sheet 2 covers 21-40 and so on. Each cell becomes Danetka/Assets.xcassets/Story-<category>-<NN>.imageset,
+which StoryArt picks up automatically.
+
+    python3 scripts/slice_story_sheets.py --cols 4 --rows 5 sheet1.png sheet2.png ...
+    python3 scripts/slice_story_sheets.py --cols 4 --rows 5 --start 41 sheet3.png   # only sheet 3
+
+--inset trims a few pixels from each cell edge to drop gutters between pictures. --dry-run lists the mapping.
+"""
+import argparse
+import json
+import pathlib
+
+from PIL import Image
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+STORIES = ROOT / "content" / "stories"
+ASSETS = ROOT / "Danetka" / "Assets.xcassets"
+SLUGS = {
+    "classic": "classic", "dark": "dark", "funny": "funny", "logic": "logic", "mystery": "mystery",
+    "science": "science", "crime": "crime", "everyday": "everyday", "premium": "premium",
+}
+
+
+def story_order():
+    order = []
+    for path in sorted(STORIES.glob("*.json")):
+        slug = SLUGS[path.stem.split("_", 1)[1]]
+        for story in json.loads(path.read_text()):
+            order.append((slug, story["index"], story["title"]))
+    return order
+
+
+def write_imageset(name, image):
+    folder = ASSETS / f"{name}.imageset"
+    folder.mkdir(exist_ok=True)
+    filename = f"{name}.jpg"
+    image.convert("RGB").save(folder / filename, quality=88, optimize=True)
+    contents = {"images": [{"filename": filename, "idiom": "universal"}], "info": {"author": "xcode", "version": 1}}
+    (folder / "Contents.json").write_text(json.dumps(contents, indent=2) + "\n")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("sheets", nargs="+")
+    ap.add_argument("--cols", type=int, required=True)
+    ap.add_argument("--rows", type=int, required=True)
+    ap.add_argument("--start", type=int, default=1, help="1-based story number of the first cell of the first sheet")
+    ap.add_argument("--inset", type=int, default=0, help="pixels trimmed from each cell edge")
+    ap.add_argument("--max-width", type=int, default=1200, help="cells wider than this are scaled down")
+    ap.add_argument("--dry-run", action="store_true")
+    args = ap.parse_args()
+
+    order = story_order()
+    pos = args.start - 1
+    for sheet_path in args.sheets:
+        sheet = Image.open(sheet_path)
+        cw, ch = sheet.width / args.cols, sheet.height / args.rows
+        for r in range(args.rows):
+            for c in range(args.cols):
+                if pos >= len(order):
+                    return
+                slug, index, title = order[pos]
+                name = f"Story-{slug}-{index:02d}"
+                print(f"{pos + 1:3d}  {pathlib.Path(sheet_path).name} r{r + 1}c{c + 1} -> {name}  ({title})")
+                if not args.dry_run:
+                    box = (round(c * cw) + args.inset, round(r * ch) + args.inset,
+                           round((c + 1) * cw) - args.inset, round((r + 1) * ch) - args.inset)
+                    cell = sheet.crop(box)
+                    if cell.width > args.max_width:
+                        cell = cell.resize((args.max_width, round(cell.height * args.max_width / cell.width)), Image.LANCZOS)
+                    write_imageset(name, cell)
+                pos += 1
+
+
+if __name__ == "__main__":
+    main()

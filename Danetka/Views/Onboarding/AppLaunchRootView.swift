@@ -51,29 +51,80 @@ struct AppLaunchRootView: View {
     }
 
     private var logoSplash: some View {
-        ZStack {
-            Color.black.ignoresSafeArea()
-            Image("DarkStoriesLogo")
-                .resizable()
-                .scaledToFit()
-                .padding(.horizontal, 36)
-                .padding(.vertical, 24)
-                .accessibilityLabel("Dark Stories")
-        }
-        .task {
-            // Returning players skip the tutorial and see the logo only briefly.
-            try? await Task.sleep(for: .seconds(hasCompletedOnboarding ? 1 : 3))
-            await MainActor.run {
-                withAnimation(.easeInOut(duration: 0.35)) {
-                    phase = hasCompletedOnboarding ? .main : .soundPrompt
+        LogoSplashView()
+            .task {
+                // Returning players skip the tutorial and see the logo only briefly.
+                try? await Task.sleep(for: .seconds(hasCompletedOnboarding ? 1.2 : 3))
+                await MainActor.run {
+                    withAnimation(.easeInOut(duration: 0.35)) {
+                        phase = hasCompletedOnboarding ? .main : .soundPrompt
+                    }
                 }
             }
-        }
     }
 
     private var mainShell: some View {
         NavigationStack {
             CategoryHomeView()
+        }
+    }
+}
+
+/// Loader: the game logo (the YES / NO girl) with a soft pop-in, the title and a small spinner.
+private struct LogoSplashView: View {
+    @State private var appeared = false
+
+    var body: some View {
+        ZStack {
+            Color.black.ignoresSafeArea()
+            // Faint green / red glow behind the logo, echoing its YES / NO halves.
+            HStack(spacing: 0) {
+                Color(red: 0.08, green: 0.55, blue: 0.2)
+                Color(red: 0.7, green: 0.08, blue: 0.08)
+            }
+            .opacity(0.18)
+            .blur(radius: 90)
+            .ignoresSafeArea()
+
+            VStack(spacing: 22) {
+                Image("DarkStoriesLogo")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(maxWidth: 260)
+                    .clipShape(RoundedRectangle(cornerRadius: 56, style: .continuous))
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 56, style: .continuous)
+                            .strokeBorder(Color.white.opacity(0.12), lineWidth: 1)
+                    )
+                    .shadow(color: .black.opacity(0.6), radius: 24, y: 12)
+                    .scaleEffect(appeared ? 1 : 0.86)
+                    .opacity(appeared ? 1 : 0)
+                    .accessibilityHidden(true)
+
+                VStack(spacing: 6) {
+                    Text("Dark Stories")
+                        .font(.system(size: 34, weight: .heavy, design: .rounded))
+                        .foregroundStyle(.white)
+                    Text("Yes / No Riddles")
+                        .font(.system(.subheadline, design: .rounded).weight(.semibold))
+                        .foregroundStyle(.white.opacity(0.6))
+                }
+                .opacity(appeared ? 1 : 0)
+                .offset(y: appeared ? 0 : 8)
+
+                ProgressView()
+                    .tint(.white.opacity(0.7))
+                    .padding(.top, 8)
+                    .opacity(appeared ? 1 : 0)
+            }
+            .padding(.horizontal, 32)
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("Dark Stories, loading")
+        .onAppear {
+            withAnimation(.spring(response: 0.55, dampingFraction: 0.72)) {
+                appeared = true
+            }
         }
     }
 }

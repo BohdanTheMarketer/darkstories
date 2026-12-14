@@ -60,6 +60,19 @@ struct CategoryHomeView: View {
         .toolbarBackground(Color.black.opacity(0.92), for: .navigationBar)
         .toolbarColorScheme(.dark, for: .navigationBar)
         .toolbar {
+            ToolbarItem(placement: .principal) {
+                HStack(spacing: 8) {
+                    Image("DarkStoriesLogo")
+                        .resizable()
+                        .scaledToFill()
+                        .frame(width: 28, height: 28)
+                        .clipShape(RoundedRectangle(cornerRadius: 7, style: .continuous))
+                        .accessibilityHidden(true)
+                    Text("Dark Stories")
+                        .font(.system(.headline, design: .rounded).weight(.bold))
+                        .foregroundStyle(.white)
+                }
+            }
             ToolbarItem(placement: .navigationBarTrailing) {
                 NavigationLink(destination: ProfileView()) {
                     Image(systemName: "person.circle.fill")
@@ -495,7 +508,7 @@ private struct HomeProgressHeader: View {
 
     private func storyOfTheDayCard(_ story: Puzzle) -> some View {
         ZStack(alignment: .bottomLeading) {
-            Image(ClassicStoryArt.assetName(for: story) ?? story.category.categoryArtAssetName)
+            Image(StoryArt.assetName(for: story))
                 .resizable()
                 .scaledToFill()
                 .frame(height: 120)

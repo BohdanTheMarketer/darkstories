@@ -38,7 +38,7 @@ struct PuzzleListView: View {
 
     var body: some View {
         Group {
-            if category == .classic {
+            if StoryArt.usesCardLayout(category: category, puzzles: puzzles) {
                 classicStoriesScroll
             } else {
                 defaultList
@@ -123,7 +123,7 @@ struct PuzzleListView: View {
                     let unlocked = isPuzzleUnlocked(puzzle)
                     ClassicStoryCard(
                         puzzle: puzzle,
-                        artAssetName: ClassicStoryArt.assetName(for: puzzle) ?? puzzle.category.categoryArtAssetName,
+                        artAssetName: StoryArt.assetName(for: puzzle),
                         isLocked: !unlocked,
                         onOpenDetail: {
                             if unlocked {

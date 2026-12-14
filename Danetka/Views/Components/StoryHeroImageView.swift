@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Category (or classic-specific) art with a soft fade into the content below.
+/// Story art (or category art when the story has none yet) with a soft fade into the content below.
 struct StoryHeroImageView: View {
     let puzzle: Puzzle
     var height: CGFloat = 220
@@ -8,10 +8,7 @@ struct StoryHeroImageView: View {
     @State private var gradientRevealed = false
 
     private var assetName: String {
-        if let classic = ClassicStoryArt.assetName(for: puzzle) {
-            return classic
-        }
-        return puzzle.category.categoryArtAssetName
+        StoryArt.assetName(for: puzzle)
     }
 
     var body: some View {
