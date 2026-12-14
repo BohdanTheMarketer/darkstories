@@ -52,6 +52,21 @@ def crop_to_aspect(image, aspect):
     return image.crop((0, top, w, top + new_h))
 
 
+def key_background(image, rgb, near=18, far=60):
+    """Make pixels close to a flat background colour transparent, with a soft ramp so glows fade out."""
+    rgba = image.convert("RGBA")
+    px = rgba.load()
+    for y in range(rgba.height):
+        for x in range(rgba.width):
+            r, g, b, a = px[x, y]
+            d = ((r - rgb[0]) ** 2 + (g - rgb[1]) ** 2 + (b - rgb[2]) ** 2) ** 0.5
+            if d <= near:
+                px[x, y] = (r, g, b, 0)
+            elif d < far:
+                px[x, y] = (r, g, b, round(a * (d - near) / (far - near)))
+    return rgba
+
+
 def write_imageset(name, image, png=False):
     folder = ASSETS / f"{name}.imageset"
     folder.mkdir(exist_ok=True)
@@ -80,6 +95,8 @@ def main():
     ap.add_argument("--names", help="text file with one asset name per line, used instead of the story order "
                                     "(for UI sheets: category covers, icons, illustrations, backgrounds)")
     ap.add_argument("--png", action="store_true", help="save cells as PNG (keeps transparency, e.g. for icons)")
+    ap.add_argument("--crop", help="L,T,R,B pixels to cut off the sheet's outer border before splitting")
+    ap.add_argument("--key-bg", help="R,G,B of a flat background to make transparent (soft edge; implies --png)")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
@@ -91,6 +108,9 @@ def main():
     pos = args.start - 1
     for sheet_path in args.sheets:
         sheet = Image.open(sheet_path)
+        if args.crop:
+            l, t, r_, b = (int(v) for v in args.crop.split(","))
+            sheet = sheet.crop((l, t, sheet.width - r_, sheet.height - b))
         cw, ch = sheet.width / args.cols, sheet.height / args.rows
         cell_aspect = cw / ch
         print(f"{pathlib.Path(sheet_path).name}: {sheet.width}x{sheet.height} "
@@ -120,7 +140,9 @@ def main():
                         cell = crop_to_aspect(cell, args.aspect)
                     if cell.width > args.max_width:
                         cell = cell.resize((args.max_width, round(cell.height * args.max_width / cell.width)), Image.LANCZOS)
-                    write_imageset(name, cell, png=args.png)
+                    if args.key_bg:
+                        cell = key_background(cell, tuple(int(v) for v in args.key_bg.split(",")))
+                    write_imageset(name, cell, png=args.png or bool(args.key_bg))
                 pos += 1
 
 

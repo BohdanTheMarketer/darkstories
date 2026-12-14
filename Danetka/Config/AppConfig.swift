@@ -13,8 +13,8 @@ enum AppConfig {
     // ─── StoreKit ─────────────────────────────────────────────────────────────
     static let premiumProductID = "com.danetka.premium.lifetime"
 
-    /// Non‑subscribers can open this many stories per regular category (catalog order).
-    static let freeStoriesPerCategory = 3
+    /// Free players get this many stories in every regular category (catalog order). Premium Stories are never free.
+    static let freeStoriesPerCategory = 2
 
     // ─── Support ──────────────────────────────────────────────────────────────
     static let supportEmail = "support@danetka.app"

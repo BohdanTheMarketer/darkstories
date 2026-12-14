@@ -17,7 +17,7 @@ struct PaymentPopupView: View {
 
     var body: some View {
         ZStack {
-            Color.black.ignoresSafeArea()
+            ScreenBackground(assetName: "BgPaywall", scrim: 0.55)
 
             // Ambient gold glow
             RadialGradient(
@@ -44,36 +44,18 @@ struct PaymentPopupView: View {
                         .padding(.trailing, 24)
                     }
 
-                    // Hero icon
-                    ZStack {
-                        Circle()
-                            .fill(
-                                RadialGradient(
-                                    colors: [
-                                        Color(red: 0.85, green: 0.65, blue: 0.15).opacity(0.35),
-                                        Color.clear,
-                                    ],
-                                    center: .center,
-                                    startRadius: 20,
-                                    endRadius: 80
-                                )
-                            )
-                            .frame(width: 130, height: 130)
-
-                        Image(systemName: "wand.and.stars")
-                            .font(.system(size: 58, weight: .medium))
-                            .foregroundStyle(
-                                LinearGradient(
-                                    colors: [
-                                        Color(red: 1.0, green: 0.85, blue: 0.35),
-                                        Color(red: 0.85, green: 0.55, blue: 0.1),
-                                    ],
-                                    startPoint: .topLeading,
-                                    endPoint: .bottomTrailing
-                                )
-                            )
-                            .symbolRenderingMode(.hierarchical)
-                    }
+                    // Hero illustration
+                    Image("IllusPaywall")
+                        .resizable()
+                        .scaledToFit()
+                        .frame(maxWidth: 220)
+                        .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 26, style: .continuous)
+                                .strokeBorder(GameColors.gold.opacity(0.5), lineWidth: 1)
+                        )
+                        .shadow(color: GameColors.gold.opacity(0.3), radius: 18, y: 8)
+                        .accessibilityHidden(true)
                     .padding(.top, 8)
                     .padding(.bottom, 24)
 
@@ -95,7 +77,7 @@ struct PaymentPopupView: View {
 
                     // Feature list
                     VStack(alignment: .leading, spacing: 12) {
-                        FeatureRow(icon: "infinity", text: "All \(gameManager.totalPuzzleCount) stories, with no daily limit")
+                        FeatureRow(icon: "infinity", text: "All \(gameManager.totalPuzzleCount) stories, play as much as you like")
                         FeatureRow(icon: "lock.open.fill", text: "\(lockedStoryCount) stories that free play can’t open")
                         FeatureRow(icon: "sparkles", text: "\(gameManager.puzzleCount(in: .premiumStories)) Premium Stories based on real cases and events")
                         FeatureRow(icon: "person.2.fill", text: "Family Sharing included")

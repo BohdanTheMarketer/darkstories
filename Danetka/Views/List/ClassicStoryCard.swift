@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Wide noir story tile: art strip, serif title, gold difficulty pill, host action (matches reference layout).
+/// Wide noir story tile: art strip, serif title, gold difficulty pill, stars earned and a play button.
 struct ClassicStoryCard: View {
     @Environment(GameManager.self) private var gameManager
     let puzzle: Puzzle
@@ -50,9 +50,17 @@ struct ClassicStoryCard: View {
 
                             Spacer(minLength: 14)
 
-                            if !isLocked, let best = gameManager.bestSolveTime(puzzle) {
+                            if !isLocked {
                                 HStack(spacing: 8) {
-                                    statsPill(systemImage: "stopwatch.fill", value: "Best \(SolveTimeFormat.string(best))")
+                                    if let stars = gameManager.bestStars(puzzle) {
+                                        StarRow(filled: stars, size: 12)
+                                    }
+                                    if let best = gameManager.bestSolveTime(puzzle) {
+                                        statsPill(systemImage: "stopwatch.fill", value: "Best \(SolveTimeFormat.string(best))")
+                                    }
+                                    if let plays = gameManager.playStats.plays(of: puzzle) {
+                                        statsPill(systemImage: "person.3.fill", value: StoryPlayStats.short(plays))
+                                    }
                                     Spacer(minLength: 0)
                                 }
                             }
@@ -71,7 +79,7 @@ struct ClassicStoryCard: View {
                                 if !isLocked, gameManager.isSolved(puzzle) {
                                     Image(systemName: "checkmark.seal.fill")
                                         .font(.caption.weight(.semibold))
-                                        .foregroundStyle(Color.red.opacity(0.95))
+                                        .foregroundStyle(GameColors.yes)
                                         .accessibilityLabel("Completed")
                                 }
                                 Spacer(minLength: 0)
@@ -111,7 +119,7 @@ struct ClassicStoryCard: View {
             .accessibilityLabel(isLocked ? "Locked story, tap to unlock Premium" : puzzle.title)
 
             Button(action: onHost) {
-                Image(systemName: isLocked ? "lock.fill" : "person.wave.2.fill")
+                Image(systemName: isLocked ? "lock.fill" : "play.fill")
                     .font(.system(size: 19, weight: .semibold))
                     .foregroundStyle(
                         isLocked
@@ -138,7 +146,7 @@ struct ClassicStoryCard: View {
             .padding(.leading, 14)
             .padding(.trailing, 18)
             .padding(.bottom, 14)
-            .accessibilityLabel(isLocked ? "Locked — unlock with Premium" : "Host session")
+            .accessibilityLabel(isLocked ? "Locked — unlock with Premium" : "Play")
         }
     }
 

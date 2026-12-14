@@ -1,86 +1,125 @@
 import SwiftUI
 
+/// Home: logo bar, story of the day (with the time until the next one), your progress,
+/// then the categories as illustrated tiles with real progress and, once there is enough data,
+/// how many games were played in each.
 struct CategoryHomeView: View {
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Environment(PaymentService.self)   private var paymentService
     @Environment(UserService.self)      private var userService
     @Environment(GameManager.self)      private var gameManager
-    @Environment(DailyStoryQuota.self)  private var dailyQuota
 
     @State private var showPaymentPopup = false
     @State private var premiumNavActive = false
     @State private var storyOfTheDayToOpen: Puzzle?
 
     private var gridColumns: [GridItem] {
-        if horizontalSizeClass == .compact {
-            return [GridItem(.flexible(), spacing: 14)]
-        }
-        return [
-            GridItem(.flexible(), spacing: 16),
-            GridItem(.flexible(), spacing: 16),
-        ]
+        let count = horizontalSizeClass == .compact ? 2 : 3
+        return Array(repeating: GridItem(.flexible(), spacing: 14), count: count)
     }
 
     private var hPad: CGFloat {
         AppLayout.horizontalPadding(sizeClass: horizontalSizeClass)
     }
 
+    private var isPremium: Bool {
+        paymentService.isPremium || userService.isPremium
+    }
+
+    private var regularCategories: [PuzzleCategory] {
+        PuzzleCategory.allCases.filter { !$0.isPremium }
+    }
+
     var body: some View {
-        ZStack(alignment: .topTrailing) {
-            ScrollView {
-                // Real progress instead of the old simulated "online now" counter and activity toasts,
-                // which App Review can treat as misleading (guideline 2.3.1 / 5.6).
-                HomeProgressHeader(horizontalPadding: hPad) { puzzle in
-                    openStoryOfTheDay(puzzle)
+        ScrollView {
+            VStack(alignment: .leading, spacing: 20) {
+                if let story = gameManager.storyOfTheDay {
+                    StoryOfTheDayCard(story: story) {
+                        Haptics.lightImpact()
+                        storyOfTheDayToOpen = story
+                    }
+                    .danetkaAppear(index: 0)
                 }
 
-                LazyVGrid(columns: gridColumns, spacing: horizontalSizeClass == .compact ? 14 : 18) {
-                    ForEach(Array(PuzzleCategory.allCases.enumerated()), id: \.element.id) { index, category in
-                        Group {
-                            if category.isPremium {
-                                premiumTile(category: category)
-                            } else {
-                                NavigationLink(value: category) {
-                                    CategoryTile(category: category)
-                                }
-                                .buttonStyle(.plain)
-                            }
-                        }
-                        .danetkaAppear(index: index)
+                HomeProgressStrip(isPremium: isPremium) {
+                    showPaymentPopup = true
+                }
+                .danetkaAppear(index: 1)
+
+                HStack(alignment: .firstTextBaseline) {
+                    Text("Categories")
+                        .font(.system(.title3, design: .serif).weight(.bold))
+                        .foregroundStyle(.white)
+                    Spacer()
+                    if let total = gameManager.playStats.totalPlays {
+                        Label("\(StoryPlayStats.short(total)) games played", systemImage: "person.3.fill")
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(Color.white.opacity(0.65))
                     }
                 }
-                .padding(.horizontal, hPad)
-                .padding(.bottom, 28)
+
+                LazyVGrid(columns: gridColumns, spacing: 14) {
+                    ForEach(Array(regularCategories.enumerated()), id: \.element.id) { index, category in
+                        NavigationLink(value: category) {
+                            CategoryTile(category: category, isPremiumUser: isPremium)
+                        }
+                        .buttonStyle(.plain)
+                        .danetkaAppear(index: index + 2)
+                    }
+                }
+
+                PremiumCategoryBanner(isUnlocked: isPremium) {
+                    if isPremium {
+                        premiumNavActive = true
+                    } else {
+                        showPaymentPopup = true
+                    }
+                    Haptics.lightImpact()
+                }
+                .danetkaAppear(index: regularCategories.count + 2)
             }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .padding(.horizontal, hPad)
+            .padding(.top, 8)
+            .padding(.bottom, 28)
         }
-        .background(Color.black.ignoresSafeArea())
-        .navigationTitle("Categories")
+        .scrollIndicators(.hidden)
+        .background(ScreenBackground(assetName: "BgHome", scrim: 0.35))
+        .navigationTitle("")
         .navigationBarTitleDisplayMode(.inline)
-        .toolbarBackground(Color.black.opacity(0.92), for: .navigationBar)
+        .toolbarBackground(Color.black.opacity(0.85), for: .navigationBar)
         .toolbarColorScheme(.dark, for: .navigationBar)
         .toolbar {
-            ToolbarItem(placement: .principal) {
+            ToolbarItem(placement: .topBarLeading) {
                 HStack(spacing: 8) {
                     Image("DarkStoriesLogo")
                         .resizable()
                         .scaledToFill()
-                        .frame(width: 28, height: 28)
-                        .clipShape(RoundedRectangle(cornerRadius: 7, style: .continuous))
+                        .frame(width: 30, height: 30)
+                        .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
                         .accessibilityHidden(true)
                     Text("Dark Stories")
-                        .font(.system(.headline, design: .rounded).weight(.bold))
+                        .font(.system(.headline, design: .rounded).weight(.heavy))
                         .foregroundStyle(.white)
                 }
             }
-            ToolbarItem(placement: .navigationBarTrailing) {
-                NavigationLink(destination: ProfileView()) {
-                    Image(systemName: "person.circle.fill")
-                        .font(.system(size: 20))
-                        .foregroundStyle(Color.white.opacity(0.75))
+            ToolbarItemGroup(placement: .topBarTrailing) {
+                if userService.dailyStreak > 0 {
+                    HStack(spacing: 2) {
+                        GameIcon(name: "IconStreak", size: 22)
+                        Text("\(userService.dailyStreak)")
+                            .font(.subheadline.weight(.bold).monospacedDigit())
+                            .foregroundStyle(.white)
+                    }
+                    .accessibilityElement(children: .combine)
+                    .accessibilityLabel("\(userService.dailyStreak) day streak")
                 }
+                NavigationLink(destination: ProfileView()) {
+                    GameIcon(name: "IconProfile", size: 30)
+                }
+                .accessibilityLabel("Profile")
             }
         }
+        .task { await gameManager.playStats.refresh() }
         .navigationDestination(for: PuzzleCategory.self) { category in
             PuzzleListView(category: category)
         }
@@ -94,320 +133,287 @@ struct CategoryHomeView: View {
             PaymentPopupView()
         }
     }
-
-    private func openStoryOfTheDay(_ puzzle: Puzzle) {
-        let premium = paymentService.isPremium || userService.isPremium
-        guard dailyQuota.allowsOpening(puzzleId: puzzle.id, isPremium: premium) else {
-            showPaymentPopup = true
-            Haptics.lightImpact()
-            return
-        }
-        dailyQuota.recordOpen(puzzleId: puzzle.id, isPremium: premium)
-        Haptics.lightImpact()
-        storyOfTheDayToOpen = puzzle
-    }
-
-    // MARK: - Premium Tile
-
-    @ViewBuilder
-    private func premiumTile(category: PuzzleCategory) -> some View {
-        let unlocked = paymentService.isPremium || userService.isPremium
-        Button {
-            if unlocked {
-                premiumNavActive = true
-            } else {
-                showPaymentPopup = true
-            }
-        } label: {
-            ZStack {
-                // Base tile
-                PremiumCategoryTile(category: category)
-
-                if !unlocked {
-                    // Blur scrim
-                    RoundedRectangle(cornerRadius: 22, style: .continuous)
-                        .fill(.ultraThinMaterial)
-
-                    // Dark overlay
-                    RoundedRectangle(cornerRadius: 22, style: .continuous)
-                        .fill(Color.black.opacity(0.45))
-
-                    // Lock badge
-                    VStack(spacing: 10) {
-                        Image(systemName: "lock.fill")
-                            .font(.system(size: 28, weight: .semibold))
-                            .foregroundStyle(Color(red: 1.0, green: 0.85, blue: 0.35))
-
-                        VStack(spacing: 4) {
-                            Text("Premium Stories")
-                                .font(.system(size: 15, weight: .bold))
-                                .foregroundStyle(Color.white)
-
-                            Text("Unlock every story, plus \(gameManager.puzzleCount(in: .premiumStories)) premium mysteries")
-                                .font(.system(size: 12))
-                                .foregroundStyle(Color.white.opacity(0.65))
-                                .multilineTextAlignment(.center)
-                        }
-                    }
-                }
-            }
-        }
-        .buttonStyle(.plain)
-        // Gold shimmer border for premium tile
-        .overlay(
-            RoundedRectangle(cornerRadius: 22, style: .continuous)
-                .strokeBorder(
-                    LinearGradient(
-                        colors: [
-                            Color(red: 1.0, green: 0.85, blue: 0.3).opacity(0.75),
-                            Color(red: 0.8, green: 0.5, blue: 0.1).opacity(0.4),
-                            Color(red: 1.0, green: 0.85, blue: 0.3).opacity(0.6),
-                        ],
-                        startPoint: .topLeading,
-                        endPoint: .bottomTrailing
-                    ),
-                    lineWidth: 1.5
-                )
-        )
-        .shadow(color: Color(red: 0.9, green: 0.7, blue: 0.1).opacity(0.35),
-                radius: horizontalSizeClass == .compact ? 12 : 18, x: 0, y: 6)
-    }
 }
 
-// MARK: - Regular Category Tile
+// MARK: - Story of the day
 
-private struct CategoryTile: View {
-    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+/// Big card on top. The countdown to tomorrow's story gives a reason to come back (the time is real).
+private struct StoryOfTheDayCard: View {
     @Environment(GameManager.self) private var gameManager
-    let category: PuzzleCategory
-
-    private let cardRadius: CGFloat = 22
-
-    private var heroHeight: CGFloat {
-        AppLayout.categoryHeroHeight(sizeClass: horizontalSizeClass)
-    }
-
-    private var footerHPadding: CGFloat {
-        horizontalSizeClass == .compact ? 11 : 14
-    }
-
-    private var footerVPadding: CGFloat {
-        horizontalSizeClass == .compact ? 11 : 13
-    }
-
-    private var total: Int { gameManager.puzzleCount(in: category) }
-    private var solved: Int { gameManager.solvedCount(in: category) }
+    let story: Puzzle
+    let onOpen: () -> Void
 
     var body: some View {
-        VStack(spacing: 0) {
-            Image(category.categoryArtAssetName)
-                .resizable()
-                .scaledToFill()
-                .frame(maxWidth: .infinity)
-                .frame(height: heroHeight)
-                .clipped()
-                .accessibilityHidden(true)
-
-            Rectangle()
-                .fill(Color.white.opacity(0.12))
-                .frame(maxWidth: .infinity)
-                .frame(height: 1)
-
-            HStack(alignment: .center, spacing: 10) {
-                ZStack {
-                    Circle()
-                        .fill(Color.white.opacity(0.09))
-                    Circle()
-                        .strokeBorder(Color.white.opacity(0.14), lineWidth: 0.5)
-                    Image(systemName: category.symbolName)
-                        .font(.system(size: horizontalSizeClass == .compact ? 17 : 19, weight: .semibold))
-                        .foregroundStyle(Color.red)
-                        .symbolRenderingMode(.monochrome)
-                }
-                .frame(width: 36, height: 36)
-                .fixedSize()
+        Button(action: onOpen) {
+            ZStack(alignment: .bottomLeading) {
+                Image(StoryArt.assetName(for: story))
+                    .resizable()
+                    .scaledToFill()
+                    .frame(height: 210)
+                    .frame(maxWidth: .infinity)
+                    .clipped()
+                    .accessibilityHidden(true)
+                LinearGradient(colors: [.clear, .black.opacity(0.9)], startPoint: .center, endPoint: .bottom)
 
                 VStack(alignment: .leading, spacing: 6) {
-                    Text(category.rawValue)
-                        .font(.system(.subheadline, design: .default, weight: .semibold))
-                        .foregroundStyle(Color.white)
-                        .multilineTextAlignment(.leading)
-                        .lineLimit(2)
-                        .minimumScaleFactor(0.82)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-
                     HStack(spacing: 6) {
-                        statsPill(systemImage: "book.closed.fill", value: "\(total) stories")
-                        statsPill(systemImage: "checkmark.seal.fill", value: "\(solved) solved")
+                        Text("Story of the day")
+                            .font(.caption.weight(.heavy))
+                            .textCase(.uppercase)
+                            .foregroundStyle(GameColors.gold)
+                        Spacer(minLength: 0)
+                        TimelineView(.periodic(from: .now, by: 60)) { context in
+                            Label("New in \(timeUntilTomorrow(from: context.date))", systemImage: "clock")
+                                .font(.caption2.weight(.bold).monospacedDigit())
+                                .foregroundStyle(Color.white.opacity(0.85))
+                                .padding(.horizontal, 8)
+                                .padding(.vertical, 4)
+                                .background(Capsule().fill(Color.black.opacity(0.55)))
+                        }
                     }
-
-                    CategoryProgressBar(solved: solved, total: total, tint: .red)
+                    Text(story.title)
+                        .font(.system(.title2, design: .serif).weight(.bold))
+                        .foregroundStyle(.white)
+                        .lineLimit(2)
+                        .minimumScaleFactor(0.8)
+                        .multilineTextAlignment(.leading)
+                    HStack(spacing: 8) {
+                        DifficultyBadge(difficulty: story.difficulty)
+                        if let stars = gameManager.bestStars(story) {
+                            StarRow(filled: stars, size: 11)
+                        }
+                        Spacer(minLength: 0)
+                        HStack(spacing: 4) {
+                            Image(systemName: "play.fill")
+                            Text(gameManager.isSolved(story) ? "Play again" : "Play")
+                        }
+                        .font(.subheadline.weight(.heavy))
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 8)
+                        .background(Capsule().fill(GameColors.no))
+                    }
                 }
+                .padding(14)
             }
-            .padding(.horizontal, footerHPadding)
-            .padding(.vertical, footerVPadding)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(Color.white.opacity(0.05))
+            .clipShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: 22, style: .continuous)
+                    .strokeBorder(GameColors.gold.opacity(0.45), lineWidth: 1)
+            )
+            .shadow(color: .black.opacity(0.5), radius: 14, y: 8)
         }
-        .clipShape(RoundedRectangle(cornerRadius: cardRadius, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: cardRadius, style: .continuous)
-                .strokeBorder(
-                    LinearGradient(
-                        colors: [
-                            Color.white.opacity(0.22),
-                            Color.white.opacity(0.06),
-                        ],
-                        startPoint: .topLeading,
-                        endPoint: .bottomTrailing
-                    ),
-                    lineWidth: 0.5
-                )
-        )
-        .shadow(color: Color.black.opacity(0.4), radius: horizontalSizeClass == .compact ? 10 : 16, x: 0, y: 8)
-        .contentShape(RoundedRectangle(cornerRadius: cardRadius, style: .continuous))
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(category.rawValue), \(total) stories, \(solved) solved")
-        .accessibilityAddTraits(.isButton)
+        .danetkaPressScale()
+        .accessibilityElement(children: .combine)
+        .accessibilityHint("Opens today’s story")
     }
 
-    private func statsPill(systemImage: String, value: String) -> some View {
-        HStack(spacing: 4) {
-            Image(systemName: systemImage)
-                .font(.system(size: 9, weight: .semibold))
-            Text(value)
-                .font(.system(size: 9, weight: .semibold))
-                .lineLimit(1)
+    private func timeUntilTomorrow(from now: Date) -> String {
+        let cal = Calendar.current
+        guard let tomorrow = cal.nextDate(after: now, matching: DateComponents(hour: 0, minute: 0), matchingPolicy: .nextTime) else {
+            return "--"
         }
-        .foregroundStyle(Color.white.opacity(0.88))
-        .padding(.horizontal, 7)
-        .padding(.vertical, 3)
-        .background(
-            Capsule()
-                .fill(Color.black.opacity(0.25))
-                .overlay(
-                    Capsule()
-                        .strokeBorder(Color.white.opacity(0.12), lineWidth: 0.5)
-                )
-        )
+        let minutes = max(0, Int(tomorrow.timeIntervalSince(now) / 60))
+        return String(format: "%dh %02dm", minutes / 60, minutes % 60)
     }
 }
 
-// MARK: - Premium Category Tile (base appearance)
+// MARK: - Progress strip
 
-private struct PremiumCategoryTile: View {
-    @Environment(\.horizontalSizeClass) private var horizontalSizeClass
+/// Progress ring plus either free stories left (free players) or open cases (Premium).
+private struct HomeProgressStrip: View {
+    @Environment(GameManager.self) private var gameManager
+    let isPremium: Bool
+    let onUnlock: () -> Void
+
+    private var solved: Int { gameManager.totalSolvedCount }
+    private var total: Int { gameManager.totalPuzzleCount }
+
+    var body: some View {
+        HStack(spacing: 14) {
+            progressRing
+            VStack(alignment: .leading, spacing: 3) {
+                Text(solved == 0 ? "Your case file is empty" : "\(solved) of \(total) cases closed")
+                    .font(.headline)
+                    .foregroundStyle(.white)
+                if isPremium {
+                    Text("\(max(total - solved, 0)) mysteries are still open.")
+                        .font(.subheadline)
+                        .foregroundStyle(Color.white.opacity(0.65))
+                } else {
+                    let left = gameManager.freeStoriesLeft(isPremiumUser: false)
+                    Text(left > 0
+                         ? "\(left) free stories left: \(AppConfig.freeStoriesPerCategory) in every category."
+                         : "You've played every free story.")
+                        .font(.subheadline)
+                        .foregroundStyle(Color.white.opacity(0.65))
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            Spacer(minLength: 0)
+            if !isPremium {
+                Button(action: onUnlock) {
+                    GameIcon(name: "IconCrown", size: 34)
+                        .padding(6)
+                        .background(Circle().fill(GameColors.gold.opacity(0.15)))
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Unlock all stories")
+            }
+        }
+        .padding(14)
+        .background(
+            RoundedRectangle(cornerRadius: 18, style: .continuous)
+                .fill(Color.black.opacity(0.55))
+                .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(Color.white.opacity(0.1), lineWidth: 1))
+        )
+    }
+
+    private var progressRing: some View {
+        let fraction = total > 0 ? Double(solved) / Double(total) : 0
+        return ZStack {
+            Circle()
+                .stroke(Color.white.opacity(0.12), lineWidth: 6)
+            Circle()
+                .trim(from: 0, to: fraction)
+                .stroke(GameColors.yes, style: StrokeStyle(lineWidth: 6, lineCap: .round))
+                .rotationEffect(.degrees(-90))
+                .animation(AppMotion.spring, value: fraction)
+            Text("\(Int((fraction * 100).rounded()))%")
+                .font(.caption.weight(.bold).monospacedDigit())
+                .foregroundStyle(.white)
+        }
+        .frame(width: 54, height: 54)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("\(solved) of \(total) stories solved")
+    }
+}
+
+// MARK: - Category tile
+
+private struct CategoryTile: View {
     @Environment(GameManager.self) private var gameManager
     let category: PuzzleCategory
+    let isPremiumUser: Bool
 
-    private let cardRadius: CGFloat = 22
-
-    private var heroHeight: CGFloat {
-        AppLayout.categoryHeroHeight(sizeClass: horizontalSizeClass)
-    }
     private var total: Int { gameManager.puzzleCount(in: category) }
     private var solved: Int { gameManager.solvedCount(in: category) }
 
     var body: some View {
-        VStack(spacing: 0) {
-            // Fantasy gradient background when no image is set
-            ZStack {
-                LinearGradient(
-                    colors: [
-                        Color(red: 0.08, green: 0.04, blue: 0.18),
-                        Color(red: 0.18, green: 0.06, blue: 0.08),
-                        Color(red: 0.08, green: 0.04, blue: 0.18),
-                    ],
-                    startPoint: .topLeading,
-                    endPoint: .bottomTrailing
-                )
-
+        VStack(alignment: .leading, spacing: 0) {
+            ZStack(alignment: .topLeading) {
                 Image(category.categoryArtAssetName)
                     .resizable()
                     .scaledToFill()
-
-                // Subtle magical particles overlay
-                StarfieldView()
+                    .frame(height: 104)
+                    .frame(maxWidth: .infinity)
+                    .clipped()
+                    .accessibilityHidden(true)
+                if !isPremiumUser {
+                    Text("\(AppConfig.freeStoriesPerCategory) free")
+                        .font(.caption2.weight(.heavy))
+                        .textCase(.uppercase)
+                        .foregroundStyle(.black)
+                        .padding(.horizontal, 7)
+                        .padding(.vertical, 3)
+                        .background(Capsule().fill(GameColors.yes))
+                        .padding(8)
+                }
             }
-            .frame(maxWidth: .infinity)
-            .frame(height: heroHeight)
-            .clipped()
-            .accessibilityHidden(true)
+            .overlay(alignment: .bottomLeading) {
+                GameIcon(name: category.iconAssetName, size: 40)
+                    .offset(x: 8, y: 18)
+            }
 
-            Rectangle()
-                .fill(Color(red: 1.0, green: 0.85, blue: 0.3).opacity(0.25))
-                .frame(maxWidth: .infinity)
-                .frame(height: 1)
-
-            HStack(alignment: .center, spacing: 10) {
-                ZStack {
-                    Circle()
-                        .fill(Color(red: 1.0, green: 0.85, blue: 0.3).opacity(0.12))
-                    Circle()
-                        .strokeBorder(Color(red: 1.0, green: 0.85, blue: 0.3).opacity(0.3), lineWidth: 0.5)
-                    Image(systemName: category.symbolName)
-                        .font(.system(size: horizontalSizeClass == .compact ? 17 : 19, weight: .semibold))
-                        .foregroundStyle(Color(red: 1.0, green: 0.85, blue: 0.3))
-                        .symbolRenderingMode(.monochrome)
-                }
-                .frame(width: 36, height: 36)
-                .fixedSize()
-
-                VStack(alignment: .leading, spacing: 1) {
-                    Text(category.rawValue)
-                        .font(.system(.subheadline, design: .default, weight: .semibold))
-                        .foregroundStyle(Color.white)
-                        .lineLimit(1)
-                    Text("Real cases and true stories")
-                        .font(.system(size: 10))
-                        .foregroundStyle(Color(red: 1.0, green: 0.85, blue: 0.3).opacity(0.75))
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.8)
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-
+            VStack(alignment: .leading, spacing: 6) {
+                Text(category.rawValue)
+                    .font(.system(.subheadline, design: .serif).weight(.bold))
+                    .foregroundStyle(.white)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+                    .padding(.leading, 44)
                 HStack(spacing: 6) {
-                    statsPill(systemImage: "book.closed.fill", value: "\(total) stories")
-                    statsPill(systemImage: "checkmark.seal.fill", value: "\(solved) solved")
+                    Text("\(solved)/\(total)")
+                        .font(.caption2.weight(.bold).monospacedDigit())
+                        .foregroundStyle(Color.white.opacity(0.75))
+                    CategoryProgressBar(solved: solved, total: total, tint: GameColors.no)
+                }
+                if let plays = gameManager.playStats.plays(in: category) {
+                    Label("\(StoryPlayStats.short(plays)) played", systemImage: "person.3.fill")
+                        .font(.caption2.weight(.semibold))
+                        .foregroundStyle(GameColors.gold.opacity(0.9))
+                        .lineLimit(1)
                 }
             }
-            .padding(.horizontal, horizontalSizeClass == .compact ? 11 : 14)
-            .padding(.vertical, horizontalSizeClass == .compact ? 11 : 13)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(
-                LinearGradient(
-                    colors: [
-                        Color(red: 0.12, green: 0.06, blue: 0.22).opacity(0.95),
-                        Color(red: 0.08, green: 0.04, blue: 0.16).opacity(0.95),
-                    ],
-                    startPoint: .topLeading,
-                    endPoint: .bottomTrailing
-                )
-            )
+            .padding(.horizontal, 10)
+            .padding(.top, 8)
+            .padding(.bottom, 10)
         }
-        .clipShape(RoundedRectangle(cornerRadius: cardRadius, style: .continuous))
-        .shadow(color: Color.black.opacity(0.5), radius: horizontalSizeClass == .compact ? 10 : 16, x: 0, y: 8)
-    }
-
-    private func statsPill(systemImage: String, value: String) -> some View {
-        HStack(spacing: 4) {
-            Image(systemName: systemImage)
-                .font(.system(size: 9, weight: .semibold))
-            Text(value)
-                .font(.system(size: 9, weight: .semibold))
-                .lineLimit(1)
-        }
-        .foregroundStyle(Color.white.opacity(0.9))
-        .padding(.horizontal, 7)
-        .padding(.vertical, 3)
-        .background(
-            Capsule()
-                .fill(Color.black.opacity(0.28))
-                .overlay(
-                    Capsule()
-                        .strokeBorder(Color(red: 1.0, green: 0.85, blue: 0.3).opacity(0.25), lineWidth: 0.5)
-                )
+        .background(Color.black.opacity(0.6))
+        .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 18, style: .continuous)
+                .strokeBorder(Color.white.opacity(0.14), lineWidth: 0.5)
         )
+        .shadow(color: .black.opacity(0.4), radius: 10, y: 6)
+        .contentShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("\(category.rawValue), \(solved) of \(total) solved")
+        .accessibilityAddTraits(.isButton)
+    }
+}
+
+// MARK: - Premium banner
+
+private struct PremiumCategoryBanner: View {
+    @Environment(GameManager.self) private var gameManager
+    let isUnlocked: Bool
+    let onTap: () -> Void
+
+    var body: some View {
+        Button(action: onTap) {
+            ZStack(alignment: .leading) {
+                Image(PuzzleCategory.premiumStories.categoryArtAssetName)
+                    .resizable()
+                    .scaledToFill()
+                    .frame(height: 130)
+                    .frame(maxWidth: .infinity)
+                    .clipped()
+                    .accessibilityHidden(true)
+                LinearGradient(colors: [.black.opacity(0.85), .black.opacity(0.2)], startPoint: .leading, endPoint: .trailing)
+                HStack(spacing: 12) {
+                    GameIcon(name: isUnlocked ? "IconPremium" : "IconCrown", size: 52)
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("Premium Stories")
+                            .font(.system(.title3, design: .serif).weight(.bold))
+                            .foregroundStyle(.white)
+                        Text(isUnlocked
+                             ? "\(gameManager.solvedCount(in: .premiumStories)) of \(gameManager.puzzleCount(in: .premiumStories)) solved"
+                             : "\(gameManager.puzzleCount(in: .premiumStories)) extra mysteries and every story unlocked")
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(GameColors.gold.opacity(0.9))
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+                    Spacer(minLength: 0)
+                    Image(systemName: isUnlocked ? "chevron.right" : "lock.fill")
+                        .font(.headline)
+                        .foregroundStyle(GameColors.gold)
+                }
+                .padding(16)
+            }
+            .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+            .overlay(
+                RoundedRectangle(cornerRadius: 20, style: .continuous)
+                    .strokeBorder(
+                        LinearGradient(colors: [GameColors.gold.opacity(0.8), GameColors.gold.opacity(0.3)],
+                                       startPoint: .topLeading, endPoint: .bottomTrailing),
+                        lineWidth: 1.5
+                    )
+            )
+            .shadow(color: GameColors.gold.opacity(0.3), radius: 14, y: 6)
+        }
+        .danetkaPressScale()
+        .accessibilityLabel(isUnlocked ? "Premium Stories" : "Premium Stories, locked. Unlock with Premium")
     }
 }
 
@@ -422,170 +428,15 @@ private struct CategoryProgressBar: View {
     var body: some View {
         GeometryReader { geo in
             ZStack(alignment: .leading) {
-                Capsule().fill(Color.white.opacity(0.1))
+                Capsule().fill(Color.white.opacity(0.12))
                 Capsule()
-                    .fill(solved == total && total > 0 ? Color.green : tint)
+                    .fill(solved == total && total > 0 ? GameColors.yes : tint)
                     .frame(width: total > 0 ? geo.size.width * CGFloat(solved) / CGFloat(total) : 0)
             }
         }
         .frame(height: 4)
         .animation(AppMotion.spring, value: solved)
         .accessibilityHidden(true)
-    }
-}
-
-/// Top of the home screen: story of the day, overall progress ring and the player's streak.
-private struct HomeProgressHeader: View {
-    @Environment(GameManager.self) private var gameManager
-    @Environment(UserService.self) private var userService
-    let horizontalPadding: CGFloat
-    let onOpenStory: (Puzzle) -> Void
-
-    private var solved: Int { gameManager.totalSolvedCount }
-    private var total: Int { gameManager.totalPuzzleCount }
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            HStack(spacing: 14) {
-                progressRing
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(solved == 0 ? "Your case file is empty" : "\(solved) of \(total) stories solved")
-                        .font(.headline)
-                        .foregroundStyle(Color.white)
-                    Text(solved == 0
-                         ? "Gather your friends and crack your first story."
-                         : "Keep going. \(max(total - solved, 0)) mysteries are still open.")
-                        .font(.subheadline)
-                        .foregroundStyle(Color.white.opacity(0.6))
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-                Spacer(minLength: 0)
-                if userService.dailyStreak > 0 {
-                    VStack(spacing: 2) {
-                        Image(systemName: "flame.fill")
-                            .foregroundStyle(Color.orange)
-                        Text("\(userService.dailyStreak)")
-                            .font(.headline.monospacedDigit())
-                            .foregroundStyle(Color.white)
-                    }
-                    .accessibilityElement(children: .combine)
-                    .accessibilityLabel("\(userService.dailyStreak) day streak")
-                }
-            }
-
-            if let story = gameManager.storyOfTheDay {
-                Button {
-                    onOpenStory(story)
-                } label: {
-                    storyOfTheDayCard(story)
-                }
-                .buttonStyle(.plain)
-            }
-        }
-        .padding(.horizontal, horizontalPadding)
-        .padding(.top, 12)
-        .padding(.bottom, 18)
-    }
-
-    private var progressRing: some View {
-        let fraction = total > 0 ? Double(solved) / Double(total) : 0
-        return ZStack {
-            Circle()
-                .stroke(Color.white.opacity(0.1), lineWidth: 6)
-            Circle()
-                .trim(from: 0, to: fraction)
-                .stroke(Color.red, style: StrokeStyle(lineWidth: 6, lineCap: .round))
-                .rotationEffect(.degrees(-90))
-                .animation(AppMotion.spring, value: fraction)
-            Text("\(Int((fraction * 100).rounded()))%")
-                .font(.caption.weight(.bold).monospacedDigit())
-                .foregroundStyle(Color.white)
-        }
-        .frame(width: 56, height: 56)
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(solved) of \(total) stories solved")
-    }
-
-    private func storyOfTheDayCard(_ story: Puzzle) -> some View {
-        ZStack(alignment: .bottomLeading) {
-            Image(StoryArt.assetName(for: story))
-                .resizable()
-                .scaledToFill()
-                .frame(height: 120)
-                .frame(maxWidth: .infinity)
-                .clipped()
-                .accessibilityHidden(true)
-            LinearGradient(
-                colors: [Color.black.opacity(0.0), Color.black.opacity(0.85)],
-                startPoint: .top,
-                endPoint: .bottom
-            )
-            VStack(alignment: .leading, spacing: 4) {
-                Label("Story of the day", systemImage: "sparkles")
-                    .font(.caption.weight(.bold))
-                    .textCase(.uppercase)
-                    .foregroundStyle(Color.red)
-                Text(story.title)
-                    .font(.title3.weight(.bold))
-                    .foregroundStyle(Color.white)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.8)
-                HStack(spacing: 8) {
-                    DifficultyBadge(difficulty: story.difficulty)
-                    Text(story.category.rawValue)
-                        .font(.caption.weight(.medium))
-                        .foregroundStyle(Color.white.opacity(0.7))
-                    if gameManager.isSolved(story) {
-                        Image(systemName: "checkmark.seal.fill")
-                            .foregroundStyle(Color.green)
-                            .accessibilityLabel("Solved")
-                    }
-                }
-            }
-            .padding(14)
-        }
-        .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: 18, style: .continuous)
-                .strokeBorder(Color.red.opacity(0.35), lineWidth: 1)
-        )
-        .contentShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
-        .accessibilityElement(children: .combine)
-        .accessibilityHint("Opens today’s story")
-    }
-}
-
-// MARK: - Starfield decorative overlay
-
-private struct StarfieldView: View {
-    private let stars: [(x: CGFloat, y: CGFloat, size: CGFloat, opacity: CGFloat)] = {
-        var result: [(x: CGFloat, y: CGFloat, size: CGFloat, opacity: CGFloat)] = []
-        for i in 0..<30 {
-            let seed = Double(i)
-            result.append((
-                x: CGFloat(((seed * 73.1).truncatingRemainder(dividingBy: 100)) / 100),
-                y: CGFloat(((seed * 47.3).truncatingRemainder(dividingBy: 100)) / 100),
-                size: CGFloat(((seed * 31.7).truncatingRemainder(dividingBy: 3)) + 1),
-                opacity: CGFloat(((seed * 19.2).truncatingRemainder(dividingBy: 60)) / 100 + 0.2)
-            ))
-        }
-        return result
-    }()
-
-    var body: some View {
-        GeometryReader { geo in
-            ForEach(0..<stars.count, id: \.self) { i in
-                let star = stars[i]
-                Circle()
-                    .fill(Color.white)
-                    .frame(width: star.size, height: star.size)
-                    .position(
-                        x: star.x * geo.size.width,
-                        y: star.y * geo.size.height
-                    )
-                    .opacity(star.opacity)
-            }
-        }
     }
 }
 
@@ -596,6 +447,5 @@ private struct StarfieldView: View {
             .environment(PaymentService())
             .environment(UserService())
             .environment(BackgroundMusicService())
-            .environment(DailyStoryQuota())
     }
 }

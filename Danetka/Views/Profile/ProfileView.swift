@@ -34,7 +34,7 @@ struct ProfileView: View {
             .padding(.top, 16)
             .padding(.bottom, 40)
         }
-        .background(Color.black.ignoresSafeArea())
+        .background(ScreenBackground(assetName: "BgProfile", scrim: 0.6))
         .navigationTitle("Profile")
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(Color.black.opacity(0.92), for: .navigationBar)

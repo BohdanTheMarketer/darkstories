@@ -1,13 +1,12 @@
 import SwiftUI
 
-/// First launch: logo → sound prompt → voiced tutorial + quiz → main UI.
+/// First launch: logo → three-page how-to → main UI (no sound prompt, no quiz).
 /// Later launches: a short logo splash → main UI. The tutorial can be replayed from Profile.
 struct AppLaunchRootView: View {
     /// Set once the tutorial has been finished. Profile can reset it to replay the tutorial.
     static let onboardingDoneKey = "hasCompletedOnboarding"
     private enum Phase {
         case logoSplash
-        case soundPrompt
         case onboarding
         case main
     }
@@ -24,13 +23,6 @@ struct AppLaunchRootView: View {
             case .logoSplash:
                 logoSplash
                     .transition(.opacity)
-            case .soundPrompt:
-                OnboardingSoundPromptView {
-                    withAnimation(.easeInOut(duration: 0.35)) {
-                        phase = .onboarding
-                    }
-                }
-                .transition(.opacity)
             case .onboarding:
                 OnboardingQuizView {
                     hasCompletedOnboarding = true
@@ -54,10 +46,10 @@ struct AppLaunchRootView: View {
         LogoSplashView()
             .task {
                 // Returning players skip the tutorial and see the logo only briefly.
-                try? await Task.sleep(for: .seconds(hasCompletedOnboarding ? 1.2 : 3))
+                try? await Task.sleep(for: .seconds(hasCompletedOnboarding ? 1.2 : 1.8))
                 await MainActor.run {
                     withAnimation(.easeInOut(duration: 0.35)) {
-                        phase = hasCompletedOnboarding ? .main : .soundPrompt
+                        phase = hasCompletedOnboarding ? .main : .onboarding
                     }
                 }
             }
@@ -76,7 +68,7 @@ private struct LogoSplashView: View {
 
     var body: some View {
         ZStack {
-            Color.black.ignoresSafeArea()
+            ScreenBackground(assetName: "BgLoader", scrim: 0.5)
             // Faint green / red glow behind the logo, echoing its YES / NO halves.
             HStack(spacing: 0) {
                 Color(red: 0.08, green: 0.55, blue: 0.2)
@@ -135,5 +127,4 @@ private struct LogoSplashView: View {
         .environment(PaymentService())
         .environment(UserService())
         .environment(BackgroundMusicService())
-        .environment(DailyStoryQuota())
 }

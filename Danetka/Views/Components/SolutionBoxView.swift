@@ -6,114 +6,116 @@ struct SolutionBoxView: View {
     var onRevealed: (() -> Void)?
 
     @State private var isRevealed = false
-    @State private var isAuthenticating = false
+    /// Fills while the host holds the card; the answer opens when it is full.
+    @State private var holdProgress: CGFloat = 0
+
+    private let holdDuration: Double = 1.0
 
     private var inset: CGFloat {
         AppLayout.cardPadding(sizeClass: horizontalSizeClass)
     }
 
-    private var lockedPadding: CGFloat {
-        horizontalSizeClass == .compact ? 14 : 20
-    }
-
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack(spacing: 8) {
-                Image(systemName: isRevealed ? "lightbulb.fill" : "lock.fill")
-                    .foregroundStyle(Color.red)
+                GameIcon(name: isRevealed ? "IconReveal" : "IconLocked", size: 22)
                 Text("Solution")
                     .font(.caption.weight(.semibold))
-                    .foregroundStyle(Color.red.opacity(0.9))
+                    .foregroundStyle(GameColors.gold.opacity(0.95))
                 Spacer(minLength: 0)
-            }
-
-            ZStack(alignment: .topLeading) {
-                if isRevealed {
-                    Text(solution)
-                        .font(.body)
-                        .foregroundStyle(Color.white.opacity(0.95))
-                        .multilineTextAlignment(.leading)
-                        .lineSpacing(5)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .accessibilityLabel("Solution text")
-                } else {
-                    ZStack {
-                        Text(solution)
-                            .font(.body)
-                            .blur(radius: 14)
-                            .foregroundStyle(Color.white.opacity(0.2))
-                            .multilineTextAlignment(.leading)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .accessibilityHidden(true)
-
-                        RoundedRectangle(cornerRadius: 12, style: .continuous)
-                            .fill(.thickMaterial)
-                            .environment(\.colorScheme, .dark)
-
-                        VStack(spacing: 12) {
-                            Image(systemName: "lock.fill")
-                                .font(.title2)
-                                .foregroundStyle(Color.red.opacity(0.9))
-                            ShimmerRevealButton(title: "Hold to reveal", shimmering: true) {}
-                                .allowsHitTesting(false)
-                                .frame(maxWidth: .infinity)
-                            Text("Long press, then confirm with Face ID or passcode.")
-                                .font(.footnote)
-                                .foregroundStyle(Color.white.opacity(0.55))
-                                .multilineTextAlignment(.center)
-                                .fixedSize(horizontal: false, vertical: true)
-                        }
-                        .padding(lockedPadding)
-                    }
-                    .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 12, style: .continuous)
-                            .strokeBorder(Color.white.opacity(0.1), lineWidth: 1)
-                    )
-                    .contentShape(Rectangle())
-                    .onLongPressGesture(minimumDuration: 0.8, pressing: nil) {
-                        Task { await attemptReveal() }
-                    }
-                    .accessibilityElement(children: .combine)
-                    .accessibilityLabel("Solution locked. Long press to reveal. Requires authentication.")
-                    .accessibilityHint("Hold to unlock with Face ID or passcode.")
+                if !isRevealed {
+                    Text("Host only")
+                        .font(.caption2.weight(.bold))
+                        .textCase(.uppercase)
+                        .foregroundStyle(Color.white.opacity(0.5))
                 }
             }
-            .animation(.easeInOut(duration: 0.25), value: isRevealed)
 
-            if isAuthenticating {
-                ProgressView()
-                    .tint(Color.red)
-                    .frame(maxWidth: .infinity)
+            if isRevealed {
+                Text(solution)
+                    .font(.body)
+                    .foregroundStyle(Color.white.opacity(0.95))
+                    .multilineTextAlignment(.leading)
+                    .lineSpacing(5)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .transition(.opacity.combined(with: .scale(scale: 0.98)))
+            } else {
+                lockedCard
             }
         }
         .padding(inset)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(
             RoundedRectangle(cornerRadius: 16, style: .continuous)
-                .fill(Color.white.opacity(0.06))
+                .fill(Color.black.opacity(0.45))
                 .overlay(
                     RoundedRectangle(cornerRadius: 16, style: .continuous)
-                        .strokeBorder(Color.white.opacity(0.08), lineWidth: 1)
+                        .strokeBorder(GameColors.gold.opacity(isRevealed ? 0.45 : 0.2), lineWidth: 1)
                 )
         )
+        .animation(.easeInOut(duration: 0.25), value: isRevealed)
     }
 
-    @MainActor
-    private func attemptReveal() async {
-        guard !isRevealed, !isAuthenticating else { return }
-        Haptics.success()
-        isAuthenticating = true
-        let ok = await BiometricGate.authenticate(reason: "Reveal the solution without spoilers.")
-        isAuthenticating = false
-        if ok {
-            isRevealed = true
-            Haptics.success()
-            onRevealed?()
-        } else {
-            Haptics.error()
+    /// Blurred answer under frosted glass. Holding for a second opens it, so a stray tap never spoils the story.
+    private var lockedCard: some View {
+        ZStack {
+            Text(solution)
+                .font(.body)
+                .blur(radius: 14)
+                .foregroundStyle(Color.white.opacity(0.2))
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .accessibilityHidden(true)
+
+            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                .fill(.thickMaterial)
+                .environment(\.colorScheme, .dark)
+
+            VStack(spacing: 12) {
+                Text("Hold to reveal the answer")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(Color.white)
+                GeometryReader { geo in
+                    ZStack(alignment: .leading) {
+                        Capsule().fill(Color.white.opacity(0.12))
+                        Capsule()
+                            .fill(LinearGradient(colors: [GameColors.gold, GameColors.no],
+                                                 startPoint: .leading, endPoint: .trailing))
+                            .frame(width: geo.size.width * holdProgress)
+                    }
+                }
+                .frame(height: 8)
+                Text("Only when the group gives up or has cracked it.")
+                    .font(.footnote)
+                    .foregroundStyle(Color.white.opacity(0.55))
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .padding(16)
         }
+        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+        .contentShape(Rectangle())
+        .onLongPressGesture(minimumDuration: holdDuration, pressing: { pressing in
+            if pressing { Haptics.lightImpact() }
+            withAnimation(pressing ? .linear(duration: holdDuration) : .easeOut(duration: 0.2)) {
+                holdProgress = pressing ? 1 : 0
+            }
+        }) {
+            reveal()
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("Solution hidden")
+        .accessibilityHint("Double tap and hold to reveal the solution.")
+        .accessibilityAction(named: "Reveal solution") { reveal() }
+    }
+
+    private func reveal() {
+        guard !isRevealed else { return }
+        Haptics.success()
+        withAnimation(AppMotion.spring) {
+            isRevealed = true
+        }
+        onRevealed?()
     }
 }
 

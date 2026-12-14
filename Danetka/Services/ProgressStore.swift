@@ -6,6 +6,7 @@ final class ProgressStore {
     private let solvedKey = "solvedPuzzleIds"
     private let viewedKey = "viewedPuzzleIds"
     private let bestTimeKey = "bestSolveSecondsByPuzzle"
+    private let starsKey = "bestStarsByPuzzle"
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
@@ -76,6 +77,20 @@ final class ProgressStore {
         defaults.set(times, forKey: bestTimeKey)
     }
 
+    // MARK: - Stars (local only)
+
+    /// Best star rating (1-3) the group earned on this story.
+    func bestStars(id: UUID) -> Int? {
+        (defaults.dictionary(forKey: starsKey) as? [String: Int])?[id.uuidString]
+    }
+
+    func recordStars(_ stars: Int, id: UUID) {
+        var all = defaults.dictionary(forKey: starsKey) as? [String: Int] ?? [:]
+        if let current = all[id.uuidString], current >= stars { return }
+        all[id.uuidString] = min(3, max(1, stars))
+        defaults.set(all, forKey: starsKey)
+    }
+
     private func bestTimes() -> [String: Double] {
         defaults.dictionary(forKey: bestTimeKey) as? [String: Double] ?? [:]
     }
@@ -119,6 +134,7 @@ final class ProgressStore {
         defaults.removeObject(forKey: solvedKey)
         defaults.removeObject(forKey: viewedKey)
         defaults.removeObject(forKey: bestTimeKey)
+        defaults.removeObject(forKey: starsKey)
     }
 
     // MARK: - Private
