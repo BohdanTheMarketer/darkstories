@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Cut generated story sheets into per-story image sets.
 
-Each sheet is a grid of story pictures (e.g. 4 columns x 5 rows = 20). Stories are taken in the order of
+Each sheet is a grid of story pictures: 3:2, 4 columns x 5 rows = 20, each cell centre-cropped to 1.75:1. Stories are taken in the order of
 content/stories/*.json (file order, then order inside each file), 20 per sheet, so sheet 1 covers stories
 1-20, sheet 2 covers 21-40 and so on. Each cell becomes Danetka/Assets.xcassets/Story-<category>-<NN>.imageset,
 which StoryArt picks up automatically.
@@ -35,6 +35,18 @@ def story_order():
     return order
 
 
+def crop_to_aspect(image, aspect):
+    """Centre-crop to width:height = aspect (a 3:2 sheet in a 4x5 grid gives 1.875:1 cells)."""
+    w, h = image.size
+    if w / h > aspect:
+        new_w = round(h * aspect)
+        left = (w - new_w) // 2
+        return image.crop((left, 0, left + new_w, h))
+    new_h = round(w / aspect)
+    top = (h - new_h) // 2
+    return image.crop((0, top, w, top + new_h))
+
+
 def write_imageset(name, image):
     folder = ASSETS / f"{name}.imageset"
     folder.mkdir(exist_ok=True)
@@ -51,6 +63,8 @@ def main():
     ap.add_argument("--rows", type=int, required=True)
     ap.add_argument("--start", type=int, default=1, help="1-based story number of the first cell of the first sheet")
     ap.add_argument("--inset", type=int, default=0, help="pixels trimmed from each cell edge")
+    ap.add_argument("--aspect", type=float, default=1.75,
+                    help="width:height each cell is centre-cropped to (1.75 fits the 206 pt story card); 0 keeps the cell as is")
     ap.add_argument("--max-width", type=int, default=1200, help="cells wider than this are scaled down")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
@@ -71,6 +85,8 @@ def main():
                     box = (round(c * cw) + args.inset, round(r * ch) + args.inset,
                            round((c + 1) * cw) - args.inset, round((r + 1) * ch) - args.inset)
                     cell = sheet.crop(box)
+                    if args.aspect:
+                        cell = crop_to_aspect(cell, args.aspect)
                     if cell.width > args.max_width:
                         cell = cell.resize((args.max_width, round(cell.height * args.max_width / cell.width)), Image.LANCZOS)
                     write_imageset(name, cell)
